@@ -1,0 +1,38 @@
+# Request For Comment: Html markup.
+
+# Introduction
+
+Add your content here.
+
+# Open questions and Todos
+
+  * We don't use `<a>` tags anymore. Should we?
+  * Still issues with ARIA: SpecAria
+
+
+# Details
+
+A node 'item 1' with one sub node 'Sub item 1.1' is rendered like this:
+
+```html
+<div id="tree">
+  <ul class="fancytree-container" tabindex="0" >
+    <li class="">
+      <span class="fancytree-node fancytree-exp-n fancytree-ico-c">
+        <span class="fancytree-expander"></span>
+        <span class="fancytree-icon"></span>
+        <span class="fancytree-title" title="Look, a tool tip!">Item1 with tooltip</span>
+      </span>
+      <ul>
+        <li class="">
+          <span class="fancytree-node fancytree-active fancytree-has-children focused fancytree-exp-c fancytree-ico-c">
+            <span class="fancytree-expander"></span>
+            <span class="fancytree-icon"></span>
+            <span class="fancytree-title">Sub-item 1.1</span>
+          </span>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+```
