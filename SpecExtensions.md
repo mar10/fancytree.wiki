@@ -19,6 +19,7 @@ There is already an extension concept in place, but could be improved.
 
 # Open questions and todos
 
+  * Document the current implementation
   * Collect feedback and rethink
 
 
