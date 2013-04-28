@@ -13,8 +13,13 @@ There is already an extension concept in place, but could be improved.
 
 # Resources 
 
-  * Alex Gorbatchev uses a cool plugin architecture for TextExt:<br>https://github.com/alexgorbatchev/jquery-textext/blob/master/src/js/textext.core.js
-  * Ivan Bozhanov implemented a plugin concept for http://www.jstree.com/
+* The latest jQuery UI widget is extendable:  
+  http://jqueryui.com/upgrade-guide/1.9/#widget  
+  - provides _super() and _superApply()  
+  - supports nested options
+* Alex Gorbatchev uses a cool plugin architecture for TextExt:  
+  https://github.com/alexgorbatchev/jquery-textext/blob/master/src/js/textext.core.js
+* Ivan Bozhanov implemented a plugin concept for http://www.jstree.com/
 
 
 # Open questions and todos
