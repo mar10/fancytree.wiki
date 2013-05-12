@@ -1,10 +1,17 @@
 If you like to contribute, you can do this in many ways:
 
-- Use it and send feedback
-- Have a look at the RFCs and provide feedback
-- Fix bugs or propose features
-    - Fork this repo on GitHub and create pull-requests
+- Use Fancytree and send feedback.
+- Have a look at the RFCs in the Wiki and provide feedback.
+- Fix bugs or propose features (see 'Contribute Source' below).
+- Donate
 
 ### Contribute Source
 
-- Style guide is basically 
+- Style guide is basically <http://contribute.jquery.org/style-guide/js/>  
+  Try to stick to the current code style.
+- Test the code. Add unit tests.
+- Code
+    - Fork this repo on GitHub
+    - Create a feature branch  
+      <http://git-scm.com/book/en/Distributed-Git-Contributing-to-a-Project#Public-Small-Project>
+    - Create a pull-request
