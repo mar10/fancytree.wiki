@@ -2,7 +2,7 @@
 Trees should support selection of one ore more nodes.
 
 ## Status
-This feature is already implemented ([demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)).
+This feature is already implemented ([demo](http://wwwendt.de/tech/fancytree/demo/sample-select.html)).
 
 Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 
@@ -30,6 +30,8 @@ Yet there are still open questions, so this feature is open for discussion and t
 
 
 ## Diskussion
+### Resources
+### Problems
 The feature is basically working, but currently there are some main issues and open questions:
 
 1. **Precedence in simple mode**  
