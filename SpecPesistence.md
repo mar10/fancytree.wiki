@@ -1,18 +1,39 @@
 ## Vision
 Trees should (optionally) maintain their status between page reloads.
+This feature should be provided by the `jquery.fancytree.persist.js` extension.
 
 ## Status
-There is  'persistence'
+The 'jquery.fancytree.persist.js' extension is already available 
+([demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)).
+
+Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
+
+## Requirements
+- When a page is refreshed, or visited after a given time, the tree status should be maintained.
+- The tree state should be stored in cookies.
+- This feature should be optional and configurable.
+- Tree status is defined by
+    - active node
+    - focused node
+    - expansion state
+    - selection state
+
 
 ## Diskussion
+The feature is basically working, but currently there are some main issues and open questions:
+
+1. events  
+    When node is re-activated, should the `activate` event be fired again?
+1. precedence
+    When we reload, and the tree data (or initial Ajax response) contains nodes with a status
+    (i.e. active, expanded, selected) should we still override this with the cookie information?
+1. lazy trees:  
+    When a page with a lazy tree is reloaded, expanded nodes may no longer be available.  
+    To retain the active node, it may be necessary reload it's parent nodes via ajax first.
+1. multi-hier selection
+    This feature must be compatible with`selectMode: 3` (see [[SpecSelect]])
 
 
 ## Current Specification
 
-The 'jquery.fancytree.persist.js' extension already implements it.
-[demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)
-
 **TODO**
-```js
-var s = "a", i = 42;
-```
