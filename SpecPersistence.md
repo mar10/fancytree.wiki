@@ -23,6 +23,8 @@ Yet there are still open questions, so this feature is open for discussion and t
 
 
 ## Diskussion
+### Resources
+### Problems
 The feature is basically working, but currently there are some main issues and open questions:
 
 1. **Events**  
@@ -36,6 +38,7 @@ The feature is basically working, but currently there are some main issues and o
 1. **Multi-hier selection**  
     This feature must be compatible with`selectMode: 3` (see [[SpecSelect]])
 
+### Proposal
 
 ## Current Specification
 
