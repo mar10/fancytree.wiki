@@ -1,17 +1,20 @@
-# Request For Comments: Extension concept.
-
-# Introduction 
-
+## Vision
 Fancytree should be extensible by plugins.
 
+## Status
 
-# Current status
+This feature is already implemented.
 
-*Preliminary*
-There is already an extension concept in place, but could be improved.
+Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 
+**Please discuss here: <https://github.com/mar10/fancytree/issues/13>**
 
-# Resources 
+## Requirements
+- TODO
+
+## Diskussion
+
+**Resources**
 
 * The latest jQuery UI widget is extendable:  
   http://jqueryui.com/upgrade-guide/1.9/#widget  
@@ -21,13 +24,6 @@ There is already an extension concept in place, but could be improved.
   https://github.com/alexgorbatchev/jquery-textext/blob/master/src/js/textext.core.js
 * Ivan Bozhanov implemented a plugin concept for http://www.jstree.com/
 
+## Current Specification
 
-# Open questions and todos
-
-  * Document the current implementation
-  * Collect feedback and rethink
-
-
-# Specification 
-
-TODO
+**TODO** (see the demos)
