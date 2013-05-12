@@ -1,16 +1,24 @@
-# Request For Comment: Html markup.
+## Vision
+Fancytree should be filterable using search terms.
 
-# Introduction
+## Status
 
-Add your content here.
+This feature is already implemented ([see demo](http://wwwendt.de/tech/fancytree/demo/)).
 
-# Open questions and Todos
+Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 
-  * We don't use `<a>` tags anymore. Should we?
-  * Still issues with ARIA: SpecAria
+**Please discuss here: <https://github.com/mar10/fancytree/issues/16>**
 
+## Requirements
+- We don't use `<a>` tags anymore. Should we?
+- Still issues with ARIA: SpecAria
 
-# Details
+## Diskussion
+### Resources
+### Problems
+### Proposal
+
+## Current Specification
 
 A node 'item 1' with one sub node 'Sub item 1.1' is rendered like this:
 
