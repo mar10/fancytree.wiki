@@ -6,6 +6,8 @@ This feature is already implemented ([demo](http://wwwendt.de/tech/fancytree/dem
 
 Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 
+**Please discuss here: <https://github.com/mar10/fancytree/issues/12>**
+
 ## Requirements
 - Nodes may have a state ´selected´, which is independent from the `active` state.
 - There must be a visual representation, that makes this distinguishable.
