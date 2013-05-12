@@ -1,6 +1,6 @@
 Welcome to the fancytree wiki!
 
-## Docs
+### Docs
 
 * [[WhatsNew]]
 * [API Documentation](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/index.html)
@@ -9,7 +9,7 @@ Welcome to the fancytree wiki!
 * [[HowtoContribute]]
 * [[SequenceDiagram]]
 
-## Specs (Requests For Comment)
+### Specs (Requests For Comment)
 
 This documents discuss and specify distinct features.  
 `*` marks features that are still work in progress: 'requests for comments'!
