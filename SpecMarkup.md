@@ -16,13 +16,13 @@ Yet there are still open questions, so this feature is open for discussion and t
 ### Resources
 ### Problems
 - We don't use `<a>` tags anymore. Should we?
-- Still issues with ARIA: SpecAria
+- Still issues with ARIA: [[SpecAria]]
 
 ### Proposal
 
 ## Current Specification
 
-A node 'item 1' with one sub node 'Sub item 1.1' is rendered like this:
+A node 'item 1' with one sub node 'Sub item 1.1' is rendered like this (assuming no Aria and checkboxes):
 
 ```html
 <div id="tree">
