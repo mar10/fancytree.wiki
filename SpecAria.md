@@ -1,23 +1,23 @@
-# Request For Comment: WAI-ARIA support
+## Vision
+Fancytree should be WAI-ARIA compliant.
 
-Fancytree should be ARIA compliant.
+## Status
 
-# Current status
+There is an experimental extension ([see demo](http://wwwendt.de/tech/fancytree/demo/sample-form.html)).
 
-*Experimental*
+Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 
-A sample page is available here:
-http://wwwendt.de/tech/fancytree/demo/sample-form.html
+**Please discuss here: <https://github.com/mar10/fancytree/issues/999>**
 
+## Requirements
+- TODO
 
-# Resources
+## Diskussion
 
-  * Discussion: https://groups.google.com/forum/#!topic/dynatree/bUvVMEWQltk
-  * Dynatree based sample: http://popmodels.cancercontrol.cancer.gov/gsr/search/
-  * http://test.cita.uiuc.edu/aria/tree/tree1.php
-
-
-# Open questions and todos
+**Resources**
+- Discussion: https://groups.google.com/forum/#!topic/dynatree/bUvVMEWQltk
+- Dynatree based sample: http://popmodels.cancercontrol.cancer.gov/gsr/search/
+- http://test.cita.uiuc.edu/aria/tree/tree1.php
 
   * If the performance hit is reasonable, ´aria´ should be enabled by default.
   * Testing with ChromVox and VoiceOver: The reader does not work as expected (by me)
@@ -28,8 +28,10 @@ Seems that focus changes using the keyboard are not recognices reliably.
 Maybe because we dropped the `<a>` tags in the markup?
 (We now use aria-activedescendant='true' instead).
 
+### Proposal
+(TODO)
 
-# Specification
+## Current Specification
 
 The plain markup (SpecMarkup) is enriched by ARIA roles and attributes.
 
