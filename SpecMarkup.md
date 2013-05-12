@@ -1,21 +1,23 @@
 ## Vision
-Fancytree should be filterable using search terms.
+Fancytree should generate clean html markup.
 
 ## Status
-
-This feature is already implemented ([see demo](http://wwwendt.de/tech/fancytree/demo/)).
+This feature is already implemented.
 
 Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 
 **Please discuss here: <https://github.com/mar10/fancytree/issues/16>**
 
 ## Requirements
-- We don't use `<a>` tags anymore. Should we?
-- Still issues with ARIA: SpecAria
+- As simple as possible.
+- Element structure and class names should provide maximum flexibility for CSS styles, etc.
 
 ## Diskussion
 ### Resources
 ### Problems
+- We don't use `<a>` tags anymore. Should we?
+- Still issues with ARIA: SpecAria
+
 ### Proposal
 
 ## Current Specification
