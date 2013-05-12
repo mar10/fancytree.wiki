@@ -1,1 +1,69 @@
-TODO
+## Vision
+Trees should support selection of one ore more nodes.
+
+## Status
+This feature is already implemented ([demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)).
+
+Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
+
+## Requirements
+- Nodes may have a state ´selected´, which is independent from the `active` state.
+- There must be a visual representation, that makes this distinguishable.
+- The selection state must be easily queried by JS. It must also easily be submitted to the server.
+- Selection must be controllable using events (i.e. return false on `beforeSelect`).
+- Selection must possible using checkboxes.  
+  Checkboxes may be hidden globally or by node.  
+  Checkboxes may be disabled globally or by node.
+- Selection must be possible using the API.
+- We support different modes
+    - **single**  
+      Only one (or no) node is selected at any time. Selecting another node will deselect the previous.
+    - **multi**  
+      No, one, or more nodes may be selected at any time.
+    - **multi-hier**  
+      No, one, or more nodes may be selected at any time.  
+      (De)selecting a parent node will (de)select *all* children.  
+      If some (but not all) descendants of a node are selected, this node is displayed as 'partly
+      selected'
+
+
+## Diskussion
+The feature is basically working, but currently there are some main issues and open questions:
+
+1. **Precedence in simple mode**  
+    When the tree source data (or initial Ajax response) contains more than one selected node, 
+    should we fix it? If so: how?  
+1. **Precedence in multi-hier mode**  
+    When the tree source data (or initial Ajax response) contains inconsistent data, should we fix it?  
+    If so: how?  
+    Example: a node is marked as selected, but it's children are not. Should we select all children, 
+    or deselect the parent?
+1. **Lazy trees in multi-hier mode**  
+    When we select a lazy/unloaded node, this means 'select all children'.  
+    Now we expand the parent, which triggers lazy loading. The response may contain unselected nodes; 
+    what now?
+1. **Persistence**  
+    This feature must be compatible with persistence (see [[SpecPersist]])
+
+### Proposal
+We assume the following use case as most likely:
+
+> The server does maintain the tree structure, but not the selection state. For example we have a hierarchical structure of options, but any user will choose it's own selection set.  
+If the user has finished it's selections, she will submit this data to the server (or the selection set is only used by client-side JavaScript).
+
+This allows the following decisions:
+- When a user expresses a wish by actively selecting a node, this takes precedence.  
+  So if we select a lazy parent, then expand it, all children are expected to be selected, 
+  even if the server sends them unselected.
+- If the server sends selected nodes, we treat this as initial default selection.
+- If this data is inconsistent, we don't repair it!
+
+**Note:** we should also make the following - less likely - use case possible:
+
+> The tree represents a single data model that is maintained on the server.
+> Selecting a node will modify the global data.
+> If the tree sends selected nodes, this should take precedence.
+
+## Current Specification
+
+**TODO** (see the demo)
