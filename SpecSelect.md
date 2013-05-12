@@ -43,7 +43,7 @@ The feature is basically working, but currently there are some main issues and o
     Now we expand the parent, which triggers lazy loading. The response may contain unselected nodes; 
     what now?
 1. **Persistence**  
-    This feature must be compatible with persistence (see [[SpecPersist]])
+    This feature must be compatible with persistence (see [[SpecPersistence]])
 
 ### Proposal
 We assume the following use case as most likely:
@@ -58,9 +58,10 @@ This allows the following decisions:
 - If the server sends selected nodes, we treat this as initial default selection.
 - If this data is inconsistent, we don't repair it!
 
-**Note:** we should also make the following - less likely - use case possible:
+But we should also make the following - less likely - use case possible:
 
-> The tree represents a single data model that is maintained on the server.
+> The tree represents a single data model that is maintained on the server - or the
+> server maintains the tree model by user.
 > Selecting a node will modify the global data.
 > If the tree sends selected nodes, this should take precedence.
 
