@@ -2,7 +2,6 @@
 Fancytree should ...
 
 ## Status
-
 This feature is already implemented ([see demo](http://wwwendt.de/tech/fancytree/demo/)).
 
 Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
@@ -13,11 +12,9 @@ Yet there are still open questions, so this feature is open for discussion and t
 - TODO
 
 ## Diskussion
-
-**Resources**
-
+### Resources
 - link 1
-
+### Problems
 ### Proposal
 
 ## Current Specification
