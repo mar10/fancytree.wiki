@@ -14,12 +14,11 @@ Yet there are still open questions, so this feature is open for discussion and t
 - A tree should be controllable using a screen reader
 
 ## Diskussion
-
-**Resources**
+### Resources
 - Discussion: https://groups.google.com/forum/#!topic/dynatree/bUvVMEWQltk
-- Dynatree based sample: http://popmodels.cancercontrol.cancer.gov/gsr/search/
 - http://test.cita.uiuc.edu/aria/tree/tree1.php
 
+### Problems
 - Testing with ChromeVox and VoiceOver:  
   The reader does not work as expected (by me)
 - To which elements should we add role='tree item,' aria-selected, aria-activedescendant, etc.?
