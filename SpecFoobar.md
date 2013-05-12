@@ -1,11 +1,12 @@
 ## Vision
 
-
 ## Status
 
+## Requirements
 
 ## Diskussion
 
+### Proposal
 
 ## Current Specification
 
