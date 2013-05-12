@@ -8,6 +8,9 @@ The 'jquery.fancytree.persist.js' extension is already available
 
 Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 
+**Please discuss here: <https://github.com/mar10/fancytree/issues/11>**
+
+
 ## Requirements
 - When a page is refreshed, or visited after a given time, the tree status should be maintained.
 - The tree state should be stored in cookies.
