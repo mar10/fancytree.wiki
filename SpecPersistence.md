@@ -22,18 +22,18 @@ Yet there are still open questions, so this feature is open for discussion and t
 ## Diskussion
 The feature is basically working, but currently there are some main issues and open questions:
 
-1. events  
+1. **Events**  
     When node is re-activated, should the `activate` event be fired again?
-1. precedence
+1. **Precedence**  
     When we reload, and the tree data (or initial Ajax response) contains nodes with a status
     (i.e. active, expanded, selected) should we still override this with the cookie information?
-1. lazy trees:  
+1. **Lazy trees**  
     When a page with a lazy tree is reloaded, expanded nodes may no longer be available.  
     To retain the active node, it may be necessary reload it's parent nodes via ajax first.
-1. multi-hier selection
+1. **Multi-hier selection**  
     This feature must be compatible with`selectMode: 3` (see [[SpecSelect]])
 
 
 ## Current Specification
 
-**TODO**
+**TODO** (see the demo)
