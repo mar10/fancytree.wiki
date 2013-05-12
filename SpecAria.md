@@ -3,14 +3,15 @@ Fancytree should be WAI-ARIA compliant.
 
 ## Status
 
-There is an experimental extension ([see demo](http://wwwendt.de/tech/fancytree/demo/sample-form.html)).
+There is an *experimental* extension ([see demo](http://wwwendt.de/tech/fancytree/demo/sample-form.html)).
 
 Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 
-**Please discuss here: <https://github.com/mar10/fancytree/issues/999>**
+**Please discuss here: <https://github.com/mar10/fancytree/issues/14>**
 
 ## Requirements
-- TODO
+- If the performance hit is reasonable, ´aria´ should be enabled by default.
+- A tree should be controllable using a screen reader
 
 ## Diskussion
 
@@ -19,21 +20,21 @@ Yet there are still open questions, so this feature is open for discussion and t
 - Dynatree based sample: http://popmodels.cancercontrol.cancer.gov/gsr/search/
 - http://test.cita.uiuc.edu/aria/tree/tree1.php
 
-  * If the performance hit is reasonable, ´aria´ should be enabled by default.
-  * Testing with ChromVox and VoiceOver: The reader does not work as expected (by me)
-  * to which elements should we add role='tree item,' aria-selected, aria-activedescendant, etc.?
-
-The dynatree based sample above works better than the current FT implementation.
-Seems that focus changes using the keyboard are not recognices reliably.
-Maybe because we dropped the `<a>` tags in the markup?
-(We now use aria-activedescendant='true' instead).
+- Testing with ChromeVox and VoiceOver:  
+  The reader does not work as expected (by me)
+- To which elements should we add role='tree item,' aria-selected, aria-activedescendant, etc.?
+- The dynatree based sample (<http://popmodels.cancercontrol.cancer.gov/gsr/search/>) works better 
+  than the current Fancytree implementation.  
+  Seems that focus changes using the keyboard are not recognices reliably.
+  Maybe because we dropped the `<a>` tags in the markup?
+  (We now use aria-activedescendant='true' instead).
 
 ### Proposal
 (TODO)
 
 ## Current Specification
 
-The plain markup (SpecMarkup) is enriched by ARIA roles and attributes.
+The plain markup ([[SpecMarkup]]) is enriched by ARIA roles and attributes.
 
 ```html
 <div id="tree">
