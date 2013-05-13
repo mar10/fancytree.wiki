@@ -27,14 +27,14 @@ A node 'item 1' with one sub node 'Sub item 1.1' is rendered like this (assuming
 ```html
 <div id="tree">
   <ul class="fancytree-container" tabindex="0" >
-    <li class="">
+    <li class="">  <!-- A reference to the FancytreeNode instance is stored in the ftnode property. -->
       <span class="fancytree-node fancytree-exp-n fancytree-ico-c">
         <span class="fancytree-expander"></span>
         <span class="fancytree-icon"></span>
         <span class="fancytree-title" title="Look, a tool tip!">Item1 with tooltip</span>
       </span>
       <ul>
-        <li class="">
+        <li class="">  <!-- A reference to the FancytreeNode instance is stored in the ftnode property. -->
           <span class="fancytree-node fancytree-active fancytree-has-children focused fancytree-exp-c fancytree-ico-c">
             <span class="fancytree-expander"></span>
             <span class="fancytree-icon"></span>
