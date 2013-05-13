@@ -9,8 +9,8 @@ Yet there are still open questions, so this feature is open for discussion and t
 **Please discuss here: <https://github.com/mar10/fancytree/issues/14>**
 
 ## Requirements
-- If the performance hit is reasonable, ´aria´ should be enabled by default.
 - A tree should be controllable using a screen reader
+- If the performance hit is reasonable, ´aria´ should be enabled by default.
 
 ## Diskussion
 ### Resources
@@ -20,6 +20,9 @@ Yet there are still open questions, so this feature is open for discussion and t
 ### Problems
 - Testing with ChromeVox and VoiceOver:  
   The reader does not work as expected (by me)
+- How can 'compliant' be defended.  Is there an authorative test suite?  
+  Different screen readers seem to behave differently. 
+  Which should we use as a reference?
 - To which elements should we add role='tree item,' aria-selected, aria-activedescendant, etc.?
 - The dynatree based sample (<http://popmodels.cancercontrol.cancer.gov/gsr/search/>) works better 
   than the current Fancytree implementation.  
