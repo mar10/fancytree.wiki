@@ -12,9 +12,13 @@ Yet there are still open questions, so this feature is open for discussion and t
 - TODO
 
 ## Discussion
+
 ### Resources
 - link 1
+
 ### Known Problems
+1. ...
+
 ### Proposal
 
 ## Current Specification
