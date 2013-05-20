@@ -11,10 +11,10 @@ Yet there are still open questions, so this feature is open for discussion and t
 ## Requirements
 - TODO
 
-## Diskussion
+## Discussion
 ### Resources
 - link 1
-### Problems
+### Known Problems
 ### Proposal
 
 ## Current Specification
