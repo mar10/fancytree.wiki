@@ -15,3 +15,4 @@ If you like to contribute, you can do this in many ways:
     - Create a feature branch  
       <http://git-scm.com/book/en/Distributed-Git-Contributing-to-a-Project#Public-Small-Project>
     - Create a pull-request
+      <https://help.github.com/articles/using-pull-requests>
