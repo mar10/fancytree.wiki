@@ -1,19 +1,29 @@
 If you like to contribute, you can do this in many ways:
 
 - Use Fancytree and send feedback.
-- Have a look at the RFCs in the Wiki and provide feedback.
 - Create issues for bugs or features requests (see 'Report Issues').
-- Fix bugs or propose features (see 'Contribute Source' below).
+- Have a look at the RFCs in the Wiki and provide feedback.
+- Fix bugs or propose features (see 'Contribute Source Code').
 
 ### Report Issues
 - Please make sure that there is not already an existing issue for this problem/request.  
-  Use the search function to find out
-- If it's a bug report:  
-  - Carefully describe the required steps to reproduce the failure. 
+  Use the search function to find out.  
+  If you have additional information, add a comment.
+- If it's a **bug report**:  
+  **Please help us to help you.**
+  - Carefully describe the required steps to reproduce the failure!
   - Give additional information: what browser/version? What jQuery / jQuery UI / Fancytree version?
-- If it's a feature request:  
+  - What output do you see in the browser's debug console?
+  - Create a test case.  
+    E.g. attach an html file, post a link to a sample page, upload a sample on http://jsfiddle.net/, ...
+  - Maybe attach a patch file or describe a potential fix?
+- If it's a **feature request**:  
   - What are you trying to accomplish? 
-  - Why is this a cool featuere? Give use cases
+  - Why is this a cool feature? Give use cases. 
+  - Can you propose a specification? Are there similar implementations in other projects?
+    Add references or screenshots if you have some.  
+    Remember that the general API must stay generic, extensible, and consistent.
+    How will this interfere with existing API and functionality.
 
 ### Contribute Source Code
 
