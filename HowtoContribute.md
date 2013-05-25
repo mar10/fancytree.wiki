@@ -2,17 +2,33 @@ If you like to contribute, you can do this in many ways:
 
 - Use Fancytree and send feedback.
 - Have a look at the RFCs in the Wiki and provide feedback.
+- Create issues for bugs or features requests (see 'Report Issues').
 - Fix bugs or propose features (see 'Contribute Source' below).
 
-### Contribute source code
+### Report Issues
+- Please make sure that there is not already an existing issue for this problem/request.  
+  Use the search function to find out
+- If it's a bug report:  
+  - Carefully describe the required steps to reproduce the failure. 
+  - Give additional information: what browser/version? What jQuery / jQuery UI / Fancytree version?
+- If it's a feature request:  
+  - What are you trying to accomplish? 
+  - Why is this a cool featuere? Give use cases
 
-- Style guide is basically <http://contribute.jquery.org/style-guide/js/>  
+### Contribute Source Code
+
+- **Fork the repository** on GitHub and checkout your fork to your computer.
+- I think it's reccomended to
+  [create a feature branch](http://git-scm.com/book/en/Distributed-Git-Contributing-to-a-Project#Public-Small-Project) then, but for small fixes that may be oversized.
+- The **style guide** is basically <http://contribute.jquery.org/style-guide/js/>  
   Try to stick to the current code style.
-- Run `grunt test` from the console in your checkout folder.
-- Test the code. Add unit tests.
-- Code
-    - Fork this repo on GitHub
-    - Create a feature branch  
-      <http://git-scm.com/book/en/Distributed-Git-Contributing-to-a-Project#Public-Small-Project>
-    - Create a pull-request
-      <https://help.github.com/articles/using-pull-requests>
+- **Test** the code. Add unit tests when possible.
+- Does your change break any demos? Should new demos be added?  
+  What about the documentation: should it be updated?
+- For the testing framework **install [node.js](http://nodejs.org/)** then run `npm install` 
+  from the source folder.  
+- After that you can **run `grunt test`** from the console in your checkout folder.  
+  This will run the [jshint](http://www.jshint.com/about/) checker and the unit test suite.
+- Note that also [Travis](https://travis-ci.org/) is configured to do this for every checkin 
+  (and pull request).
+- [Create a pull-request](https://help.github.com/articles/using-pull-requests>).
