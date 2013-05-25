@@ -32,7 +32,7 @@ A node 'item 1' with one sub node 'Sub item 1.1' is rendered like this (assuming
 
 ```html
 <div id="tree">
-  <ul class="fancytree-container" tabindex="0" >
+  <ul class="ui-fancytree fancytree-container" tabindex="0" >
     <li class="">  <!-- A reference to the FancytreeNode instance is stored in the li.ftnode property. -->
       <span class="fancytree-node fancytree-exp-n fancytree-ico-c">
         <span class="fancytree-expander"></span>
