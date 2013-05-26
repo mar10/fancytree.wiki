@@ -27,4 +27,4 @@ Yet there are still open questions, so this feature is open for discussion and t
 
 ## Current Specification
 
-**TODO** (see the demos)
+<https://github.com/mar10/fancytree/blob/master/src/jquery.fancytree.sampleextension.js>
