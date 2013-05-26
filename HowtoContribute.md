@@ -27,9 +27,13 @@ If you like to contribute, you can do this in many ways:
 
 ### Contribute Source Code
 
-- **Fork the repository** on GitHub and checkout your fork to your computer.
-- I think it's reccomended to
-  [create a feature branch](http://git-scm.com/book/en/Distributed-Git-Contributing-to-a-Project#Public-Small-Project) then, but for small fixes that may be oversized.
+- For small fixes, sending a simple patch may do, but
+  [The proposed procedure](http://git-scm.com/book/en/Distributed-Git-Contributing-to-a-Project#Public-Small-Project) is
+  - **Fork the repository** on GitHub and checkout your fork to your computer.
+  - Create your feature branch (`git checkout -b my-new-feature`)
+  - Commit your changes (`git commit -am "Add some feature"`)
+  - Push to the branch (`git push origin my-new-feature`)
+  - Create new Pull Request
 - The **style guide** is basically <http://contribute.jquery.org/style-guide/js/>  
   Try to stick to the current code style.
 - **Test** the code. Add unit tests when possible.
