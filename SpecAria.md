@@ -16,17 +16,18 @@ Yet there are still open questions, so this feature is open for discussion and t
 ### Resources
 - Discussion: https://groups.google.com/forum/#!topic/dynatree/bUvVMEWQltk
 - http://test.cita.uiuc.edu/aria/tree/tree1.php
+- http://jqueryui.com/menu/
 
 ### Problems
 - Testing with ChromeVox and VoiceOver:  
   The reader does not work as expected (by me)
-- How can 'compliant' be defended.  Is there an authorative test suite?  
+- How can 'compliant' be defined.  Is there an authorative test suite?  
   Different screen readers seem to behave differently. 
   Which should we use as a reference?
 - To which elements should we add role='tree item,' aria-selected, aria-activedescendant, etc.?
 - The dynatree based sample (<http://popmodels.cancercontrol.cancer.gov/gsr/search/>) works better 
   than the current Fancytree implementation.  
-  Seems that focus changes using the keyboard are not recognices reliably.
+  Seems that focus changes using the keyboard are not recognised reliably.
   Maybe because we dropped the `<a>` tags in the markup?
   (We now use aria-activedescendant='true' instead).
 
