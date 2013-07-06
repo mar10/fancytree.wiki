@@ -25,6 +25,10 @@ Yet there are still open questions, so this feature is open for discussion and t
 ### Problems
 ### Proposal
 
+
 ## Current Specification
 
-<https://github.com/mar10/fancytree/blob/master/src/jquery.fancytree.sampleextension.js>
+A sample extension (childcounter) is available as
+[live demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html)
+and as 
+[annotated source](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.sampleextension.html)
