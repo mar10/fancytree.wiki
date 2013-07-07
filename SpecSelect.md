@@ -18,12 +18,13 @@ Yet there are still open questions, so this feature is open for discussion and t
   Checkboxes may be disabled globally or by node.
 - Selection must be possible using the API.
 - We support different modes
-    - **single**  
+    - **1: single**  
       Only one (or no) node is selected at any time. Selecting another node will deselect the previous.
-    - **multi**  
+    - **2: multi**  
       No, one, or more nodes may be selected at any time.
-    - **multi-hier**  
+    - **3: multi-hier**  
       No, one, or more nodes may be selected at any time.  
+      In this mode only the selection status of **end nodes** (i.e. leaves) is relevant!.  
       (De)selecting a parent node will (de)select *all* children.  
       If some (but not all) descendants of a node are selected, this node is displayed as 'partly
       selected'
