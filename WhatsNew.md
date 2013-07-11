@@ -56,7 +56,7 @@ nodes is partly expanded, only those visible nodes will have DOM elements.
   * Filter support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html))
   * [WAI-ARIA](http://www.w3.org/WAI/intro/aria.php) support
   * HTML markup changed (not using `<a>` tags)
-  * New skins (windows 7, Lion)
+  * New skins (Windows 7, [OS X] Lion)
 
 
 ## Other improvements
