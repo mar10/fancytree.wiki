@@ -32,7 +32,7 @@ We have a tree data structure as the backbone, i.e. a `Fancytree` object that
 contains a hierarchical structure of `FancytreeNode`s.
 
 This structure can be initialized by parsing an `<ul>` element, as well as 
-sending an Ajax request or supply an JavaScript data structure or generator 
+sending an Ajax request or supplying a JavaScript data structure or generator 
 function.
 
 The tree can be accessed and modified using an extensive API like `tree.findNode()` 
@@ -52,10 +52,10 @@ nodes is partly expanded, only those visible nodes will have DOM elements.
   * More consistent API, using naming conventions and best practice from jQuery UI widgets.
   * Table tree support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html) )
   * Mac-style [column view] support [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html)
-  * The tree now behaves more like a form control, i.e. it is 'tababble' [example](http://wwwendt.de/tech/fancytree/demo/sample-form.html).
+  * The tree now behaves more like a form control, i.e. it is 'tabbable' [example](http://wwwendt.de/tech/fancytree/demo/sample-form.html).
   * Filter support [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html).
   * [WAI-ARIA](http://www.w3.org/WAI/intro/aria.php) support
-  * Html markup changed (not using `<a>` tags).
+  * HTML markup changed (not using `<a>` tags).
   * New skins (windows 7, Lion)
 
 
