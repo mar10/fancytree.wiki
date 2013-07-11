@@ -47,15 +47,15 @@ nodes is partly expanded, only those visible nodes will have DOM elements.
 *Note:* Not all of this is yet finished.
 
   * More robust on (parallel) asynchronous operations (using deferreds/promises)
-  * Better maintainability using an extension-module pattern<br>The final design was inspired by http://www.jstree.com/, which features a pretty cool plugin concept:<br>credits to Ivan Bozhanov!
+  * Better maintainability using an extension-module pattern<br>The final design was inspired by [jsTree](http://www.jstree.com/), which features a pretty cool plugin concept:<br>credits to Ivan Bozhanov!
   * More flexible initialization (unified `source` option)
   * More consistent API, using naming conventions and best practice from jQuery UI widgets.
-  * Table tree support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html) )
-  * Mac-style [column view] support [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html)
-  * The tree now behaves more like a form control, i.e. it is 'tabbable' [example](http://wwwendt.de/tech/fancytree/demo/sample-form.html).
-  * Filter support [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html).
+  * Table tree support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html))
+  * Mac-style [column view] support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html))
+  * The tree now behaves more like a form control, i.e. it is 'tabbable' ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
+  * Filter support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html))
   * [WAI-ARIA](http://www.w3.org/WAI/intro/aria.php) support
-  * HTML markup changed (not using `<a>` tags).
+  * HTML markup changed (not using `<a>` tags)
   * New skins (windows 7, Lion)
 
 
@@ -65,7 +65,7 @@ nodes is partly expanded, only those visible nodes will have DOM elements.
   * Using a [DVCS](http://en.wikipedia.org/wiki/Distributed_revision_control) (i.e. Git) instead of Subversion
   * Moved from Google Code to GitHub.
   * The code uses [strict mode](http://ejohn.org/blog/ecmascript-5-strict-mode-json-and-more/) and passes [JS Hint](http://www.jshint.com).
-  * API documentation now based on [JSDoc 3](https://github.com/jsdoc3/jsdoc#readme)([browse the API docs](http://wwwendt.de/tech/fancytree/doc/jsdoc/index.html)).
+  * API documentation now based on [JSDoc 3](https://github.com/jsdoc3/jsdoc#readme) ([browse the API docs](http://wwwendt.de/tech/fancytree/doc/jsdoc/index.html)).
   * Test coverage was improved ([run unit tests](http://wwwendt.de/tech/fancytree/test/unit/test-core.html)).
   * smaller?
   * faster?
