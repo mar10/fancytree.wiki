@@ -1,9 +1,11 @@
-* [Overview](Home)
-* [Tutorials](TutorialIndex)
-* [Extensions](ExtensionIndex)
-* [FAQ](FAQ)
-* [Howtos](Howto)
-* [RFCs](SpecIndex)
+** Index **
+
+* [[Overview|Home]]
+* [[Tutorials|TutorialIndex]]
+* [[Extensions|ExtensionIndex]]
+* [[FAQ|FAQ]]
+* [[Howtos|Howto]]
+* [[RFCs|SpecIndex]]
   - [[SpecAria]] `*`
   - [[SpecExtensions]] `*`
   - [[SpecFilter]] `*`

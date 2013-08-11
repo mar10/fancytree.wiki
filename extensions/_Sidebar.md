@@ -1,10 +1,12 @@
-* [Overview](Home)
-* [Tutorials](TutorialIndex)
-* [Extensions](ExtIndex)
-  - [dnd](ExtDnd)
-* [FAQ](FAQ)
-* [Howtos](Howto)
-* [RFCs](SpecIndex)
+** Index **
+
+* [[Overview|Home]]
+* [[Tutorials|TutorialIndex]]
+* [[Extensions|ExtensionIndex]]
+  - [[dnd|ExtDnd]]
+* [[FAQ|FAQ]]
+* [[Howtos|Howto]]
+* [[RFCs|SpecIndex]]
 * [API Documentation](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
 * [Online Demo](http://www.wwwendt.de/tech/fancytree/demo/)
 * [Project Home](https://github.com/mar10/fancytree/)

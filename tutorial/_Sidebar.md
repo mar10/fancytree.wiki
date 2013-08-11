@@ -1,4 +1,4 @@
-##### Index
+** Index **
 
 * [[Overview|Home]]
 * [[Tutorials|TutorialIndex]]
