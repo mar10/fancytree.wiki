@@ -1,6 +1,6 @@
-Welcome to the fancytree wiki!
+**Note:** Documentation is currently under construction!
 
-![[teaser1.png]]
+Here is what we have:
 
 ### Docs
 
@@ -19,3 +19,5 @@ Welcome to the fancytree wiki!
 This documents discuss and specify distinct features:
 
 [[SpecIndex]]
+
+![[teaser1.png]]

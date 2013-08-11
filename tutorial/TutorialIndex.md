@@ -2,8 +2,10 @@
 
 The most simple way to create a tree is like that:
 
-# Include jQuery, jQuery UI, and the Fancytree library
-# Define 
+1 Include jQuery, jQuery UI, and the Fancytree library
+1 Define an `<div>` element where the tree should appear
+1 Run the example
+
 
 ```html
 <!DOCTYPE html>
