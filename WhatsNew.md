@@ -1,4 +1,5 @@
-# Design goals, new and changed features
+*Design goals, new and changed features, compared to Dynatree 1.x.*
+
 ## Motivation
 
 While [DynaTree 1.x](http://dynatree.googlecode.com) seems to work well for many users, bug-fixing 
