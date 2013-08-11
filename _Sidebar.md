@@ -1,11 +1,11 @@
-* [Overview](Home)
+* [[Overview2|Home]]
   - [[Concepts]]
   - [[WhatsNew]]
   - [[HowtoContribute]]
-* [Tutorials](TutorialIndex)
-* [Extensions](ExtensionIndex)
+* [Tutorials|TutorialIndex]
+* [Extensions|ExtensionIndex]
 * [FAQ](FAQ)
-* [Howtos](Howtos)
+* [Howtos](Howto)
 * [RFCs](SpecIndex)
 * [API Documentation](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
 * [Online Demo](http://www.wwwendt.de/tech/fancytree/demo/)

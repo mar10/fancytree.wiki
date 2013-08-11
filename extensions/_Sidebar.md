@@ -3,7 +3,7 @@
 * [Extensions](ExtIndex)
   - [dnd](ExtDnd)
 * [FAQ](FAQ)
-* [Howtos](Howtos)
+* [Howtos](Howto)
 * [RFCs](SpecIndex)
 * [API Documentation](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
 * [Online Demo](http://www.wwwendt.de/tech/fancytree/demo/)

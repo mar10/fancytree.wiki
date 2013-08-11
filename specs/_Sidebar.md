@@ -2,7 +2,7 @@
 * [Tutorials](TutorialIndex)
 * [Extensions](ExtensionIndex)
 * [FAQ](FAQ)
-* [Howtos](Howtos)
+* [Howtos](Howto)
 * [RFCs](SpecIndex)
   - [[SpecAria]] `*`
   - [[SpecExtensions]] `*`
