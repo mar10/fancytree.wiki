@@ -1,7 +1,10 @@
 Welcome to the fancytree wiki!
 
+![[teaser1.png]]
+
 ### Docs
 
+* [[TutorialIndex]]
 * [[WhatsNew]]
 * [API Documentation](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/index.html)
 * [Online Demo](http://www.wwwendt.de/tech/fancytree/demo/index.html)

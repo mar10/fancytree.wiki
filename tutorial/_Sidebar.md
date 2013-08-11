@@ -1,5 +1,5 @@
-![logo](../logo.png)
+![logo](logo.png)
 
 * [[Home]](Documentation Home)
 * [[TutorialIndex]] `*`
-  * [[TutorialOverview]]
+  - [[TutorialOverview]]
