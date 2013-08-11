@@ -1,1 +1,1 @@
-![Fancytree](logo.png "Fancytree")
+![Fancytree](logo.png "Fancytree") Fancytree Documentation
