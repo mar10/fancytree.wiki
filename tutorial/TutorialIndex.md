@@ -2,47 +2,40 @@
 
 The most simple way to create a tree is like that:
 
-{{{html
+```html
 <!DOCTYPE html>
 <html>
 <head>
   <title>Fancytree - Example</title>
-
-  <script src="../lib/jquery.js" type="text/javascript"></script>
-  <script src="../lib/jquery-ui.custom.js" type="text/javascript"></script>
-
+  <!-- Include jQuery and jQuery UI -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js" type="text/javascript"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js" type="text/javascript"></script>
+  <!-- Include Fancytree -->
   <link href="../src/skin-win8/ui.fancytree.css" rel="stylesheet" type="text/css">
   <script src="../src/jquery.fancytree.js" type="text/javascript"></script>
-
+  <!-- Initialize the tree when page is loaded -->
   <script type="text/javascript">
     $(function(){
-      // Initialize the tree using default options
+      // Create the tree inside the <div id="tree"> element.
+      // Using the default options, so the tree nodes are constructed from the nested <ul>/<li> elements.
       $("#tree").fancytree();
     });
   </script>
 </head>
 
 <body>
+  <!-- Define where the tree should appear-->
   <div id="tree">
-    <ul id="treeData" style="display: none;">
-      <li id="id1" title="Look, a tool tip!">item1 with key and tooltip
-      <li id="id2">item2
-      <li id="id3" class="folder">Folder with some children
+    <ul style="display: none;">
+      <li id="id1" class="folder">Root node
         <ul>
-          <li id="id3.1">Sub-item 3.1
-            <ul>
-              <li id="id3.1.1">Sub-item 3.1.1
-              <li id="id3.1.2">Sub-item 3.1.2
-            </ul>
-          <li id="id3.2">Sub-item 3.2
-            <ul>
-              <li id="id3.2.1">Sub-item 3.2.1
-              <li id="id3.2.2">Sub-item 3.2.2
-            </ul>
+          <li id="id1.1">Sub-item 1.1
+          <li id="id1.2">Sub-item 1.2
         </ul>
+    </ul>
   </div>
 </body>
 </html>	
-}}}
+```
 
 ## References
