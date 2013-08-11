@@ -3,10 +3,10 @@
   - [[WhatsNew]]
   - [[HowtoContribute]]
 * [Tutorials](TutorialIndex)
-* [[ExtensionIndex]]
-* [[FAQ]]
-* [[Howtos]]
-* [[SpecIndex]]
+* [Extensions](ExtensionIndex)
+* [FAQ](FAQ)
+* [Howtos](Howtos)
+* [RFCs](SpecIndex)
 * [API Documentation](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
 * [Online Demo](http://www.wwwendt.de/tech/fancytree/demo/)
 * [Project Home](https://github.com/mar10/fancytree/)
