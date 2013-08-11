@@ -1,9 +1,11 @@
-[[../logo.png]]
+![logo](../logo.png)
 
-* [[Home]]<br>
-* [[SpecAria]] `*`
-* [[SpecExtensions]] `*`
-* [[SpecFilter]] `*`
-* [[SpecMarkup]] `*`
-* [[SpecPersistence]] `*`
-* [[SpecSelect]] `*`
+* [[Wiki Home]]
+* [[SpecIndex]]
+
+	* [[SpecAria]] `*`
+	* [[SpecExtensions]] `*`
+	* [[SpecFilter]] `*`
+	* [[SpecMarkup]] `*`
+	* [[SpecPersistence]] `*`
+	* [[SpecSelect]] `*`

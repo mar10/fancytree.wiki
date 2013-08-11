@@ -1,8 +1,8 @@
-[[../logo.png]]
+![logo](../logo.png)
 
 * [[Home]](Documentation Home)
 * [[TutorialIndex]] `*`
-  * [[SpecExtensions]] `*`
+  * [[Overview]] `*`
   * [[SpecFilter]] `*`
   * [[SpecMarkup]] `*`
   * [[SpecPersistence]] `*`

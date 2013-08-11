@@ -9,14 +9,10 @@ Welcome to the fancytree wiki!
 * [[HowtoContribute]]
 * [[SequenceDiagram]]
 
+### Further references
+
 ### Specs (Requests For Comment)
 
-This documents discuss and specify distinct features.  
-`*` marks features that are still work in progress: 'requests for comments'!
+This documents discuss and specify distinct features:
 
-* [[SpecAria]] `*`
-* [[SpecExtensions]] `*`
-* [[SpecFilter]] `*`
-* [[SpecMarkup]] `*`
-* [[SpecPersistence]] `*`
-* [[SpecSelect]] `*`
+[[SpecIndex]]
