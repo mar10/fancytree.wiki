@@ -1,11 +1,13 @@
-[[logo.png]]
-
-* [[Home Overview]]
+* [Overview](Home)
   - [[Concepts]]
   - [[WhatsNew]]
   - [[HowtoContribute]]
-* [[TutorialIndex Tutorial]]
-* [[]]
-* [API Documentation](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/index.html)
-* [Online Demo](http://www.wwwendt.de/tech/fancytree/demo/index.html)
-* [Fiddle](http://jsfiddle.net/mar10/4GjRv/)
+* [Tutorials](TutorialIndex)
+* [[ExtensionIndex]]
+* [[FAQ]]
+* [[Howtos]]
+* [[SpecIndex]]
+* [API Documentation](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
+* [Online Demo](http://www.wwwendt.de/tech/fancytree/demo/)
+* [Project Home](https://github.com/mar10/fancytree/)
+* [jsFiddle](http://jsfiddle.net/mar10/4GjRv/)

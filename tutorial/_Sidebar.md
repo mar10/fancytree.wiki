@@ -1,10 +1,11 @@
-* [[Home Documentation Home]]
+* [Overview](Home)
 * [[TutorialIndex]]
   - [[TutorialInitialize]]
   - [[TutorialLazyload]]
 * [[ExtensionIndex]]
-* FAQ
-* Howtos
+* [[FAQ]]
+* [[Howtos]]
+* [[SpecIndex]]
 * [API Documentation](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
 * [Online Demo](http://www.wwwendt.de/tech/fancytree/demo/)
 * [Project Home](https://github.com/mar10/fancytree/)

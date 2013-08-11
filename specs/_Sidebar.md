@@ -1,15 +1,15 @@
-![logo](../logo.png)
-
-<<<<<<< HEAD
-* [[Wiki Home]]
-=======
-* [[Home]]
->>>>>>> 9bc56b098a2f1842ba801ee522d678ac34c45631
+* [Overview](Home)
+* [[ExtensionIndex]]
+* [[FAQ]]
+* [[Howtos]]
 * [[SpecIndex]]
-
-	* [[SpecAria]] `*`
-	* [[SpecExtensions]] `*`
-	* [[SpecFilter]] `*`
-	* [[SpecMarkup]] `*`
-	* [[SpecPersistence]] `*`
-	* [[SpecSelect]] `*`
+  - [[SpecAria]] `*`
+  - [[SpecExtensions]] `*`
+  - [[SpecFilter]] `*`
+  - [[SpecMarkup]] `*`
+  - [[SpecPersistence]] `*`
+  - [[SpecSelect]] `*`
+* [API Documentation](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
+* [Online Demo](http://www.wwwendt.de/tech/fancytree/demo/)
+* [Project Home](https://github.com/mar10/fancytree/)
+* [jsFiddle](http://jsfiddle.net/mar10/4GjRv/)
