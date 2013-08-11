@@ -1,4 +1,4 @@
-** Index **
+**Index**
 
 * [[Overview|Home]]
 * [[Tutorials|TutorialIndex]]
@@ -12,7 +12,7 @@
   - [[SpecMarkup]] `*`
   - [[SpecPersistence]] `*`
   - [[SpecSelect]] `*`
-* [API Documentation](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
-* [Online Demo](http://www.wwwendt.de/tech/fancytree/demo/)
-* [Project Home](https://github.com/mar10/fancytree/)
-* [jsFiddle](http://jsfiddle.net/mar10/4GjRv/)
+* [API Documentation ^](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
+* [Online Demo ^](http://www.wwwendt.de/tech/fancytree/demo/)
+* [Project Home ^](https://github.com/mar10/fancytree/)
+* [jsFiddle ^](http://jsfiddle.net/mar10/4GjRv/)
