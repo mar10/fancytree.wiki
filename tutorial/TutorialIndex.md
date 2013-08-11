@@ -2,19 +2,9 @@
 
 The most simple way to create a tree is like that:
 
-1 Include jQuery, jQuery UI, and the Fancytree library
-1 Define an `<div>` element where the tree should appear
-1 Run the example
-
-
 ```html
-<!DOCTYPE html>
-<html>
 <head>
-  <title>Fancytree - Example</title>
-  <!-- Include jQuery and jQuery UI -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js" type="text/javascript"></script>
-  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js" type="text/javascript"></script>
+  [...]
   <!-- Include Fancytree -->
   <link href="../src/skin-win8/ui.fancytree.css" rel="stylesheet" type="text/css">
   <script src="../src/jquery.fancytree.js" type="text/javascript"></script>
@@ -22,25 +12,32 @@ The most simple way to create a tree is like that:
   <script type="text/javascript">
     $(function(){
       // Create the tree inside the <div id="tree"> element.
-      // Using the default options, so the tree nodes are constructed from the nested <ul>/<li> elements.
-      $("#tree").fancytree();
+      $("#tree").fancytree({ ... });
     });
   </script>
 </head>
-
 <body>
-  <!-- Define where the tree should appear-->
-  <div id="tree">
-    <ul style="display: none;">
-      <li id="id1" class="folder">Root node
-        <ul>
-          <li id="id1.1">Sub-item 1.1
-          <li id="id1.2">Sub-item 1.2
-        </ul>
-    </ul>
-  </div>
+  [...]
+  <!-- Define where the tree should appear -->
+  <div id="tree">...</div>
 </body>
 </html>	
 ```
 
-## References
+See also [initialization details](TutorialInitialize) and the [online sample]().
+
+
+## Lazy Loading
+
+## Event Handling
+
+## Selection and Checkboxes
+
+## Theming
+
+## Extensions
+
+### Drag'n'drop
+
+### Table Tree
+

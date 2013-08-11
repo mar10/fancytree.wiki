@@ -2,6 +2,7 @@
 * [Tutorials](TutorialIndex)
   - [[TutorialInitialize]]
   - [[TutorialLazyload]]
+  - [[TutorialEvents]]
 * [Extensions](ExtensionIndex)
 * [FAQ](FAQ)
 * [Howtos](Howtos)

@@ -1,6 +1,6 @@
 * [Overview](Home)
 * [Tutorials](TutorialIndex)
-* [Extensions](ExtensionIndex)
+* [Extensions](ExtIndex)
   - [dnd](ExtDnd)
 * [FAQ](FAQ)
 * [Howtos](Howtos)
