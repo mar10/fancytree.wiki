@@ -1,4 +1,4 @@
-## Fancytree HOWTO (cookbook for frequent tasks)
+*Fancytree HOWTO (cookbook for frequent tasks).*
 
 ### Initialization
 

@@ -2,9 +2,11 @@
 
 * [[Overview|Home]]
 * [[Tutorials|TutorialIndex]]
+  - [[TutorialIndex]]
   - [[TutorialInitialize]]
-  - [[TutorialLazyload]]
   - [[TutorialEvents]]
+  - [[TutorialLazyload]]
+  - [[TutorialExtensions]]
 * [[Extensions|ExtensionIndex]]
 * [[FAQ|FAQ]]
 * [[Howtos|Howto]]

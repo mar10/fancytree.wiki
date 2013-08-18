@@ -1,4 +1,4 @@
-## Getting Started
+    ## Getting Started
 
 The most simple way to create a tree is like that:
 
@@ -24,7 +24,8 @@ The most simple way to create a tree is like that:
 </html>	
 ```
 
-See also [initialization details](TutorialInitialize) and the [online sample]().
+See also [initialization details](TutorialInitialize) and the 
+[online sample](http://wwwendt.de/tech/fancytree/demo/sample-source.html).
 
 
 ## Lazy Loading

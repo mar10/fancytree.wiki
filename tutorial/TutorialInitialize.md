@@ -1,3 +1,15 @@
+**TODO**
+
+  * Link to demo page
+  * Sample for JS object
+    Which properties go to 'node.NAME'? All others are stored as 'node.data.NAME'
+  * Sample for <ul>/<li>  --> which properties can be passed as `class`?
+    see sample-events: uses data-foo=... and data-json
+  * Link to API-Doc
+    <http://www.wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeOptions>
+    <http://www.wwwendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData>
+
+
 ## Getting Started
 
 The most simple way to create a tree is like that:
