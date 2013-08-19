@@ -1,4 +1,3 @@
-**Note:** Fancytree.
 
 **Note:** Documentation is currently under construction!
 
