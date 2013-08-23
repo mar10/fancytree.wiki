@@ -55,22 +55,34 @@ with release 2.0.
 
 
   * Most attribute names, event names and method signatures have changed.
-```js
-// Fancytree              vs DynaTree
-// Attributes
-node.expanded             <= was node.bExpanded 
+  ```js
+  // Fancytree 2.x            | DynaTree 1.x
+  // -------------------------+------------------------------
+  // Requirements
 
-// Methods
-node.toggleSelected()     <= was node.toggleSelect() 
-node.setSelected()        <= node.select()
+  jQuery 1.5+                   jQuery 1.4+
+  (1.6+ recommended)
 
-// Events
-queryexpand(event, data)  <= onQueryExpand(flag, node)
-select(event, data)       <= onSelect(flag, node)
+  jQuery UI 1.8.6+              jQuery UI 1.7+ (?)
 
-// Options
-source                    <= initAjax, init
-```
+  // Attributes
+  node.expanded                 node.bExpanded 
+  node.selected                 node.bSelected
+  ...
+
+  // Methods
+  node.toggleSelected()         node.toggleSelect() 
+  node.setSelected()            node.select()
+  ...
+
+  // Events
+  queryExpand(event, data)      onQueryExpand(flag, node)
+  select(event, data)           onSelect(flag, node)
+  ...
+
+  // Options
+  source                    <= initAjax, init
+  ```
 
   * Some functionality is enabled as extension:
   ```js
@@ -126,21 +138,6 @@ source                    <= initAjax, init
 
 # Fancytree 2 Migration
 
-Requirements
-  DynaTree 1:
-    jQuery 1.4+
-    jQuery UI 1.7+ (?)
-  Fancytree 2:
-    jQuery 1.5+ (1.6+ recommended)
-    jQuery UI 1.8.6+
-
-node.data removed:
-  DynaTree 1:
-    node.bExpanded = true  // current status
-    node.bSelected = true 
-    node.data.expand = false  // status read from initialization source
-  Fancytree 2:
-    node.expanded = true  // current status
 
 
 Class names for initialization are now unified with node property names:
@@ -249,12 +246,9 @@ Lazy loading handling has changed:
 ### Misc.
 - DynaTree was renamed to Fancytree (also DynaTreeNode was renamed to FancytreeNode).
 - node.icon is no longer supported
-- onDeactivate was removed (use activate and check ctx.node.active instead).
 - DND no longer requires to implement onDragStart / onDrop (dnd is enabled if the extension is used)
 - node.getEventTargetType(event)
   -> $.ui.fancytree.getEventTargetType(event)
-- node.toggleSelect() --> node.toggleSelected()
-  node.select() --> node.setSelected()
 - class fancytree-radio must be set for the container (not node)
 - $("#tree2").fancytree("getRoot") --> $("#tree2").fancytree("getRoot")
 

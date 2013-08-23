@@ -1,6 +1,6 @@
 *Design goals and main concepts.*
 
-Fancytree is a refactored version of Dynatree. Read [[WhatsNew]] for detalis 
+Fancytree is a refactored version of Dynatree. Read [[WhatsNew]] for details 
 and migraton hints.
 
 ## Main design goals
