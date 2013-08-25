@@ -1,5 +1,11 @@
 
-**Note:** Documentation is currently under construction!
+*This documentation is still under construction!*
 
-Here is what we have ==>
-
+  1. Read the [[TutorialIndex]].
+  2. Try the [Example Browser](http://wwwendt.de/tech/fancytree/demo/) to 
+     play with live demos.  
+	 Click the `View source` link at the bottom of every page to see what's 
+	 going on.
+  3. See also the [API Reference](http://wwwendt.de/tech/fancytree/doc/jsdoc/) for details.
+  
+Here is the Table Of Content ==>

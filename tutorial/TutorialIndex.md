@@ -1,9 +1,16 @@
 ### Getting Started
 
-Download the project from GitHub. You will find the library and skins in the `src` and `dist` folders.
+Download the project from GitHub. You will find the library and skins in the 
+`src` and `dist` folders.
 
 
-### Embed Fancytree on the Web Page
+### Understand the Core Concpets
+
+This is *not* required for standard use cases, but you might want to come back 
+to read about the main [[Concepts]] later on.
+
+
+### Embed Fancytree on Your Web Page
 
 The most simple way to create a tree is like that:
 
@@ -50,7 +57,9 @@ Options can also be set *after* initialization using this syntax:
 $("#tree").fancytree("option", "checkbox", true);
 ```
 
-For more information see also the [complete list of available options](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeOptions) and the [Option Configurator](http://wwwendt.de/tech/fancytree/demo/sample-configurator.html).
+For more information see also the complete 
+[list of available options](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeOptions) 
+and the [Option Configurator](http://wwwendt.de/tech/fancytree/demo/sample-configurator.html).
 
 
 ### Define the Tree Data
@@ -73,11 +82,12 @@ There are several ways to define the actual tree data:
   2. Use the `source` option to load the data via ajax.
     ```js
       source: {
-        url: "ajax-tree-plain.json"
+        url: "/getTreeData",
+		cache: false
       },
       ...
     ```
-    The ajax service is expected to return valid JSON data:
+    The ajax service is expected to return [valid JSON](http://www.json.org/) data:
     ```json
     [{"title": "Node 1", "key": "1"},
      {"title": "Folder 2", "key": "2", "folder": true, "children": [
@@ -105,38 +115,61 @@ There are several ways to define the actual tree data:
       ...
     ```
     
-For more information see also [[TutorialInitialize]] and the 
+For more information see also [[TutorialLoadData]] and the 
 online sample](http://wwwendt.de/tech/fancytree/demo/sample-source.html).
 
 
 ### Event Handling
+
+Functionality can be added (and modified) by defining event handlers (i.e. 
+callback functions).
+
+Every event handler is passed a `data` argument, that contains information about 
+the event target.
+
 ```js
   $("#tree").fancytree({
     ...
     activate: function(event, data){
-      // acces node attributes
+      // A node was activated: display it's title:
       var node = data.node;
       $("#echoActive").text(node.title)
     },
-    expand: function(event, data){
-
+    beforeSelect: function(event, data){
+      // A node is about to be selected: prevent this, for 'folder'-nodes:
+      if( data.node.isFolder() ){
+		return false;
+	  }
     }
   });
 ```
+
+An alternative way to define event handlers is to bind them later to an 
+initialized tree. Note that the event name must be converted to lower case and
+prefixed with 'fancytree':
+```js
+  $("#tree").bind("fancytreebeforeselect", function(event, data){
+    ...
+  });
+```
+
+
 For more information see also [[TutorialEvents]],
 the [online sample](http://wwwendt.de/tech/fancytree/demo/sample-events.html), 
-and the [complete list of available events](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeEvents).
+and the complete 
+[list of available events](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeEvents).
 
 
 ### Lazy Loading
 
+Fancytree supports loading nodes *on demand*, i.e. only load data when a node is
+expanded for the first time.
+  
+In order to enable this, we can mark nodes as `lazy`. 
 ```js
   $("#tree").fancytree({
-    source: {
-      url: "/mytreedata",
-      cache: false
-    },
-    lazyload: function(e, data) {
+    source: [...], // the initial tree data should contain some nodes marked as 'lazy'
+    lazyload: function(event, data) {
       var node = data.node;
       data.result = {
         url: "/getBranchData",
@@ -146,8 +179,20 @@ and the [complete list of available events](http://wwwendt.de/tech/fancytree/doc
   });
 ```
 
+For more information see [[TutorialLoadData]].
 
-### API Access 
+
+### API Access
+
+Fancytree exposes an extensive, object oriented interface to query and manipulate
+the data model.
+
+For more information see also [[TutorialApi]],
+the [online sample](http://wwwendt.de/tech/fancytree/demo/sample-api.html), 
+and the reference of available
+[Fancytree methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree.html)
+and [FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/FancytreeNode.html).
+
 
 ### Selection and Checkboxes
 

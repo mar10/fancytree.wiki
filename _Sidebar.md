@@ -1,6 +1,6 @@
 **Index**
 
-* [[Overview|Home]]
+* [[Home]]
   - [[Concepts]]
   - [[WhatsNew]]
   - [[HowtoContribute]]
