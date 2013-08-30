@@ -19,32 +19,58 @@ Typically, jQuery Plugins wrap around an existing HTML element, tweak the
 appearance and add behavior.  
 Fancytree (as well as DynaTree) take a different approach here:
 
-We have a tree data structure as the backbone, i.e. a `Fancytree` object that
-contains a hierarchical structure of `FancytreeNode`s.
+We have a tree **data model** as the backbone, i.e. an instance of the  
+`Fancytree` class that contains a hierarchical structure of `FancytreeNode` objects.
 
-This structure can be initialized by parsing a `<ul>` element, as well as 
-sending an Ajax request or supplying a JavaScript data structure or generator 
-function.
+This structure is initialized on startup from a JavaScript data structure, an
+ajax JSON response or a generator function.  
+It is also possible to pass a reference to a `<ul>`/`<li>` element, which then will
+be parsed into the equivalent data model.
 
-The tree can be accessed and modified using an extensive API like `tree.findNode()` 
-or `node.setExpanded()`.
+The tree's data model can be accessed and modified using an extensive 
+**object oriented API** like `tree.findNode()` or `node.setExpanded()`.
 
-The HTML markup is only rendered on demand. If a large tree with 10.000
-nodes is partly expanded, only those visible nodes will have DOM elements.
+Most of these API methods will eventually call **hook functions**, which do the
+real work.  
+Hook functions are members of the Fancytree class, with a name prefixed 
+'tree...' or 'node...', for example `treeClear()` or `nodeRenderTitle()`.  
 
+Hook functions may be overloaded by **extension modules**, in order to implement new
+or customized functionality.  
+Some of the standard functionality is implemented as extension modules,
+for example the 'table' view or 'persistence' using cookies.
 
-*Note:* Not all of this is yet finished.
+Some API functions are potentially **asynchronous**. For example `node.setExpanded()`
+on a lazy node may have to issue an ajax request, wait for it's response and then
+start the expand-animation which also take some time.  
+These functions generally return a [`$.promise`](http://api.jquery.com/deferred.promise/),
+so handling deferred responses is easy:
+```js
+node.setExpanded().done(function(){
+  alert("expand animation has finished");
+});
+```
 
-  * More robust on (parallel) asynchronous operations (using deferreds/promises)
-  * Better maintainability using an extension-module pattern<br>The final design was inspired by [jsTree](http://www.jstree.com/), which features a pretty cool plugin concept:<br>credits to Ivan Bozhanov!
-  * More flexible initialization (unified `source` option)
-  * More consistent API, using naming conventions and best practice from jQuery UI widgets.
-  * Table tree support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html))
-  * Mac-style [column view] support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html))
-  * The tree now behaves more like a form control, i.e. it is 'tabbable' ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
-  * Filter support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html))
-  * [WAI-ARIA](http://www.w3.org/WAI/intro/aria.php) support
-  * New skins (Windows 7, [OS X] Lion)
+The HTML markup is **rendered on demand**. If a large tree with 10.000
+nodes is partly expanded, only those visible nodes will have DOM elements.  
+Reducing the number of DOM elements allows to hold large data structures in the
+browser, but also has some implications. For example it might not be possible to
+access all nodes using a jQuery selector, because they simply don't exist: 
+Use tree API functions instead.  
+For the same reason it is not possible to bind events to all node elements directly.
+However this is rarely neccessary, since Fancytree offers event handlers like
+`click`, `dblclick`, and `keypress`. Use event delegation otherwise.
+
+A tree may be set up for **lazy loading**:  
+For one thing, the tree initialization may be delayed to an asynchronous ajax 
+request. This will result in a fast page load, and an empty tree displaying a spinner
+icon until the data arrives.  
+Additionally single nodes may be marked 'lazy'. These nodes will generate ajax 
+request when expanded for the first time.  
+Lazy loading allows to present hierarchical structures of infinite size in an
+efficient way. But since neither all DOM elements nor even the all node data is 
+is available, API functions like `tree.getNodeByKey()` or `node.findAll()` may
+not work as expected.
 
 
 ## Other improvements
@@ -53,13 +79,3 @@ nodes is partly expanded, only those visible nodes will have DOM elements.
   * The code uses [strict mode](http://ejohn.org/blog/ecmascript-5-strict-mode-json-and-more/) and passes [JS Hint](http://www.jshint.com).
   * API documentation is based on [JSDoc 3](https://github.com/jsdoc3/jsdoc#readme) ([browse the API docs](http://wwwendt.de/tech/fancytree/doc/jsdoc/index.html)).
   * Test coverage was improved ([run unit tests](http://wwwendt.de/tech/fancytree/test/unit/test-core.html)).
-  * Most asynchronous methods now return [`$.promise`](http://api.jquery.com/deferred.promise/) so handling deferred responses is easy:
-    ```js
-    node.setExpanded().done(function(){
-        alert("expand animation has finished");
-    });
-    ```
-
-## Requirements
-
-  * Required minimum versions for jQuery are jQuery 1.5+ (1.6+ recommended) and jQuery UI 1.8.6+

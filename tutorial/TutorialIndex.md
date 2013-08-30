@@ -1,3 +1,7 @@
+*Introdction to using Fancytree.*
+
+### This Page is Work In Progress!
+
 ### Getting Started
 
 Download the project from GitHub. You will find the library and skins in the 
@@ -187,6 +191,10 @@ For more information see [[TutorialLoadData]].
 Fancytree exposes an extensive, object oriented interface to query and manipulate
 the data model.
 
+  * async: use deferreds
+  * node.setSelected() will update the markup, but changing properties directly (node.selected = true)
+    may require a call to node.render()
+
 For more information see also [[TutorialApi]],
 the [online sample](http://wwwendt.de/tech/fancytree/demo/sample-api.html), 
 and the reference of available
@@ -197,10 +205,20 @@ and [FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree
 ### Selection and Checkboxes
 
 ### Theming
+  * New skins (Windows 7, [OS X] Lion)
 
 ### Extensions
 
 #### Drag'n'drop
 
 #### Table Tree
+  * Table tree support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html))
+  * Mac-style [column view] support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html))
+  * The tree now behaves more like a form control, i.e. it is 'tabbable' ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
+  * Filter support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html))
+  * [WAI-ARIA](http://www.w3.org/WAI/intro/aria.php) support
 
+
+### Requirements
+
+  * Required minimum versions for jQuery are jQuery 1.5+ (1.6+ recommended) and jQuery UI 1.8.6+
