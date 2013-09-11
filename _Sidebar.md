@@ -4,6 +4,7 @@
   - [[Concepts]]
   - [[WhatsNew]]
   - [[HowtoContribute]]
+  - [[LicenseInfo]]
 * [[Tutorials|TutorialIndex]]
 * [[Extensions|ExtensionIndex]]
 * [[FAQ|FAQ]]
