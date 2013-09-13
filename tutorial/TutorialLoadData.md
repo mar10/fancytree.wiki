@@ -17,7 +17,15 @@
   * Sample for JS object
     Which properties go to 'node.NAME'? All others are stored as 'node.data.NAME'
   * Sample for <ul>/<li>  --> which properties can be passed as `class`?
-    see sample-events: uses data-foo=... and data-json='...'
+    see sample-events: uses data-foo=... and data-json='...'  
+	<li class="selected expanded folder active focus">
+	```
+	//Boolean attributes that can be set with equivalent class names in the LI tags
+	CLASS_ATTRS = "active expanded focus folder lazy selected unselectable".split(" "),
+	CLASS_ATTR_MAP = {},
+	//	Top-level Fancytree node attributes, that can be set by dict
+	NODE_ATTRS = "expanded extraClasses folder hideCheckbox key lazy selected title tooltip unselectable".split(" "),
+	```
   * JSON: link to o json.org
   * Link to API-Doc
     <http://www.wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeOptions>
