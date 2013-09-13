@@ -1,3 +1,5 @@
+*Contributing Guidelines.*
+
 If you like to contribute, you can do this in many ways:
 
 - Use Fancytree and send feedback.
