@@ -7,13 +7,15 @@ If you like to contribute, you can do this in many ways:
 - Have a look at the RFCs in the Wiki and provide feedback.
 - Fix bugs or propose features (see 'Contribute Source Code').
 
+
 ### Report Issues
+
 - Please make sure that there is not already an existing issue for this problem/request.  
   Use the search function to find out.  
   If you have additional information, add a comment.
 - If it's a **bug report**:  
-  **Please help us to help you.**
-  - Carefully describe the required steps to reproduce the failure!
+  *Please help us to help you.*
+  - Carefully describe the required steps to reproduce the failure.
   - Give additional information: what browser/version? What jQuery / jQuery UI / Fancytree version?
   - What output do you see in the browser's debug console?
   - Create a test case.  
@@ -25,22 +27,34 @@ If you like to contribute, you can do this in many ways:
   - Can you propose a specification? Are there similar implementations in other projects?
     Add references or screenshots if you have some.  
     Remember that the general API must stay generic, extensible, and consistent.
-    How will this interfere with existing API and functionality.
+    How will this interfere with existing API and functionality?
+
+
+### Improve the Documentation
+
+- This [[Documentation Wiki|Home]] is editable ;-)
+
 
 ### Contribute Source Code
 
+##### Create 
+
 - For small fixes, sending a simple patch may do, but
   [The proposed procedure](http://git-scm.com/book/en/Distributed-Git-Contributing-to-a-Project#Public-Small-Project) is
-  - **Fork the repository** on GitHub and checkout your fork to your computer.
-  - Create your feature branch (`git checkout -b my-new-feature`)
-  - Commit your changes (`git commit -am "Add some feature"`)
-  - Push to the branch (`git push origin my-new-feature`)
-  - Create new Pull Request
+  1. **Fork the repository** on GitHub and checkout the new fork to your computer.
+  1. Create your feature branch (`git checkout -b my-new-feature`).
+  1. Commit your changes (`git commit -am "Added some cool feature"`).
+  1. Push to the branch (`git push origin my-new-feature`).
+  1. Create a new Pull Request.
 - The **style guide** is basically <http://contribute.jquery.org/style-guide/js/>  
   Try to stick to the current code style.
 - **Test** the code. Add unit tests when possible.
 - Does your change break any demos? Should new demos be added?  
   What about the documentation: should it be updated?
+
+
+##### Install the Source Code and Tools for Debugging and Contributing
+
 - For the testing framework **install [node.js](http://nodejs.org/)** then run `npm install` 
   from the source folder.  
 - After that you can **run `grunt test`** from the console in your checkout folder.  
@@ -48,3 +62,9 @@ If you like to contribute, you can do this in many ways:
 - Note that also [Travis](https://travis-ci.org/) is configured to do this for every checkin 
   (and pull request).
 - [Create a pull-request](https://help.github.com/articles/using-pull-requests>).
+
+In short
+```
+$ npm install
+$ grunt test
+```

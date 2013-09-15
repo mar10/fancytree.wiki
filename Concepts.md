@@ -3,7 +3,7 @@
 Fancytree is a refactored version of Dynatree. Read [[WhatsNew]] for details 
 and migraton hints.
 
-## Main design goals
+## Main Design Goals
 
   * Efficient handling of *big* data structures.
   * Robust, consistent handling of parallel, asynchronous behavior.
@@ -12,6 +12,7 @@ and migraton hints.
   * Allow to develop extensions as separate modules.
   * Compliance with the current jQuery.UI widget style guide.
   * Good test coverage.
+
 
 ## Main concepts
 
@@ -42,7 +43,7 @@ for example the 'table' view or 'persistence' using cookies.
 
 Some API functions are potentially **asynchronous**. For example `node.setExpanded()`
 on a lazy node may have to issue an ajax request, wait for it's response and then
-start the expand-animation which also take some time.  
+start the expand-animation which also takes some time.  
 These functions generally return a [`$.promise`](http://api.jquery.com/deferred.promise/),
 so handling deferred responses is easy:
 ```js
@@ -68,8 +69,8 @@ icon until the data arrives.
 Additionally single nodes may be marked 'lazy'. These nodes will generate ajax 
 request when expanded for the first time.  
 Lazy loading allows to present hierarchical structures of infinite size in an
-efficient way. But since neither all DOM elements nor even the all node data is 
-is available, API functions like `tree.getNodeByKey()` or `node.findAll()` may
+efficient way. But since neither all DOM elements nor even all node data is 
+available, API functions like `tree.getNodeByKey()` or `node.findAll()` may
 not work as expected.
 
 

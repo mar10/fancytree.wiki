@@ -4,8 +4,21 @@
 
 ### Getting Started
 
-Download the project from GitHub. You will find the library and skins in the 
-`src` and `dist` folders.
+Releases are [available for download](https://github.com/mar10/fancytree/releases):
+
+  1. (recommended) Open a release from the [release list](https://github.com/mar10/fancytree/releases) 
+     and download the production files by clicking the <kbd>jquery.fancytree-2.0.0-1.zip</kbd>
+     button (or similar).
+  2. You can also download the complete source tree with documentation, tests, etc. by clicking
+     <kbd>Source code (zip)</kbd>.  
+     You will find the library and CSS files in the `src` folder.  
+     The source tree currently does *not* contain a `dist` folder with the production
+     files. You have to run `npm install` and `grunt build` to build them.
+  3. You can also  click <kbd>Download ZIP</kbd> at the [project page](https://github.com/mar10/fancytree/) 
+     to get the latest development snapshot.
+
+See [[HowtoContribute]] for details on how to install Fancytree for debugging and 
+contributing.
 
 
 ### Understand the Core Concpets
@@ -222,3 +235,11 @@ and [FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree
 ### Requirements
 
   * Required minimum versions for jQuery are jQuery 1.5+ (1.6+ recommended) and jQuery UI 1.8.6+
+
+### Contribute
+
+Checkout the source from GitHub, then in the project root folder run
+```
+$npm install
+$grunt
+```
