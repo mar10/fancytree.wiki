@@ -2,9 +2,9 @@
 
 * [[Home]]
   - [[Concepts]]
-  - [[WhatsNew]]
-  - [[HowtoContribute]]
-  - [[LicenseInfo]]
+  - [[Migration|WhatsNew]]
+  - [[Contribute|HowtoContribute]]
+  - [[License|LicenseInfo]]
 * [[Tutorials|TutorialIndex]]
 * [[Extensions|ExtensionIndex]]
 * [[FAQ|FAQ]]

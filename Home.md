@@ -1,7 +1,7 @@
 
 *This documentation is still under construction!*
 
-  1. Read the [[TutorialIndex]].
+  1. Read the [[Tutorial|TutorialIndex]].
   2. Try the [Example Browser](http://wwwendt.de/tech/fancytree/demo/) to 
      play with live demos.  
 	 Click the `View source` link at the bottom of every page to see what's 

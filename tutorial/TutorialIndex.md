@@ -83,7 +83,7 @@ and the [Option Configurator](http://wwwendt.de/tech/fancytree/demo/sample-confi
 
 There are several ways to define the actual tree data:
 
-  1. Use the `source` option to pass a data structure, i.e. an array of nested objects:
+  1. Use the `source` option to pass a data structure, i.e. an array of nested objects:  
     ```js
       source: [
         {title: "Node 1", key: "1"},
@@ -96,7 +96,7 @@ There are several ways to define the actual tree data:
     ```
     See also the [complete list of data properties](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData).
 
-  2. Use the `source` option to load the data via ajax.
+  2. Use the `source` option to load the data via ajax.  
     ```js
       source: {
         url: "/getTreeData",
@@ -214,22 +214,137 @@ and the reference of available
 [Fancytree methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree.html)
 and [FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/FancytreeNode.html).
 
-
 ### Selection and Checkboxes
 
 ### Theming
   * New skins (Windows 7, [OS X] Lion)
 
+### Other Features
+
+  * The tree now behaves more like a single form control, i.e. it is 'tabbable' ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
+  * (experimental) [WAI-ARIA](http://www.w3.org/WAI/intro/aria.php) support
+
 ### Extensions
 
-#### Drag'n'drop
+Fancytree is extensible using [extensions](https://github.com/mar10/fancytree/wiki/TutorialExtensions).  
+The standard distribution already contains some extra functionality:
+
+#### Awesome
+
+Add classes to the nodes so scalable vector icons like 
+[Font Awesome](http://fortawesome.github.io/Font-Awesome/) can be used.
+
+  * Status: pre-alpha
+  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-awesome.html)
+
+
+#### Column View
+
+Render tree like a Mac Finder column view.
+
+  * Status: alpha
+  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html)
+
+
+#### Drag'n'Drop
+
+Add Drag-and-Drop support.
+
+  * Status: beta
+  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd.html)
+
+```js
+$("#tree").fancytree({
+  extensions: ["dnd"],
+  
+  // .. other options...
+  
+  dnd: {
+    preventVoidMoves: true, // Prevent dropping nodes 'before self', etc.
+    preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
+    autoExpandMS: 400,
+    onDragStart: function(node) {
+      // This function MUST be defined to enable dragging for the tree.
+      // Return false to cancel dragging of node.
+      return true;
+    },
+    onDragEnter: function(node, sourceNode) {
+      /* sourceNode may be null for non-fancytree droppables.
+       * Return false to disallow dropping on node. In this case
+       * onDragOver and onDragLeave are not called.
+       * Return 'over', 'before, or 'after' to force a hitMode.
+       * Return ['before', 'after'] to restrict available hitModes.
+       * Any other return value will calc the hitMode from the cursor position.
+       */
+/*
+        // Prevent dropping a parent below another parent (only sort
+        // nodes under the same parent)
+        if(node.parent !== sourceNode.parent){
+          return false;
+        }
+        // Don't allow dropping *over* a node (would create a child)
+        return ["before", "after"];
+*/
+       return true;
+    },
+    onDrop: function(node, sourceNode, hitMode, ui, draggable) {
+      /** This function MUST be defined to enable dropping of items on
+       *  the tree.
+       */
+      sourceNode.moveTo(node, hitMode);
+    }
+  }
+});
+```
+
+#### Edit
+
+Inline editing for node titles.
+
+  * Status: pre-alpha
+  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html)
+
+
+#### Filter
+
+Dimm or hide unmatched nodes.
+
+  * Status: alpha
+  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html)
+
+
+#### Menu
+
+Attach context menu to nodes.
+
+  * Status: deprecated
+    This extension may be removed from the distribution in the future.  
+    Consider using a standard menu plugin and bind it to the nodes instead.
+  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-menu.html)
+
+
+#### Persistance
+
+Store ans restore tree status in cookies (active node, selection, expansion).
+
+  * Status: alpha
+  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)
+
 
 #### Table Tree
-  * Table tree support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html))
-  * Mac-style [column view] support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html))
-  * The tree now behaves more like a form control, i.e. it is 'tabbable' ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
-  * Filter support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html))
-  * [WAI-ARIA](http://www.w3.org/WAI/intro/aria.php) support
+
+Render tree as a table (aka. Tree Grid).
+
+  * Status: alpha
+  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html)
+
+
+#### ThemeRoller
+
+Allow theming using [jQuery UI ThemeRoller](http://jqueryui.com/themeroller/)
+
+  * Status: alpha
+  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-themeroller.html)
 
 
 ### Requirements
