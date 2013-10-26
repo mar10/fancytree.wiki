@@ -47,19 +47,34 @@ If we have an implementation for `keyboard: true` that also satisfies these requ
  
 
 ### Problems
-- This does *not* mean, that all node markup always uses `<a>` tags for titles, since this may cause Problems on IE (i.e. auto-scrolling to the left sometimes , when user click on a node).
+- 
 
 
 ### Proposal
 (TODO)
-These alternatives come to my mind:
 
-#### Variant 1: current implementation
+#### Variant 1: Bind key handler to container to document (current implementation)
+- tree.$container.bind("focusin" + ns + " focusout" + ns, function(event){
+			tree.debug("Tree container got event " + event.type);
+			tree.treeOnFocusInOut.call(tree, event);
+		}).delegate("span.fancytree-title", selstartEvent + ns, function(event){
+			// prevent mouse-drags to select text ranges
+			tree.debug("<span> got event " + event.type);
+			event.preventDefault();
+		});
+		// keydown must be bound to document, because $container might not
+		// receive these events
 
-#### Variant 2: Bind to container
+- $(document).bind("keydown" + ns, function(event){
+
+
+#### Variant 2: Bind key handler to container
 - add a dummy element with a tabindex
 
-#### Variant 3: Bind to nodes
+#### Variant 3: Bind key handler to nodes
+
+Dynatree (the predecessor) uses `<a>` tags for titles, which get the system focus on click.
+However this may cause Problems on IE (i.e. auto-scrolling to the left sometimes , when user click on a node).
 
 - make `tree.hasFocus()` smarter, i.e. record if the tree is focused in tabbable=false mode. Then we could `return false` in the keyboard handler for inactive trees, which should solve the issue.
 - improve 'tabbable=true' behavior (why do one want to disable it)?
