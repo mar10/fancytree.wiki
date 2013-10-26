@@ -1,6 +1,6 @@
 ## Vision
 Fancytree should be controllable using the keyboard. 
-When embedded into a web form, it should be have like a control (e.g. a listbox).
+When embedded into a web form, it should behave like a control (e.g. a listbox).
 
 ## Status
 There is an *experimental* extension ([see demo](http://wwwendt.de/tech/fancytree/demo/sample-form.html)).
@@ -8,6 +8,7 @@ There is an *experimental* extension ([see demo](http://wwwendt.de/tech/fancytre
 Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 
 **Please discuss here: <https://github.com/mar10/fancytree/issues/71>**
+
 
 ## Requirements
 
@@ -24,63 +25,53 @@ If you TAB through a form with a tree and other controls, the tree should *behav
 
 If we have an implementation for `keyboard: true` that also satisfies these requirements (and makes all users happy), we can remove the tabbable option.
 
+
 #### Must Have
-- 
+- Support multiple trees on one page
+- A disabled tree should ignore keystrokes
+- Don't break key handling for other controls on the same page (see https://github.com/mar10/fancytree/issues/71 )
+- Setting `keyboard: false` will disable keyboard navigation for the tree.
+  (??? but keep it in the TAB-chain?)
+- Allow implementation of WAI-ARIA support (see [[SpecAria]])
+- Should work if the node titles contain tabbable elemts (like `<a>` or `<input>`).
+
 #### Should Have
-- html-compliant
-- It should not break tabbable=true mode.
-- it should work, if the nodes contain tabbable elemts (like `<a>` or `<input>`).
-  This does *not* mean, that all node markup always uses `<a>` tags for titles, since this may cause Problems on IE (i.e. auto-scrolling to the left sometimes , when user click on a node).
-- A tree should be controllable using a keystrokes
-- [[SpecMarkup]]
-- WAI-ARIA See [[SpecAria]]
-
-We should also consider that later we want to support
-
-- WAI-ARIA compliance
-- embedded HTML elements in the nodes like `<a>` and `<input>`
-- the table extension (nice to have)
+- Use valid HTML
+- Setting `tabbable: false` will remove the tree from the tab chain.
+- Consider navigation in the table extension
 
 ## Diskussion
 ### Resources
-- 
+- [[SpecMarkup]]
+- [[SpecAria]]
+ 
 
 ### Problems
-- https://github.com/mar10/fancytree/issues/71
+- This does *not* mean, that all node markup always uses `<a>` tags for titles, since this may cause Problems on IE (i.e. auto-scrolling to the left sometimes , when user click on a node).
 
 
 ### Proposal
 (TODO)
 These alternatives come to my mind:
 
+#### Variant 1: current implementation
+
+#### Variant 2: Bind to container
 - add a dummy element with a tabindex
+
+#### Variant 3: Bind to nodes
+
 - make `tree.hasFocus()` smarter, i.e. record if the tree is focused in tabbable=false mode. Then we could `return false` in the keyboard handler for inactive trees, which should solve the issue.
 - improve 'tabbable=true' behavior (why do one want to disable it)?
 
 
 ## Current Specification
 
-The plain markup () is enriched by ARIA roles and attributes.
+TODO
 
 ```html
 <div id="tree">
-  <ul class="fancytree-container" tabindex="0" role="tree" aria-multiselectable="true">
-    <li role="treeitem" aria-labelledby="ftal_id1" aria-selected="false" class="">
-      <span class="fancytree-node fancytree-exp-n fancytree-ico-c" aria-labelledby="ftal_id1">
-        <span role="button" class="fancytree-expander"></span>
-        <span role="img" class="fancytree-icon"></span>
-        <span class="fancytree-title" id="ftal_id1" title="Look, a tool tip!">item1 with tooltip</span>
-      </span>
-      <ul>
-        <li role="treeitem" aria-labelledby="ftal_id1.1" aria-selected="false" class="">
-          <span class="fancytree-node fancytree-active fancytree-has-children focused fancytree-exp-c fancytree-ico-c" aria-labelledby="ftal_id1.1">
-            <span role="button" class="fancytree-expander"></span>
-            <span role="img" class="fancytree-icon"></span>
-            <span class="fancytree-title" id="ftal_id1.1">Sub-item 1.1</span>
-          </span>
-        </li>
-      </ul>
-    </li>
+  <ul class="fancytree-container" tabindex="0" >
   </ul>
 </div>
 ```
