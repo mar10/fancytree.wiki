@@ -9,6 +9,7 @@
   - [[SpecAria]] `*`
   - [[SpecExtensions]] `*`
   - [[SpecFilter]] `*`
+  - [[SpecKeyboard]] `*`
   - [[SpecMarkup]] `*`
   - [[SpecPersistence]] `*`
   - [[SpecSelect]] `*`
