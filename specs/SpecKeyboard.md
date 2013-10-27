@@ -12,8 +12,8 @@ Yet there are still open questions, so this feature is open for discussion and t
 
 ## Requirements
 
-The option `keyboard: true` should be used to control if standard keyboard navigation is enabled. 
-This assumes that the tree can be made 'keyboard-active' in some way, in case you have other trees or controls on the page. (Not necessarily the browsers system ':focus'. Maybe by adding a 'focus' class to the container or maintaining a global 'focusTree' variable).
+The option `keyboard: true` should be used to control if standard keyboard 
+navigation is enabled.  
 
 - Key mapping:
 
@@ -117,7 +117,7 @@ when user click on a node).
   --> tree.treeOnFocusInOut(event);
 - `nodeKeydown(event)`: implement default navigation key mapping (see above)
 - `treeOnFocusInOut(event)`: calls `nodeSetFocus()`
-- `nodeSetFocus(event)`: maintain `node.tree.focusNode` and ...
+- `nodeSetFocus(event)`: maintain `node.tree.focusNode` and calls nodeRenderStatus()
 
 ```html
 <div id="tree">
