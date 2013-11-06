@@ -172,12 +172,16 @@ Remove global `focusTree` variable. It seems that the boolean field `focused` is
 When `tabbable` options has other values, this variant is equivalent to variant #3.
 
 #### Variant 5: Bind key handler to nodes
+(not tested, but maybe worth a try?)
 
-- make `tree.hasFocus()` smarter, i.e. record if the tree is focused in 
-  tabbable=false mode. Then we could `return false` in the keyboard handler 
-  for inactive trees, which should solve the issue.
-- ... (TODO)
-
+- The currently focused node has tabindex=0; all other nodes don't have a tabindex (or have it set to -1?)
+- Container has tabindex=0 when no node is focused, (-1 or none otherwise?)
+- A global focusTree variable is no longer required, but we need to detect a blur event for the tree
+- If a node span contains `<input>` fields, the node itself doesn't need to be focusable(?)  
+  Instead when the node is activated it sets the focus to the first embedded control.  
+  Vice versa, when an embedded input control gets the focus, it marks the parent node as active/focused.
+- 'node span' means 'node tr' when ext-table is used
+- Optionally UP, DOWN, TAB could be intercepted in embedded controls to allow keyboard navigation?
 
 ## Current Specification
 
