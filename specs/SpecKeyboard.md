@@ -74,7 +74,7 @@ requirements (and makes all users happy), maybe we can remove the tabbable optio
 - Setting `tabbable: false` will remove the tree from the tab chain.
 - Should be portable to the table extension
 
-## Diskussion
+## Discussion
 ### Resources
 - [[SpecMarkup]]
 - [[SpecAria]]
@@ -126,14 +126,52 @@ when user click on a node).
 </div>
 ```
 
+**Known Problems**
 
-#### Variant 3: Bind key handler to container
+Backspace and arrow key don't work in input elements (including elements outside of tree contianer if `tabbable` options is false, see issue #71).
 
-- insert  a dummy element with a tabindex
-- ... (TODO)
+#### Variant 3: Bind key handler to container (implemented in 'tabbable' branch)
 
+- nodes are simple `span` tags
+- when `tabbable` option is true, `tabindex="0"` is added to container
+- `keydown` is bound to $container. (NOTE: If `tabbable` option is false $container can't receive key events)
+- $container.bind("keydown" + ns) 
+  --> maintain global `focusTree` variable
+  --> tree.nodeKeydown(event) 
+- tree.$container.bind("focusin" + ns + " focusout" + ns) 
+  --> tree.treeOnFocusInOut(event);
+- `nodeKeydown(event)`: implement default navigation key mapping (see above)
+- `treeOnFocusInOut(event)`: calls `nodeSetFocus()`
+- `nodeSetFocus(event)`: maintain `node.tree.focusNode` and calls nodeRenderStatus()
 
-#### Variant 4: Bind key handler to nodes
+**Known Problems**
+
+If `tabbable` option is false $container can't receive key events, so keyboard navigation should be disabled. But you can't move focus to the tree by keyboard in that mode, therefore keyboard navigation is useless (when `tabbable` option is false).
+It's possible to insert invisible dummy element with `tabIndex=0` inside $container, so $container will be able to handle key events even if `tabbable` option is false. But in this case the tree will be tabbable in fact, but system focus will be invisible. It seems that it's useless complication.
+
+**Possible improvements**
+
+Remove global `focusTree` variable. It seems that the boolean field `focused` is enough. That field will be set and cleared in `treeSetFocus`.
+
+#### Variant 4: Bind key handler to container and set tabIndex for nodes (implemented in 'tabbable' branch)
+`tabbable` option can be set to "nodes" value (`tabbable: "nodes"`). In this mode individual nodes can receive system focus:
+- nodes: `<span tabIndex="0"></span>`
+- $container doesn't have `tabIndex` attribute
+- `keydown` is bound to $container.
+- $container.bind("keydown" + ns) 
+  --> maintain global `focusTree` variable
+  --> tree.nodeKeydown(event) 
+- tree.$container.bind("focusin" + ns + " focusout" + ns) 
+  --> tree.treeOnFocusInOut(event);
+- `nodeKeydown(event)`: implement default navigation key mapping (see above)
+- `treeOnFocusInOut(event)`: calls `nodeSetFocus()`
+- `nodeSetFocus(event)`
+  --> trigger `focus` event for `node.span` element
+  --> maintain `node.tree.focusNode` and calls nodeRenderStatus()
+
+When `tabbable` options has other values, this variant is equivalent to variant #3.
+
+#### Variant 5: Bind key handler to nodes
 
 - make `tree.hasFocus()` smarter, i.e. record if the tree is focused in 
   tabbable=false mode. Then we could `return false` in the keyboard handler 
