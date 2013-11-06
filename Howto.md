@@ -125,18 +125,7 @@ $("#tree").fancytree({
 		onDragStart: function(node) {
 			return true;
 		},
-		onDragEnter: function(node, sourceNode) {
-			return true;
-		},
-		onDrop: function(node, sourceNode, hitMode, ui, draggable) {
-			if( !sourceNode ){
-				// It's a non-tree draggable
-				alert("dropped " + $(draggable.element).text());
-				return;
-			}
-			sourceNode.moveTo(node, hitMode);
-		}
+                ...
 	}
 });
-
 ```
