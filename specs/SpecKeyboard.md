@@ -185,6 +185,6 @@ When `tabbable` options has other values, this variant is equivalent to variant 
 
 ## Current Specification
 
-Currently 'Variant 2' is implemented.
-Variants 3 and 4 are implemented in 'tabbable' experimental branch.
-TODO
+Currently 'Variant 2' is implemented.  
+Variants 3 and 4 are implemented in 'tabbable' experimental branch.  
+Variant 5 is implemented in 'gridnav' experimental branch.  
