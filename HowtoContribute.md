@@ -55,8 +55,9 @@ If you like to contribute, you can do this in many ways:
 
 ##### Install the Source Code and Tools for Debugging and Contributing
 
-- For the testing framework **install [node.js](http://nodejs.org/)** then run `npm install` 
-  from the source folder.  
+- For the testing framework **install [node.js](http://nodejs.org/)** 
+  and **[grunt-cli](https://github.com/gruntjs/grunt-cli)**,
+  then run `npm install` from the source folder.
 - After that you can **run `grunt test`** from the console in your checkout folder.  
   This will run the [jshint](http://www.jshint.com/about/) checker and the unit test suite.
 - Note that also [Travis](https://travis-ci.org/) is configured to do this for every checkin 
@@ -65,6 +66,10 @@ If you like to contribute, you can do this in many ways:
 
 In short
 ```
+$ npm install -g grunt-cli
+$ cd fancytree
 $ npm install
 $ grunt test
+$ grunt server
+$ grunt watch
 ```
