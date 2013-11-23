@@ -70,6 +70,5 @@ $ npm install -g grunt-cli
 $ cd fancytree
 $ npm install
 $ grunt test
-$ grunt server
-$ grunt watch
+$ grunt dev
 ```
