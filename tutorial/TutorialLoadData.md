@@ -7,10 +7,13 @@
   * Link to demo page
   * Show different formats:
 	1. Use UL / LI.  
-	   Note that this will be parsed and converted to the internal dta format, 
-	   so it mght not be the most efficient way to pass data.
+	   Note that this will be parsed and converted to the internal data format, 
+	   so it is not the most efficient way to pass data.  
+     If Javascript is not available however, the UL markup will still be visible
+     to the user.
 	2. `source: <Ajax options>`
-	2. `source: <NodeData array>`
+  2. `source: <NodeData array>`
+  2. `source: {key1: val1, ..., children: <NodeData array>}`
 	2. `source: <$.Promise>`
 	2. `source: <callback function>`
   * Mention tree.reload() and node.reload()

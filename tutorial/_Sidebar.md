@@ -5,6 +5,7 @@
   - [[TutorialIndex]]
   - [[TutorialLoadData]]
   - [[TutorialEvents]]
+  - [[TutorialDnd]]
   - [[TutorialExtensions]]
 * [[Extensions|ExtensionIndex]]
 * [[FAQ|FAQ]]

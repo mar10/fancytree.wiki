@@ -246,7 +246,7 @@ Lazy loading handling has changed:
 ### Misc.
 - DynaTree was renamed to Fancytree (also DynaTreeNode was renamed to FancytreeNode).
 - node.icon is no longer supported
-- DND no longer requires to implement onDragStart / onDrop (dnd is enabled if the extension is used)
+- DND no longer requires to implement dragStart / dragDrop (dnd is enabled if the extension is used)
 - node.getEventTargetType(event)
   -> $.ui.fancytree.getEventTargetType(event)
 - class fancytree-radio must be set for the container (not node)

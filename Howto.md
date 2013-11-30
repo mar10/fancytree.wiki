@@ -80,16 +80,16 @@ $("#tree").fancytree({
 	...
 	dnd: {
 		...
-		onDragEnter: function(node, sourceNode) {
+		dragEnter: function(node, data) {
 		   return true;
 		},
-		onDrop: function(node, sourceNode, hitMode, ui, draggable) {
-			if( !sourceNode ){
+		dragDrop: function(node, data) {
+			if( !data.otherNode ){
 				// It's a non-tree draggable
-				alert("dropped " + $(draggable.element).text());
+				alert("dropped " + $(data.draggable.element).text());
 				return;
 			}
-			sourceNode.moveTo(node, hitMode);
+			data.otherNode.moveTo(node, data.hitMode);
 		}
 	}
 });
@@ -122,7 +122,7 @@ $("#tree").fancytree({
 	...
 	dnd: {
 		...
-		onDragStart: function(node) {
+		dragStart: function(node, data) {
 			return true;
 		},
                 ...
