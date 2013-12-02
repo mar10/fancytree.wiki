@@ -251,51 +251,9 @@ Render tree like a Mac Finder column view.
 Add Drag-and-Drop support.
 
   * Status: beta
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd.html)
+  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd.html)
+  * Details: [[TutorialExtDnd]]
 
-```js
-$("#tree").fancytree({
-  extensions: ["dnd"],
-  
-  // .. other options...
-  
-  dnd: {
-    preventVoidMoves: true, // Prevent dropping nodes 'before self', etc.
-    preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
-    autoExpandMS: 400,
-    dragStart: function(node, data) {
-      // This function MUST be defined to enable dragging for the tree.
-      // Return false to cancel dragging of node.
-      return true;
-    },
-    dragEnter: function(node, data) {
-      /* data.otherNode may be null for non-fancytree droppables.
-       * Return false to disallow dropping on node. In this case
-       * dragOver and dragLeave are not called.
-       * Return 'over', 'before, or 'after' to force a hitMode.
-       * Return ['before', 'after'] to restrict available hitModes.
-       * Any other return value will calc the hitMode from the cursor position.
-       */
-/*
-        // Prevent dropping a parent below another parent (only sort
-        // nodes under the same parent)
-        if(node.parent !== data.otherNode.parent){
-          return false;
-        }
-        // Don't allow dropping *over* a node (would create a child)
-        return ["before", "after"];
-*/
-       return true;
-    },
-    dragDrop: function(node, data) {
-      /** This function MUST be defined to enable dropping of items on
-       *  the tree.
-       */
-      data.otherNode.moveTo(node, data.hitMode);
-    }
-  }
-});
-```
 
 #### Edit
 
