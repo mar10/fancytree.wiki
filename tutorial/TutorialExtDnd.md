@@ -68,6 +68,7 @@ All API function are passed a `data` object:
     originalEvent: ...,
     otherNode: ..., 
     ui: ..., 
+    hitMode: ..., 
     draggable: ...,
 }
 ```
