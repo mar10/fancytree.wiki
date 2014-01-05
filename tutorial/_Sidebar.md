@@ -6,6 +6,7 @@
   - [[TutorialLoadData]]
   - [[TutorialEvents]]
   - [[TutorialExtDnd]]
+  - [[TutorialExtEdit]]
   - [[TutorialExtPersist]]
   - [[TutorialExtensions]]
 * [[Extensions|ExtensionIndex]]

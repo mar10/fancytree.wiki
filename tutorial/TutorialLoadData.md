@@ -3,14 +3,12 @@
 ### This Page is Work In Progress!
 
 
-### Load Tree Data
+# Load Tree Data
+
+
   * Link to demo page
   * Show different formats:
 	1. Use UL / LI.  
-	   Note that this will be parsed and converted to the internal data format, 
-	   so it is not the most efficient way to pass data.  
-     If Javascript is not available however, the UL markup will still be visible
-     to the user.
 	2. `source: <Ajax options>`
   2. `source: <NodeData array>`
   2. `source: {key1: val1, ..., children: <NodeData array>}`
@@ -29,23 +27,113 @@
 	//	Top-level Fancytree node attributes, that can be set by dict
 	NODE_ATTRS = "expanded extraClasses folder hideCheckbox key lazy selected title tooltip unselectable".split(" "),
 	```
-  * JSON: link to o json.org
   * Link to API-Doc
     <http://www.wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeOptions>
-    <http://www.wwwendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData>
-  * Mention 'd' property and <http://flask.pocoo.org/docs/security/#json-security>
-  * Mention `postProcess` event to modify Ajax return values
 
-##### Lazy loading
+
+### Lazy loading
 
   * Link to demo page
   * Mention that format is same as 'source'
   * If `node.lazy` is true and `node.children` is `null` or undefined, the
     `lazyload` event is triggered.
     Note that a handler can return an empty array (`[]`) in order to mark the 
-	node as 'no children available'. It then becomes a standard end-node which 
-	is not expandable.
-  
+  node as 'no children available'. It then becomes a standard end-node which 
+  is not expandable.
+
 
 **Lazy Loading Sequence Diagram**
 ![Fancytree lazy loading](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgRmFuY3l0cmVlIGxhenkgbG9hZGluZwoKVXNlci0-ABUJOiBPcGVuIHdlYiBwYWdlCgAuCS0-PlNlcnZlcjogQWpheCByZXF1ZXN0Cgpub3RlIHJpZ2h0IG9mIAAcCFJlYWQgAGoFcm9vdCBub2Rlcy5cbklmAAULIGhhdmUgY2hpbGRyZW4sXG5zZXQgJ2xhenknIGZsYWcuCgoAbQYtLT4AgRYMSlNPTiByZXNwb25zZQBxEACBPwtSZW5kZXIAgQAGd2l0aCBjb2xsYXBzZWRcbgCBDAoAgXATRXhwYW5kIGEAgiUGbm9kAIFJPwCBXgUAgXgMbm9kZSBoYXMgc3ViAIIWBgCBJVkAgWkLAHwLCg&s=default)
+
+
+
+There are several ways to define the actual tree data:
+
+
+### Use the `source` option to pass a data structure, i.e. an array of nested objects
+```js
+  source: [
+    {title: "Node 1", key: "1"},
+    {title: "Folder 2", key: "2", folder: true, children: [
+      {title: "Node 2.1", key: "3"},
+      {title: "Node 2.2", key: "4"}
+    ]}
+  ],
+  ...
+```
+See also the [complete list of data properties](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData).
+
+
+### Use the `source` option to load the data via ajax
+
+```js
+  source: {
+    url: "/getTreeData",
+cache: false
+  },
+  ...
+```
+The ajax service is expected to return [valid JSON](http://www.json.org/) data:
+```json
+[{"title": "Node 1", "key": "1"},
+ {"title": "Folder 2", "key": "2", "folder": true, "children": [
+    {"title": "Node 2.1", "key": "3"},
+    {"title": "Node 2.2", "key": "4"}
+  ]}
+]
+```
+
+
+### Define a `<ul>/<li>` markup structure inside the tree's `<div>` tag
+
+Note that this will be parsed and converted to the internal data format, 
+so it is not the most efficient way to pass data.  
+If Javascript is not available however, the UL markup will still be visible
+to the user.
+
+```js
+$("#tree").fancytree();
+```
+
+```html
+<div id="tree">
+  <ul id="treeData" style="display: none;">
+    <li id="1">Node 1
+    <li id="2" class="folder">Folder 2
+      <ul>
+        <li id="3">Node 2.1
+        <li id="4">Node 2.2
+      </ul>
+  </ul>
+</div>
+  ...
+```
+    
+### Use a deferrred promise (as returned by `$.ajax()` or `$.getJSON()` ) as source
+
+```js
+$("#tree").fancytree({
+  source: $.ajax({
+    url: "/myWebService",
+    dataType: "json"
+  }),
+  lazyload: function(e, data){
+    data.result = $.getJSON("ajax-sub2.json");
+  },
+  [...]
+});
+```
+
+
+# Recepies
+
+### [Howto]  Handle data that is passed as 'd' property 
+
+<http://flask.pocoo.org/docs/security/#json-security>
+
+TODO
+
+
+### [Howto] Use  `postProcess` event to modify Ajax return values
+
+TODO

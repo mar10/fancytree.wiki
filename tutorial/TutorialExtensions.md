@@ -2,17 +2,12 @@
 
 ### This Page is Work In Progress!
 
-**TODO**
+# Fancytree Extensions
 
-  * Link to demo page
-  * Link to 
-    <https://github.com/mar10/fancytree/wiki/SpecExtensions>
-    <http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html>
-    <http://wwwendt.de/tech/fancytree/doc/annotated-src/src/jquery.fancytree.childcounter.html>
+Part of Fancytrees functionality is factored out into separate modules, called 
+'extensions'.
+[Fancytree] comes with a number of extensions (see the tutorial).
 
-# Fancytree extensions
-
-[Fancytree] comes with a number of extensions.
 
 ## Using Fancytree extensions
 
@@ -43,14 +38,14 @@ This example uses two extensions ('table' and 'themeroller'):
         $("#treetable").fancytree({
             // Define additional extensions:
             extensions: ["table", "themeroller"],
-            // This is a core option
-            source: {
-                url: "/getTreeData"
-            },
             // Define table-extension options:
             table: {
                 indentation: 24,
                 nodeColumnIdx: 1
+            },
+            // This is a core option
+            source: {
+                url: "/getTreeData"
             },
             // A core event:
             activate: function(e, data) {
@@ -60,7 +55,8 @@ This example uses two extensions ('table' and 'themeroller'):
                 var node = data.node,
                     $tdList = $(node.tr).find(">td");
                 $tdList.eq(1).text(node.key);
-            }
+            },
+            [...]
         });
     });
     </script>
@@ -71,13 +67,12 @@ This example uses two extensions ('table' and 'themeroller'):
 </html>
 ```
 
-## Writing Fancytree extensions
+See also the [demo page](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html).
 
-```js
-$("#tree").fancytree({
-    source: {url: "myAjaxProvider"}
-});
-```
+
+## Writing your own Fancytree extensions
+
+See the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html) for an introduction.
 
 
 [Fancytree]: https://github.com/mar10/fancytree
