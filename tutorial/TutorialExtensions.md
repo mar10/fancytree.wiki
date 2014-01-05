@@ -8,7 +8,7 @@
   * Link to 
     <https://github.com/mar10/fancytree/wiki/SpecExtensions>
     <http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html>
-    <http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html>
+    <http://wwwendt.de/tech/fancytree/doc/annotated-src/src/jquery.fancytree.childcounter.html>
 
 # Fancytree extensions
 
