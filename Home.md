@@ -1,12 +1,12 @@
 *Introdction to Fancytree.*
 
-### This Page is Work In Progress!
-
 ### See The Demos
+
 Try the [Example Browser](http://wwwendt.de/tech/fancytree/demo/) to play with 
 live demos.  
 Click the `View source` link at the bottom of every page to see what's 
 going on.
+
 
 ### Getting Started
 
@@ -22,6 +22,8 @@ Releases are [available for download](https://github.com/mar10/fancytree/release
      files. You have to run `npm install` and `grunt build` to build them.
   3. You can also  click <kbd>Download ZIP</kbd> at the [project page](https://github.com/mar10/fancytree/) 
      to get the latest development snapshot.
+
+Required minimum versions for jQuery are jQuery 1.5+ (1.6+ recommended) and jQuery UI 1.8.6+
 
 See [[HowtoContribute]] for details on how to install Fancytree for debugging and 
 contributing.
@@ -227,21 +229,22 @@ and [FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree
 
 ### Selection and Checkboxes
 
+See the [online sample](http://wwwendt.de/tech/fancytree/demo/sample-select.html), 
+
 
 ### Theming
-  * New skins (Windows 7, [OS X] Lion)
 
-
-### Other Features
-
-  * The tree now behaves more like a single form control, i.e. it is 'tabbable' ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
-  * (experimental) [WAI-ARIA](http://www.w3.org/WAI/intro/aria.php) support
+Some skins are part of the distribution (Win-XP, Windows 7, Windows 8, OS X Lion, ...).  
+Use the <kbd>Skin</kbd> combobox on the 
+[online sample](http://wwwendt.de/tech/fancytree/demo/sample-default.html), 
+to try them out.
 
 
 ### Extensions
 
 Fancytree is extensible using [extensions](https://github.com/mar10/fancytree/wiki/TutorialExtensions).  
 The standard distribution already contains some extra functionality:
+
 
 ##### Awesome
 
@@ -256,7 +259,7 @@ Add classes to the nodes so scalable vector icons like
 
 Render tree like a Mac Finder column view.
 
-  * Status: alpha
+  * Status: pre-alpha
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html)
 
 
@@ -266,15 +269,16 @@ Add Drag-and-Drop support.
 
   * Status: beta
   * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd.html)
-  * Details: [[TutorialExtDnd]]
+  * Details: [[ExtDnd]]
 
 
 ##### Edit
 
 Inline editing for node titles.
 
-  * Status: pre-alpha
+  * Status: alpha
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html)
+  * Details: [[ExtEdit]]
 
 
 ##### Filter
@@ -283,6 +287,7 @@ Dimm or hide unmatched nodes.
 
   * Status: alpha
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html)
+  * Details: [[ExtFilter]]
 
 
 ##### Menu
@@ -301,6 +306,7 @@ Store ans restore tree status in cookies (active node, selection, expansion).
 
   * Status: alpha
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)
+  * Details: [[ExtPersist]]
 
 
 ##### Table Tree
@@ -309,6 +315,7 @@ Render tree as a table (aka. Tree Grid).
 
   * Status: alpha
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html)
+  * Details: [[ExtTable]]
 
 
 ##### ThemeRoller
@@ -317,16 +324,4 @@ Allow theming using [jQuery UI ThemeRoller](http://jqueryui.com/themeroller/)
 
   * Status: alpha
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-themeroller.html)
-
-
-### Requirements
-
-  * Required minimum versions for jQuery are jQuery 1.5+ (1.6+ recommended) and jQuery UI 1.8.6+
-
-### Contribute
-
-Checkout the source from GitHub, then in the project root folder run
-```
-$npm install
-$grunt
-```
+  * Details: [[ExtThemeroller]]
