@@ -1,8 +1,8 @@
-*Introdction to Fancytree.*
+*A Fancytree Tutorial.*
 
-### See The Demos
+### Try the Demos
 
-Try the [Example Browser](http://wwwendt.de/tech/fancytree/demo/) to play with 
+Have a look at the [Example Browser](http://wwwendt.de/tech/fancytree/demo/) to play with 
 live demos.  
 Click the `View source` link at the bottom of every page to see what's 
 going on.
@@ -142,7 +142,7 @@ There are several ways to define the actual tree data:
     ```
     
 For more information see also [[TutorialLoadData]] and the 
-online sample](http://wwwendt.de/tech/fancytree/demo/sample-source.html).
+[online sample](http://wwwendt.de/tech/fancytree/demo/sample-source.html).
 
 
 ### Event Handling
@@ -164,8 +164,8 @@ the event target.
     beforeSelect: function(event, data){
       // A node is about to be selected: prevent this, for 'folder'-nodes:
       if( data.node.isFolder() ){
-		return false;
-	  }
+    		return false;
+  	  }
     }
   });
 ```
@@ -182,8 +182,10 @@ prefixed with 'fancytree':
 
 For more information see also [[TutorialEvents]],
 the [online sample](http://wwwendt.de/tech/fancytree/demo/sample-events.html), 
-and the complete 
-[list of available events](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeEvents).
+the complete 
+[list of available events](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeEvents),
+and a 
+[description of the 'data' object](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#EventData).
 
 
 ### Lazy Loading

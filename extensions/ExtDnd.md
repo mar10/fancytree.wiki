@@ -6,10 +6,10 @@
 
 Add Drag-and-Drop support:
 
-  * Drag nodes inside one tree
-  * Drag nodes between trees
-  * Drop standard jQuiery UI draggables on tree nodes
-  * Drop tree nodes on standard jQuiery UI droppables
+  * Drag nodes inside one tree.
+  * Drag nodes between trees.
+  * Drop standard jQuery UI draggables on tree nodes.
+  * Drop tree nodes on standard jQuiery UI droppables.
 
 
 ### Example:

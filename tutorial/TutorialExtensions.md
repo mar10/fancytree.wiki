@@ -1,6 +1,6 @@
 *About Fancytree extensions.*
 
-### This Page is Work In Progress!
+**This Page is Work In Progress.**
 
 # Fancytree Extensions
 
@@ -9,11 +9,12 @@ Part of Fancytrees functionality is factored out into separate modules, called
 [Fancytree] comes with a number of extensions (see the tutorial).
 
 
-## Using Fancytree extensions
+## Using Fancytree Extensions
 
-1. Include extension module (after jQuery, jQueryUI, and the core fancytree libraries).  
+1. Include extension module (*after* jQuery, jQueryUI, and the core fancytree 
+   libraries).  
    Optionally include associated style sheets. 
-2. Enable the extension in the tree's `extensions` option.
+2. Enable the extension in the trees `extensions` option.
 3. Optionally define options and event handlers for that extension
 
 This example uses two extensions ('table' and 'themeroller'):
@@ -63,6 +64,7 @@ This example uses two extensions ('table' and 'themeroller'):
 </head>
 <body class="example">
     <div id="tree"></div>
+    [...]
 </body>
 </html>
 ```

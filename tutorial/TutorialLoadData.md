@@ -1,19 +1,12 @@
 *About initializing Fancytree and implementing lazy loading.*
 
-### This Page is Work In Progress!
+**This Page is Work In Progress.**
 
 
 # Load Tree Data
 
 
   * Link to demo page
-  * Show different formats:
-	1. Use UL / LI.  
-	2. `source: <Ajax options>`
-  2. `source: <NodeData array>`
-  2. `source: {key1: val1, ..., children: <NodeData array>}`
-	2. `source: <$.Promise>`
-	2. `source: <callback function>`
   * Mention tree.reload() and node.reload()
   * Sample for JS object
     Which properties go to 'node.NAME'? All others are stored as 'node.data.NAME'
@@ -83,6 +76,28 @@ The ajax service is expected to return [valid JSON](http://www.json.org/) data:
 ]
 ```
 
+**Passing Tree Meta Data**
+
+It is possible to pass additional tree meta-data together with the list of children.
+
+```json
+{
+  "foo": "bar",
+  "baz": 17,
+  "children": [
+    {"title": "Node 1", "key": "1"},
+    {"title": "Folder 2", "key": "2", "folder": true, "children": [
+      {"title": "Node 2.1", "key": "3"},
+      {"title": "Node 2.2", "key": "4"}
+      ]
+    }
+  ]
+}
+```
+The additional properties will be added to the trees `data` object:
+```js
+alert(tree.data.foo); // -> 'bar'
+```
 
 ### Define a `<ul>/<li>` markup structure inside the tree's `<div>` tag
 
@@ -108,7 +123,20 @@ $("#tree").fancytree();
 </div>
   ...
 ```
+
+
+### Using a Callback
+
+`source` may be callback that returns one of the above mentioned data formats.
+```js
+  source: function(){
+    return [{title: "node1", ...}, ...];
+  }
+```
+
     
+# Recipes
+
 ### Use a deferrred promise (as returned by `$.ajax()` or `$.getJSON()` ) as source
 
 ```js
@@ -124,8 +152,6 @@ $("#tree").fancytree({
 });
 ```
 
-
-# Recepies
 
 ### [Howto]  Handle data that is passed as 'd' property 
 

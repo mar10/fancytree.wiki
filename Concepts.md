@@ -14,7 +14,7 @@ and migraton hints.
   * Good test coverage.
 
 
-## Main concepts
+## Main Concepts
 
 Typically, jQuery Plugins wrap around an existing HTML element, tweak the 
 appearance and add behavior.  
@@ -74,7 +74,7 @@ available, API functions like `tree.getNodeByKey()` or `node.findAll()` may
 not work as expected.
 
 
-## Other improvements
+## Other Improvements
 
   * The tool chain was changed to use [node](http://nodejs.org), [grunt](http://gruntjs.com), and [QUnit](http://qunitjs.com/).
   * The code uses [strict mode](http://ejohn.org/blog/ecmascript-5-strict-mode-json-and-more/) and passes [JS Hint](http://www.jshint.com).

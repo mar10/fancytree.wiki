@@ -4,6 +4,8 @@
 * [[Tutorials|TutorialIndex]]
 * [[Extensions|ExtensionIndex]]
   - [[dnd|ExtDnd]]
+  - [[edit|ExtEdit]]
+  - [[persist|ExtPersist]]
 * [[FAQ|FAQ]]
 * [[Howtos|Howto]]
 * [[RFCs|SpecIndex]]
