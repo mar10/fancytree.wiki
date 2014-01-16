@@ -72,7 +72,7 @@ See also the [demo page](http://wwwendt.de/tech/fancytree/demo/sample-ext-childc
 
 ## Writing your own Fancytree extensions
 
-See the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html) for an introduction.
+See the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) for an introduction.
 
 
 [Fancytree]: https://github.com/mar10/fancytree
