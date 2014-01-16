@@ -11,7 +11,7 @@ Allow to change node titles using inline editing.
   * ...
 
 
-### Example:
+### Example
 
 In addition to jQuery, jQueryUI and Fancytree, include `query.fancytree.edit.js`:
 
@@ -54,7 +54,7 @@ $("#tree").fancytree("getTree").clearCookies("active expanded focus selected");
 
 # Recipes
 
-##### [Howto] Append a sibling node after an existing node
+##### [Howto] Append a new sibling node after an existing node
 
 ```js
 var tree = $("#tree").fancytree("getTree"),

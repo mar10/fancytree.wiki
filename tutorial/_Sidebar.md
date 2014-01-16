@@ -2,9 +2,10 @@
 
 * [[Overview|Home]]
 * [[Tutorials|TutorialIndex]]
-  - [[TutorialLoadData]]
+  - [[TutorialApi]]
   - [[TutorialEvents]]
   - [[TutorialExtensions]]
+  - [[TutorialLoadData]]
 * [[Extensions|ExtensionIndex]]
 * [[FAQ|FAQ]]
 * [[RFCs|SpecIndex]]

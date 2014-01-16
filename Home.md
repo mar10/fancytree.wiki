@@ -158,15 +158,15 @@ the event target.
   $("#tree").fancytree({
     ...
     activate: function(event, data){
-      // A node was activated: display it's title:
+      // A node was activated: display its title:
       var node = data.node;
       $("#echoActive").text(node.title)
     },
     beforeSelect: function(event, data){
-      // A node is about to be selected: prevent this, for 'folder'-nodes:
+      // A node is about to be selected: prevent this, for folder-nodes:
       if( data.node.isFolder() ){
-    		return false;
-  	  }
+        return false;
+      }
     }
   });
 ```
@@ -213,21 +213,26 @@ For more information see [[TutorialLoadData]].
 
 ### API Access
 
-Have a look at the [API Reference](http://wwwendt.de/tech/fancytree/doc/jsdoc/) 
-for details.
-
 Fancytree exposes an extensive, object oriented interface to query and manipulate
-the data model.
+the data model:
+```js
+  var tree = $("#tree").fancytree("getTree"),
+      activeNode = tree.getActiveNode();
+    
+  // Sort children of active node:
+  activeNode.sortChildren();
+  // Expand all tree nodes
+  tree.visit(function(node){
+    node.setExpanded(true);
+  });
+  // Append a new child node
+  activeNode.addChildren({
+    title: "Document using a custom icon",
+    icon: "customdoc1.gif"
+  });
+```
 
-  * async: use deferreds
-  * node.setSelected() will update the markup, but changing properties directly (node.selected = true)
-    may require a call to node.render()
-
-For more information see also [[TutorialApi]],
-the [online sample](http://wwwendt.de/tech/fancytree/demo/sample-api.html), 
-and the reference of available
-[Fancytree methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree.html)
-and [FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/FancytreeNode.html).
+For more information see [[TutorialApi]].
 
 
 ### Selection and Checkboxes
