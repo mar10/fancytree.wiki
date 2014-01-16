@@ -23,7 +23,8 @@ Releases are [available for download](https://github.com/mar10/fancytree/release
   3. You can also  click <kbd>Download ZIP</kbd> at the [project page](https://github.com/mar10/fancytree/) 
      to get the latest development snapshot.
 
-Required minimum versions for jQuery are jQuery 1.5+ (1.6+ recommended) and jQuery UI 1.8.6+
+Required minimum versions for jQuery are jQuery 1.5+ (1.6+ recommended) and 
+jQuery UI 1.8.6+
 
 See [[HowtoContribute]] for details on how to install Fancytree for debugging and 
 contributing.
@@ -298,7 +299,8 @@ Attach context menu to nodes.
 
   * Status: deprecated
     This extension may be removed from the distribution in the future.  
-    Consider using a standard menu plugin and bind it to the nodes instead.
+    Consider using a standard menu plugin and bind it to the nodes instead.  
+    For example: https://github.com/mar10/jquery-ui-contextmenu
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-menu.html)
 
 

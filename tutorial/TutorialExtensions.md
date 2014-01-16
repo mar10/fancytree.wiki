@@ -2,11 +2,9 @@
 
 **This Page is Work In Progress.**
 
-# Fancytree Extensions
-
 Part of Fancytrees functionality is factored out into separate modules, called 
 'extensions'.
-[Fancytree] comes with a number of extensions (see the tutorial).
+[Fancytree] comes with a number of extensions (see the [[tutorial|Home]]).
 
 
 ## Using Fancytree Extensions

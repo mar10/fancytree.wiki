@@ -12,7 +12,7 @@ Store and restore tree status using cookies:
   * Restore tree state from cookies when page is reloaded.
 
 
-### Example:
+### Example
 
 In addition to jQuery, jQueryUI and Fancytree, include `jquery.cookie.js` and
 `query.fancytree.persist.js`:
@@ -70,11 +70,15 @@ Two options are available:
   1. Use the `loadKeyPath()` to re-load nested nodes.
   2. Let the server evaluate the list of expanded nodes and return data accordingly.
 
+
 ##### Use loadKeyPath()
 TODO
 
-##### Support persistence in the backend
-TODO
+
+# Recipes
+
+##### [Howto] Support persistence in the backend
+*A sample using Python and CherryPy.*
 
 The server reads the key list of expanded nodes from the cookie and adds these 
 child nodes to the response: 

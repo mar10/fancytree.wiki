@@ -2,13 +2,11 @@
 
 * [[Overview|Home]]
 * [[Tutorials|TutorialIndex]]
-  - [[TutorialIndex]]
   - [[TutorialLoadData]]
   - [[TutorialEvents]]
   - [[TutorialExtensions]]
 * [[Extensions|ExtensionIndex]]
 * [[FAQ|FAQ]]
-* [[Howtos|Howto]]
 * [[RFCs|SpecIndex]]
 * [API Reference ^](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
 * [Online Demo ^](http://www.wwwendt.de/tech/fancytree/demo/)

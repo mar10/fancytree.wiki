@@ -4,7 +4,6 @@
 * [[Tutorials|TutorialIndex]]
 * [[Extensions|ExtensionIndex]]
 * [[FAQ|FAQ]]
-* [[Howtos|Howto]]
 * [[RFCs|SpecIndex]]
   - [[SpecAria]] `*`
   - [[SpecExtensions]] `*`

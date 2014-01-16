@@ -6,13 +6,13 @@
 
 Add Drag-and-Drop support:
 
-  * Drag nodes inside one tree.
+  * Drag nodes inside one tree, i.e. re-order.
   * Drag nodes between trees.
-  * Drop standard jQuery UI draggables on tree nodes.
-  * Drop tree nodes on standard jQuiery UI droppables.
+  * Drop standard [jQuery UI draggables](http://jqueryui.com/draggable/) on tree nodes.
+  * Drop tree nodes on standard [jQuery UI droppables](http://jqueryui.com/droppable/).
 
 
-### Example:
+### Example
 
 ```js
 $("#tree").fancytree({
@@ -82,7 +82,7 @@ All API function are passed a `data` object:
 </p>
 ```
 
-Connect  the draggable to the tree:
+Connect the draggable to the tree:
 
 ```js
 $(".draggable").draggable({
@@ -145,7 +145,7 @@ $("#tree").fancytree({
     dragStart: function(node, data) {
       return true;
     },
-                ...
+    ...
   }
 });
 ```

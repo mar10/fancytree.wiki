@@ -1,6 +1,6 @@
 *About Fancytree event handlers.*
 
-### This Page is Work In Progress!
+**This Page is Work In Progress.**
 
 **TODO**
 
@@ -19,4 +19,32 @@
 	  ...
 	});
     ```
-  
+
+
+# Recipes
+
+##### [Howto] Retrieve a FancytreeNode in a fancytree event handler
+
+```js
+$("#tree").fancytree({
+  [...]
+  click: function(event, data) {
+    var node = data.node,
+        // Only for click and dblclick events:
+        // 'title' | 'prefix' | 'expander' | 'checkbox' | 'icon'
+        targetType = data.targetType;
+  },
+});
+```
+
+
+##### [Howto] Retrieve a FancytreeNode in an arbitrary event handler
+
+```js
+$(document).click(function(event, data) {
+  var node = $.ui.fancytree.getNode(event),
+      // Only for click and dblclick events:
+      // 'title' | 'prefix' | 'expander' | 'checkbox' | 'icon'
+      tt = $.ui.fancytree.getEventTargetType(event);
+});
+```

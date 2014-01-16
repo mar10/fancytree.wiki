@@ -1,50 +1,37 @@
 *About initializing Fancytree and implementing lazy loading.*
 
-**This Page is Work In Progress.**
-
-
-# Load Tree Data
-
-
-  * Link to demo page
-  * Mention tree.reload() and node.reload()
-  * Sample for JS object
-    Which properties go to 'node.NAME'? All others are stored as 'node.data.NAME'
-  * Sample for <ul>/<li>  --> which properties can be passed as `class`?
-    see sample-events: uses data-foo=... and data-json='...'  
-	<li class="selected expanded folder active focus">
-	```
-	//Boolean attributes that can be set with equivalent class names in the LI tags
-	CLASS_ATTRS = "active expanded focus folder lazy selected unselectable".split(" "),
-	CLASS_ATTR_MAP = {},
-	//	Top-level Fancytree node attributes, that can be set by dict
-	NODE_ATTRS = "expanded extraClasses folder hideCheckbox key lazy selected title tooltip unselectable".split(" "),
-	```
-  * Link to API-Doc
-    <http://www.wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeOptions>
-
-
-### Lazy loading
-
-  * Link to demo page
-  * Mention that format is same as 'source'
-  * If `node.lazy` is true and `node.children` is `null` or undefined, the
-    `lazyload` event is triggered.
-    Note that a handler can return an empty array (`[]`) in order to mark the 
-  node as 'no children available'. It then becomes a standard end-node which 
-  is not expandable.
-
-
-**Lazy Loading Sequence Diagram**
-![Fancytree lazy loading](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgRmFuY3l0cmVlIGxhenkgbG9hZGluZwoKVXNlci0-ABUJOiBPcGVuIHdlYiBwYWdlCgAuCS0-PlNlcnZlcjogQWpheCByZXF1ZXN0Cgpub3RlIHJpZ2h0IG9mIAAcCFJlYWQgAGoFcm9vdCBub2Rlcy5cbklmAAULIGhhdmUgY2hpbGRyZW4sXG5zZXQgJ2xhenknIGZsYWcuCgoAbQYtLT4AgRYMSlNPTiByZXNwb25zZQBxEACBPwtSZW5kZXIAgQAGd2l0aCBjb2xsYXBzZWRcbgCBDAoAgXATRXhwYW5kIGEAgiUGbm9kAIFJPwCBXgUAgXgMbm9kZSBoYXMgc3ViAIIWBgCBJVkAgWkLAHwLCg&s=default)
-
-
 
 There are several ways to define the actual tree data:
 
+  * Format: plain Javascript object, JSON formatted string, or HTML DOM elements 
+    (`<ul><li>`)
+  * Mode: synchronous or asynchronous
+  * Amount: complete or lazy
 
-### Use the `source` option to pass a data structure, i.e. an array of nested objects
+
+This information is passed using the `source` and `lazyload` options:
+
 ```js
+$("#tree").fancytree({
+  // This option defines the initial tree data:
+  source: ...,
+  // This (optional) callback allows to load children of lazy nodes when expanded
+  // for the first time
+  lazyload: ...,
+  ...
+};
+```
+
+The data format for `source` and `lazyload` is similar: a - possibly nested - 
+list of node objects.
+
+
+### Passing data with the `source` option
+
+##### Pass a JavaScript array
+data structure, i.e. an array of nested objects
+```js
+$("#tree").fancytree({
   source: [
     {title: "Node 1", key: "1"},
     {title: "Folder 2", key: "2", folder: true, children: [
@@ -53,35 +40,26 @@ There are several ways to define the actual tree data:
     ]}
   ],
   ...
+};
 ```
-See also the [complete list of data properties](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData).
 
+The following attributes are available as `node.PROPERTY`::  
+`expanded`, `extraClasses`, `folder`, `hideCheckbox`, `key`, `lazy`, `selected`, `title`, `tooltip`, `unselectable`.
 
-### Use the `source` option to load the data via ajax
+All other fields will be added to the node as `node.data.PROPERTY`.
 
-```js
-  source: {
-    url: "/getTreeData",
-cache: false
-  },
-  ...
-```
-The ajax service is expected to return [valid JSON](http://www.json.org/) data:
-```json
-[{"title": "Node 1", "key": "1"},
- {"title": "Folder 2", "key": "2", "folder": true, "children": [
-    {"title": "Node 2.1", "key": "3"},
-    {"title": "Node 2.2", "key": "4"}
-  ]}
-]
-```
+Additional information:
+
+  * [Online demo](http://wwwendt.de/tech/fancytree/demo/sample-source.html).
+  * [List of node data properties](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData).
 
 **Passing Tree Meta Data**
 
-It is possible to pass additional tree meta-data together with the list of children.
+It is possible to pass additional tree meta-data along with the list of 
+children:
 
 ```json
-{
+source: {
   "foo": "bar",
   "baz": 17,
   "children": [
@@ -99,7 +77,31 @@ The additional properties will be added to the trees `data` object:
 alert(tree.data.foo); // -> 'bar'
 ```
 
-### Define a `<ul>/<li>` markup structure inside the tree's `<div>` tag
+
+##### Load the data via ajax
+
+`source` may be set to an [jQuery.ajax()](http://api.jquery.com/jquery.ajax/)
+options object:
+```js
+  source: {
+    url: "/getTreeData",
+    cache: false
+  },
+  ...
+```
+
+The ajax service is expected to return [valid JSON](http://www.json.org/) data:
+```json
+[{"title": "Node 1", "key": "1"},
+ {"title": "Folder 2", "key": "2", "folder": true, "children": [
+    {"title": "Node 2.1", "key": "3"},
+    {"title": "Node 2.2", "key": "4"}
+  ]}
+]
+```
+
+
+##### Read data from HTML markup
 
 Note that this will be parsed and converted to the internal data format, 
 so it is not the most efficient way to pass data.  
@@ -114,30 +116,48 @@ $("#tree").fancytree();
 <div id="tree">
   <ul id="treeData" style="display: none;">
     <li id="1">Node 1
-    <li id="2" class="folder">Folder 2
+    <li id="2" class="expanded folder">Folder 2
       <ul>
         <li id="3">Node 2.1
         <li id="4">Node 2.2
       </ul>
+    <li id="k234" class="lazy folder">This is a lazy loading folder with key k234.</li>
   </ul>
 </div>
   ...
 ```
 
+The `id` attribute becomes the `node.key` (a unique key is generated if ommitted).  
+The `title` attribute becomes `node.tooltip` and is displayed on hover.  
 
-### Using a Callback
+The following boolean node properties may be set using class attributes of the 
+`<li>` tag:  
+`active`, `expanded`, `focus`, `folder`, `lazy`, `selected`, `unselectable`.  
+All other classes will be added to `node.extraClasses`, and thus become classes
+of the generated tree nodes.
 
-`source` may be callback that returns one of the above mentioned data formats.
-```js
-  source: function(){
-    return [{title: "node1", ...}, ...];
-  }
+Additional data can be added to `node.data. ...` using data attributes:
+```html
+<ul>
+  <li class="folder">jQuery links
+    <ul>
+      <li class="active" data-foo="bar">jQuery home</li>
+      <li data-url="http://code.google.com">Google Code</li>
+      <li data-json='{"url": "http://docs.jquery.com"}'>jQuery docs</li>
 ```
 
-    
-# Recipes
+A special syntax allows to set `node.data.href` and `node.data.target` while 
+using a HTML markup that is functional even when JavaScript is not available:
+```html
+<div id="tree">
+  <ul>
+    <li id="1"><a href="http://example.com" target="_blank">Go home</a></li>
+```
 
-### Use a deferrred promise (as returned by `$.ajax()` or `$.getJSON()` ) as source
+
+##### Use a deferred promise
+
+`source` may be a deferred promise as returned by `$.ajax()` or `$.getJSON()`.
 
 ```js
 $("#tree").fancytree({
@@ -153,7 +173,63 @@ $("#tree").fancytree({
 ```
 
 
-### [Howto]  Handle data that is passed as 'd' property 
+##### Using a Callback
+
+`source` may be callback that returns one of the above data formats.
+```js
+  source: function(){
+    return [{title: "node1", ...}, ...];
+  }
+```
+
+
+## Lazy loading
+
+Single nodes may be marked 'lazy'. These nodes will generate ajax 
+request when expanded for the first time.  
+Lazy loading allows to present hierarchical structures of infinite size in an
+efficient way. 
+
+For example:
+```js
+$("#tree").fancytree({
+  // Initial node data that sets 'lazy' flag on some leaf nodes
+  source: [
+    {title: "Child 1", key: "1", lazy: true},
+    {title: "Folder 2", key: "2", folder: true, lazy: true}
+  ],
+  // Called when a lazy node is expanded for the first time
+  lazyload: function(e, data){
+      var node = data.node;
+      // Load child nodes via ajax GET /getTreeData?mode=children&parent=1234
+      data.result = {
+        url: "/getTreeData",
+        data: {mode: "children", parent: node.key},
+        cache: false
+      };
+  },
+  [...]
+});
+```
+
+The data format for lazy loading is similar to that of the source option.
+
+If `node.lazy` is true and `node.children` is `null` or undefined, the `lazyload` 
+event is triggered, when this node is expanded.  
+Note that a handler can return an empty array (`[]`) in order to mark the node 
+as 'no children available'. It then becomes a standard end-node which is no 
+longer expandable.
+
+
+**Lazy Loading Sequence Diagram**
+
+![Fancytree lazy loading](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgRmFuY3l0cmVlIGxhenkgbG9hZGluZwoKVXNlci0-ABUJOiBPcGVuIHdlYiBwYWdlCgAuCS0-PlNlcnZlcjogQWpheCByZXF1ZXN0Cgpub3RlIHJpZ2h0IG9mIAAcCFJlYWQgAGoFcm9vdCBub2Rlcy5cbklmAAULIGhhdmUgY2hpbGRyZW4sXG5zZXQgJ2xhenknIGZsYWcuCgoAbQYtLT4AgRYMSlNPTiByZXNwb25zZQBxEACBPwtSZW5kZXIAgQAGd2l0aCBjb2xsYXBzZWRcbgCBDAoAgXATRXhwYW5kIGEAgiUGbm9kAIFJPwCBXgUAgXgMbm9kZSBoYXMgc3ViAIIWBgCBJVkAgWkLAHwLCg&s=default)
+
+
+    
+# Recipes
+
+### [Howto] Handle data that is passed as 'd' property 
 
 <http://flask.pocoo.org/docs/security/#json-security>
 
@@ -163,3 +239,18 @@ TODO
 ### [Howto] Use  `postProcess` event to modify Ajax return values
 
 TODO
+
+
+### [Howto] Reload Tree Data
+```js
+// Reload the tree from previous `source` option 
+tree.reload().done(function(){
+  alert("reloaded");
+});
+// Optionally pass new `source`:
+tree.reload({
+  url: ...
+}).done(function(){
+  alert("reloaded");
+});
+```
