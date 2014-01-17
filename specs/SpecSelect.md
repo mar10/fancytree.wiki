@@ -41,7 +41,7 @@ The feature is basically working, but currently there are some main issues and o
 1. **Precedence in multi-hier mode**  
     When the tree source data (or initial Ajax response) contains inconsistent data, should we fix it?  
     If so: how?  
-    Example: a node is marked as selected, but it's children are not. Should we select all children, 
+    Example: a node is marked as selected, but its children are not. Should we select all children, 
     or deselect the parent?
 1. **Lazy trees in multi-hier mode**  
     When we select a lazy/unloaded node, this means 'select all children'.  
@@ -53,8 +53,8 @@ The feature is basically working, but currently there are some main issues and o
 ### Proposal
 We assume the following use case as most likely:
 
-> The server does maintain the tree structure, but not the selection state. For example we have a hierarchical structure of options, but any user will choose it's own selection set.  
-If the user has finished it's selections, she will submit this data to the server (or the selection set is only used by client-side JavaScript).
+> The server does maintain the tree structure, but not the selection state. For example we have a hierarchical structure of options, but any user will choose its own selection set.  
+If the user has finished its selections, she will submit this data to the server (or the selection set is only used by client-side JavaScript).
 
 This allows the following decisions:
 - When a user expresses a wish by actively selecting a node, this takes precedence.  

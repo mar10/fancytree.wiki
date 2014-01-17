@@ -29,6 +29,8 @@ states at the same time:
     A use case would be to allow the user to *select* several elements out 
     of a set of hierarchical options.
 
+(Other statuses include 'expanded', 'lazy', 'disabled', ...)
+
 
 ### Q: What's the difference between 'active' and 'selected'?
 

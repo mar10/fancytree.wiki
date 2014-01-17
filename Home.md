@@ -30,7 +30,7 @@ See [[HowtoContribute]] for details on how to install Fancytree for debugging an
 contributing.
 
 
-### Understand the Core Concpets
+### Understand the Core Concepts
 
 This is *not* required for standard use cases, but you might want to come back 
 to read about the main [[Concepts]] later on.
@@ -110,7 +110,7 @@ There are several ways to define the actual tree data:
     ```js
       source: {
         url: "/getTreeData",
-		cache: false
+        cache: false
       },
       ...
     ```
@@ -254,7 +254,7 @@ Fancytree is extensible using [extensions](https://github.com/mar10/fancytree/wi
 The standard distribution already contains some extra functionality:
 
 
-##### Awesome
+##### Awesome Extension
 
 Add classes to the nodes so scalable vector icons like 
 [Font Awesome](http://fortawesome.github.io/Font-Awesome/) can be used.
@@ -263,7 +263,7 @@ Add classes to the nodes so scalable vector icons like
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-awesome.html)
 
 
-##### Column View
+##### Column View Extension
 
 Render tree like a Mac Finder column view.
 
@@ -271,7 +271,7 @@ Render tree like a Mac Finder column view.
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html)
 
 
-##### Drag'n'Drop
+##### Drag'n'Drop Extension
 
 Add Drag-and-Drop support.
 
@@ -280,7 +280,7 @@ Add Drag-and-Drop support.
   * Details: [[ExtDnd]]
 
 
-##### Edit
+##### Edit Extension
 
 Inline editing for node titles.
 
@@ -289,7 +289,7 @@ Inline editing for node titles.
   * Details: [[ExtEdit]]
 
 
-##### Filter
+##### Filter Extension
 
 Dimm or hide unmatched nodes.
 
@@ -298,7 +298,7 @@ Dimm or hide unmatched nodes.
   * Details: [[ExtFilter]]
 
 
-##### Menu
+##### Menu Extension
 
 Attach context menu to nodes.
 
@@ -309,7 +309,7 @@ Attach context menu to nodes.
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-menu.html)
 
 
-##### Persistance
+##### Persistance Extension
 
 Store ans restore tree status in cookies (active node, selection, expansion).
 
@@ -318,7 +318,7 @@ Store ans restore tree status in cookies (active node, selection, expansion).
   * Details: [[ExtPersist]]
 
 
-##### Table Tree
+##### Table Tree Extension
 
 Render tree as a table (aka. Tree Grid).
 
@@ -327,7 +327,7 @@ Render tree as a table (aka. Tree Grid).
   * Details: [[ExtTable]]
 
 
-##### ThemeRoller
+##### ThemeRoller Extension
 
 Allow theming using [jQuery UI ThemeRoller](http://jqueryui.com/themeroller/)
 

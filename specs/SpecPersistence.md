@@ -34,7 +34,7 @@ The feature is basically working, but currently there are some main issues and o
     (i.e. active, expanded, selected) should we still override this with the cookie information?
 1. **Lazy trees**  
     When a page with a lazy tree is reloaded, expanded nodes may no longer be available.  
-    To retain the active node, it may be necessary reload it's parent nodes via ajax first.
+    To retain the active node, it may be necessary reload its parent nodes via ajax first.
 1. **Multi-hier selection**  
     This feature must be compatible with`selectMode: 3` (see [[SpecSelect]])
 

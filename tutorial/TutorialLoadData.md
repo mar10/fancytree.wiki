@@ -15,8 +15,8 @@ This information is passed using the `source` and `lazyload` options:
 $("#tree").fancytree({
   // This option defines the initial tree data:
   source: ...,
-  // This (optional) callback allows to load children of lazy nodes when expanded
-  // for the first time
+  // This (optional) callback allows to load children of lazy nodes when 
+  // expanded for the first time
   lazyload: ...,
   ...
 };
@@ -26,16 +26,16 @@ The data format for `source` and `lazyload` is similar: a - possibly nested -
 list of node objects.
 
 
-### Passing data with the `source` option
+### Passing data with the 'source' option
 
 ##### Pass a JavaScript array
-data structure, i.e. an array of nested objects
+i.e. an array of nested objects
 ```js
 $("#tree").fancytree({
   source: [
     {title: "Node 1", key: "1"},
     {title: "Folder 2", key: "2", folder: true, children: [
-      {title: "Node 2.1", key: "3"},
+      {title: "Node 2.1", key: "3", myCustom: "abc"},
       {title: "Node 2.2", key: "4"}
     ]}
   ],
@@ -43,10 +43,11 @@ $("#tree").fancytree({
 };
 ```
 
-The following attributes are available as `node.PROPERTY`::  
+The following attributes are available as `node.PROPERTY`:  
 `expanded`, `extraClasses`, `folder`, `hideCheckbox`, `key`, `lazy`, `selected`, `title`, `tooltip`, `unselectable`.
 
-All other fields will be added to the node as `node.data.PROPERTY`.
+All other fields will be added to the node as `node.data.PROPERTY` (e.g. 
+`node.data.myCustom`).
 
 Additional information:
 
@@ -58,15 +59,15 @@ Additional information:
 It is possible to pass additional tree meta-data along with the list of 
 children:
 
-```json
-source: {
-  "foo": "bar",
-  "baz": 17,
-  "children": [
-    {"title": "Node 1", "key": "1"},
-    {"title": "Folder 2", "key": "2", "folder": true, "children": [
-      {"title": "Node 2.1", "key": "3"},
-      {"title": "Node 2.2", "key": "4"}
+```js
+{
+  foo: "bar",
+  baz: 17,
+  children: [
+    {title: "Node 1", key: "1"},
+    {title: "Folder 2", key: "2", folder: true, children: [
+      {title: "Node 2.1", key: "3"},
+      {title: "Node 2.2", key: "4"}
       ]
     }
   ]

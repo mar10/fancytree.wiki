@@ -14,10 +14,7 @@ Additional information:
 
 # Recipes
 
-##### [Howto] Call asynchrous methods
-
-Fancytree returns [jQuery deferreds / promises](http://api.jquery.com/category/deferred-object/)
-for most asynchronous methods:
+##### [Howto] Rename or redraw a node
 
 ```js
   var node = $("#tree").fancytree("getActiveNode");
@@ -31,7 +28,7 @@ for most asynchronous methods:
 ```
 
 
-##### [Howto] Rename or redraw a node
+##### [Howto] Call asynchrous methods
 
 Fancytree returns [jQuery deferreds / promises](http://api.jquery.com/category/deferred-object/)
 for most asynchronous methods:

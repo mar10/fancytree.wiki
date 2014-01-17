@@ -23,6 +23,10 @@ Fancytree (as well as DynaTree) take a different approach here:
 We have a tree **data model** as the backbone, i.e. an instance of the  
 `Fancytree` class that contains a hierarchical structure of `FancytreeNode` objects.
 
+A node may be active, selected, focused, and/or hovered.  
+These **states are independent**, so one node can have all, some, or none of these 
+states at the same time. See [[FAQ]] 'What statuses can a node have?'.
+
 This structure is initialized on startup from a JavaScript data structure, an
 ajax JSON response or a generator function.  
 It is also possible to pass a reference to a `<ul>`/`<li>` element, which then will
@@ -42,7 +46,7 @@ Some of the standard functionality is implemented as extension modules,
 for example the 'table' view or 'persistence' using cookies.
 
 Some API functions are potentially **asynchronous**. For example `node.setExpanded()`
-on a lazy node may have to issue an ajax request, wait for it's response and then
+on a lazy node may have to issue an ajax request, wait for its response and then
 start the expand-animation which also takes some time.  
 These functions generally return a [`$.promise`](http://api.jquery.com/deferred.promise/),
 so handling deferred responses is easy:
