@@ -298,6 +298,16 @@ Dimm or hide unmatched nodes.
   * Details: [[ExtFilter]]
 
 
+##### Gridnav Extension
+
+Add keyboard navigation to ext-table to support embedded `<input>` or `<select>`
+controls.
+
+  * Status: preliminary - may be eventually integrated into ext-table
+  * [example](http://wwwendt.de/tech/fancytree/demo/sample-multi-ext.html)
+  * Details: [[ExtTable]]
+
+
 ##### Menu Extension
 
 Attach context menu to nodes.

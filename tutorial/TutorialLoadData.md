@@ -82,7 +82,7 @@ alert(tree.data.foo); // -> 'bar'
 ##### Load the data via ajax
 
 `source` may be set to an [jQuery.ajax()](http://api.jquery.com/jquery.ajax/)
-options object:
+settings object:
 ```js
   source: {
     url: "/getTreeData",
@@ -174,7 +174,7 @@ $("#tree").fancytree({
 ```
 
 
-##### Using a Callback
+##### Using a callback
 
 `source` may be callback that returns one of the above data formats.
 ```js

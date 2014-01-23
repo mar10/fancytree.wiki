@@ -74,6 +74,27 @@ All API function are passed a `data` object:
 ```
 
 
+# Recipes
+
+#### Drop on a lazy node
+
+Dropping a node onto a lazy folder may not work as expected: The item that is 
+dragged will appear in that folder but it stops the node from performing the 
+ajax request.  
+This is 'works as designed': lazy folders only generate an ajax reques, if
+the `children` property is null or undefined in order to prevent lazy-loading a 
+second time.  
+
+We could however expand the node *before* adding the drop-node:
+```js
+dragDrop: function(node, data) {
+  node.setExpanded(true).done(function(){
+    // Wait until expand finished, then add the additional child
+    data.otherNode.moveTo(node, data.hitMode);
+  });
+}
+```
+
 #### Accept standard jQuery UI draggables as drop source
 
 ```html
