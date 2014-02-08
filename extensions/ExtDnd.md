@@ -85,10 +85,12 @@ This is 'works as designed': lazy folders only generate an ajax reques, if
 the `children` property is null or undefined in order to prevent lazy-loading a 
 second time.  
 
-We could however expand the node *before* adding the drop-node:
+We could however expand the node *before* adding the drop-node.  
+Note that we use `.alwyays()` instead of `.done()`, which is also triggered when 
+the target node has no children:
 ```js
 dragDrop: function(node, data) {
-  node.setExpanded(true).done(function(){
+  node.setExpanded(true).always(function(){
     // Wait until expand finished, then add the additional child
     data.otherNode.moveTo(node, data.hitMode);
   });

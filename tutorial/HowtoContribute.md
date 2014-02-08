@@ -6,6 +6,9 @@ If you like to contribute, you can do this in many ways:
 - Create issues for bugs or features requests (see 'Report Issues').
 - Have a look at the RFCs in the Wiki and provide feedback.
 - Fix bugs or propose features (see 'Contribute Source Code').
+- Consider a donation 
+  in $ (USD): [![Make a PayPal donation in $ (USD)](https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RA6G29AZRUD44)
+  or € (Euro): [![Make a PayPal donation in Euro](https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=AUMUQVFL6TT32) 
 
 
 ### Report Issues

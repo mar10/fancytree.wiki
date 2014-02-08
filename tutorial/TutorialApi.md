@@ -12,6 +12,60 @@ Additional information:
   * See the [demo page](http://wwwendt.de/tech/fancytree/demo/sample-api.html).
 
 
+The API functions and properties are exposed by different interfaces:  
+
+  * *Static methods* in the `$.ui.fancytree` namespace.
+  * *Widget methods* on the Fancytree jQuery widget instance.
+  * *Tree methods* on the Fancytree object instance.
+  * *Node methods* on the FancytreeNode object instances.
+
+
+**Static functions** and properties are directly available from the `$.ui.fancytree` namespace:
+```js
+alert($.ui.fancytree.version);
+var node = $.ui.fancytree.getNode(event);
+```
+
+**Widget methods** and properties require a jQuery Widget instance.
+They are called using the special `.fancytree(COMMAND)` syntax:
+```js
+// Get or set an option
+var as = $("#tree").fancytree("option", "autoScroll");
+$("#tree").fancytree("option", "autoCollapse", true);
+// Disable the tree
+// Get the Fancytree instance for a tree widget
+var tree = $("#tree").fancytree("getTree");
+```
+See also the [list of widget methods](file:///Users/martin/prj/git/fancytree/doc/jsdoc/ui.fancytree.html).
+
+We can get *all* Fancytree widgets using a special selector:
+```js
+var $allTrees = $(":ui-fancytree");
+$allTrees.fancytree("disable");
+```
+
+**Tree methods** and properties require a Fancytree object instance:
+```js
+// Get the Fancytree instance
+var tree = $("#tree").fancytree("getTree");
+// Use the API
+alert("We have " + tree.count() + " nodes.");
+tree.reload();
+```
+See also the [list of Fancytree methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree.html)
+
+
+**Node methods** and properties require a FancytreeNode object instance.
+Node objects are returned by many functions or passed as argument to event handlers.
+```js
+// Get a FancytreeNode instance
+node = $("#tree").fancytree("getActiveNode");
+// Use the API
+node.setTitle("New title");
+```
+See also the [list of FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/FancytreeNode.html)
+
+
 # Recipes
 
 ##### [Howto] Rename or redraw a node
@@ -32,7 +86,6 @@ Additional information:
 
 Fancytree returns [jQuery deferreds / promises](http://api.jquery.com/category/deferred-object/)
 for most asynchronous methods:
-
 ```js
   var tree = $("#tree").fancytree("getTree"),
       activeNode = tree.getActiveNode();
@@ -40,6 +93,11 @@ for most asynchronous methods:
   activeNode.setExpanded(true).done(function(){
     // The 'done' function is called after the expansion animation finished.
     alert("Node was expanded");
+  }).fail(function(){
+    // The 'fail' function is called on error, or if the node could not 
+    // be expanded when it is empty
+  }).always(function(){
+    // The 'always' function is always called.
   });
 ```
 
