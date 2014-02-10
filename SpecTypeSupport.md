@@ -61,6 +61,12 @@ lazyload: function(event, data) {
 ### Problems
 ### Proposal
 ```js
-// TODO
+// TODO. For example
+$("#tree").fancytree({
+    ...
+    typeDefaults: {
+        contract: ...
+    }
+});
 ```
 ## Current Specification
