@@ -63,6 +63,8 @@ If you like to contribute, you can do this in many ways:
   then run `npm install` from the source folder.
 - After that you can **run `grunt test`** from the console in your checkout folder.  
   This will run the [jshint](http://www.jshint.com/about/) checker and the unit test suite.
+- To run the `grunt build` task, you need to have [tabmix](https://github.com/mar10/tabfix) installed, or
+  remove the `exec:tabfix` task from the `build` target's list of dependencies.
 - Note that also [Travis](https://travis-ci.org/) is configured to do this for every checkin 
   (and pull request).
 - [Create a pull-request](https://help.github.com/articles/using-pull-requests>).
