@@ -254,15 +254,6 @@ Fancytree is extensible using [extensions](https://github.com/mar10/fancytree/wi
 The standard distribution already contains some extra functionality:
 
 
-##### Awesome Extension
-
-Add classes to the nodes so scalable vector icons like 
-[Font Awesome](http://fortawesome.github.io/Font-Awesome/) can be used.
-
-  * Status: pre-alpha
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-awesome.html)
-
-
 ##### Column View Extension
 
 Render tree like a Mac Finder column view.
@@ -296,6 +287,17 @@ Dimm or hide unmatched nodes.
   * Status: alpha
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html)
   * Details: [[ExtFilter]]
+
+
+##### Glyph Extension
+
+Add classes to the node's `<span>` tags, so scalable vector icons like 
+[Bootstrap Glyphicons](http://getbootstrap.com/components/) 
+ot [Font Awesome](http://fortawesome.github.io/Font-Awesome/) 
+can be used.
+
+  * Status: alpha
+  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-bootstrap.html)
 
 
 ##### Gridnav Extension
