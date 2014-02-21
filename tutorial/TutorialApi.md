@@ -2,16 +2,6 @@
 
 Fancytree exposes an extensive, object oriented interface to query and manipulate
 the data model.
-
-Additional information:
-
-  * Have a look at the [API Reference](http://wwwendt.de/tech/fancytree/doc/jsdoc/) 
-    for details, especially 
-    [Fancytree methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree.html)
-    and [FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/FancytreeNode.html).
-  * See the [demo page](http://wwwendt.de/tech/fancytree/demo/sample-api.html).
-
-
 The API functions and properties are exposed by different interfaces:  
 
   * *Static methods* in the `$.ui.fancytree` namespace.
@@ -30,9 +20,10 @@ var node = $.ui.fancytree.getNode(event);
 They are called using the special `.fancytree(COMMAND)` syntax:
 ```js
 // Get or set an option
-var as = $("#tree").fancytree("option", "autoScroll");
+var autoScroll = $("#tree").fancytree("option", "autoScroll");
 $("#tree").fancytree("option", "autoCollapse", true);
 // Disable the tree
+$("#tree").fancytree("disable");
 // Get the Fancytree instance for a tree widget
 var tree = $("#tree").fancytree("getTree");
 ```
@@ -64,6 +55,16 @@ node = $("#tree").fancytree("getActiveNode");
 node.setTitle("New title");
 ```
 See also the [list of FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/FancytreeNode.html)
+
+
+
+Additional information:
+
+  * Have a look at the [API Reference](http://wwwendt.de/tech/fancytree/doc/jsdoc/) 
+    for details, especially 
+    [Fancytree methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree.html)
+    and [FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/FancytreeNode.html).
+  * See the [demo page](http://wwwendt.de/tech/fancytree/demo/sample-api.html).
 
 
 # Recipes
