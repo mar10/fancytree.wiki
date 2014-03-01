@@ -98,7 +98,7 @@ with release 2.0.
       source: {
         url: "/getTopLevelNodesAsJson"
       },
-      lazyload: function(e, data){
+      lazyLoad: function(event, data){
         // return a source in 'data.result'
         data.result = {
           url: "/getChildrenAsJson",
@@ -235,7 +235,7 @@ Lazy loading handling has changed:
       source: {
         url: "/getTopLevelNodesAsJson"
       },
-      lazyload: function(e, data){
+      lazyLoad: function(event, data){
         data.result = {
           url: "/getChildrenAsJson",
           data: {key: data.node.key}

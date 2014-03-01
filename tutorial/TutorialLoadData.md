@@ -9,7 +9,7 @@ There are several ways to define the actual tree data:
   * Amount: complete or lazy
 
 
-This information is passed using the `source` and `lazyload` options:
+This information is passed using the `source` and `lazyLoad` options:
 
 ```js
 $("#tree").fancytree({
@@ -17,12 +17,12 @@ $("#tree").fancytree({
   source: ...,
   // This (optional) callback allows to load children of lazy nodes when 
   // expanded for the first time
-  lazyload: ...,
+  lazyLoad: ...,
   ...
 };
 ```
 
-The data format for `source` and `lazyload` is similar: a - possibly nested - 
+The data format for `source` and `lazyLoad` is similar: a - possibly nested - 
 list of node objects.
 
 
@@ -166,7 +166,7 @@ $("#tree").fancytree({
     url: "/myWebService",
     dataType: "json"
   }),
-  lazyload: function(e, data){
+  lazyLoad: function(event, data){
     data.result = $.getJSON("ajax-sub2.json");
   },
   [...]
@@ -200,7 +200,7 @@ $("#tree").fancytree({
     {title: "Folder 2", key: "2", folder: true, lazy: true}
   ],
   // Called when a lazy node is expanded for the first time
-  lazyload: function(e, data){
+  lazyLoad: function(event, data){
       var node = data.node;
       // Load child nodes via ajax GET /getTreeData?mode=children&parent=1234
       data.result = {
@@ -215,7 +215,7 @@ $("#tree").fancytree({
 
 The data format for lazy loading is similar to that of the source option.
 
-If `node.lazy` is true and `node.children` is `null` or undefined, the `lazyload` 
+If `node.lazy` is true and `node.children` is `null` or undefined, the `lazyLoad` 
 event is triggered, when this node is expanded.  
 Note that a handler can return an empty array (`[]`) in order to mark the node 
 as 'no children available'. It then becomes a standard end-node which is no 

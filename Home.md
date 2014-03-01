@@ -198,7 +198,7 @@ In order to enable this, we can mark nodes as `lazy`.
 ```js
   $("#tree").fancytree({
     source: [...], // the initial tree data should contain some nodes marked as 'lazy'
-    lazyload: function(event, data) {
+    lazyLoad: function(event, data) {
       var node = data.node;
       data.result = {
         url: "/getBranchData",

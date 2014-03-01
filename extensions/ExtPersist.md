@@ -119,7 +119,7 @@ $("#tree").fancytree({
     url: "getTreeNodes",
     data: {rootKey: "root"}
   }, 
-  lazyLoad: function(e, data){
+  lazyLoad: function(event, data){
     url: "getTreeNodes",
     data: {rootKey: data.node.key}
   }, 

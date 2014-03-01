@@ -13,7 +13,7 @@
     ```js
     $("#tree").fancytree({
 	  ...
-      lazyload: function(event, data){
+      lazyLoad: function(event, data){
         data.result = [ {"title": "New child 1"}, {"title": "New child 2"} ];
       },
 	  ...

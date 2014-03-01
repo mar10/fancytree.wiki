@@ -31,7 +31,7 @@ postProcess: function(event,data) {
     }
 },
 
-lazyload: function(event, data) {
+lazyLoad: function(event, data) {
 	var
 		node = data.node,
 		t = node.data.t,
