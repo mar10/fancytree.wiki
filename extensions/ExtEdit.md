@@ -65,7 +65,10 @@ $("#tree").fancytree({
 			// Editor was opened (available as data.input)
 		},
 		save: function(event, data){
-			// Save data.input.val() or return false to keep editor open
+      // data.node.title still contains the original value.
+      // Return false to keep editor open, or
+      // save data.input.val() to your backend and return true (node.title will 
+      // be updated then).
 			alert("save " + data.input.val());
 		}
 	}
