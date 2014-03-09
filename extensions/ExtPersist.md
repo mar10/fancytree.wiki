@@ -44,6 +44,7 @@ $("#tree").fancytree({
       domain: "",
       secure: false
     },
+    expandLazy: false, // true: recursively expand and load lazy nodes
     overrideSource: false,  // true: cookie takes precedence over `source` data attributes.
     types: "active expanded focus selected"  // which status types to store
   },
@@ -67,32 +68,49 @@ In this case we have to load all *parent* nodes before.
 
 Two options are available:
 
-  1. Use the `loadKeyPath()` to re-load nested nodes.
+  1. Use the `expandLazy` option to re-load nested nodes.
   2. Let the server evaluate the list of expanded nodes and return data accordingly.
 
 
-##### Use loadKeyPath()
-TODO
+##### Use the `expandLazy` option
+
+**Note** This option is great way for lazy programmers to flood a server with
+ajax requests ;-). Consider also the next section.  
+**Note** This option requires that all nodes (includng the lazy responses) have
+unique keys.
+
+```js
+$("#tree").fancytree({
+  extensions: ["persist"],
+  persist: {
+    expandLazy: true, // true: recursively expand and load lazy nodes
+    overrideSource: true,  // true: cookie takes precedence over `source` data attributes.
+    ...
+  },
+  [...]
+});
+```
 
 
-# Recipes
+##### Let the server evaluate the list of expanded nodes
 
-##### [Howto] Support persistence in the backend
-*A sample using Python and CherryPy.*
+*Some pseudo code, based on Python and CherryPy.*
 
 The server reads the key list of expanded nodes from the cookie and adds these 
-child nodes to the response: 
-(Python pseudo code)
+child nodes to the response:
 ```py
 def get_child_data_list(node_key, expanded_key_list):
-    result_list = []
+    """Return an array of child definitions for a given parent key."""
     # Read `node` objects from our database
     child_node_list = get_child_nodes(node_key)
-    # Convert nodes to Fancytree data dicts
+    # Convert nodes to an array of Fancytree data dicts
+    result_list = []
     for node in child_node_list:
         data = {"title": node.name, 
                 "key": node.guid,
                 "lazy": True}
+        # If a node is listed in the cookie as expanded, also load its children
+        # recursively
         if node.guid in expanded_key_list:
             data["expanded"] = True
             data["children"] = get_child_data_list(node.guid, expanded_key_list)
@@ -102,13 +120,16 @@ def get_child_data_list(node_key, expanded_key_list):
 
 @cherrypy.exposed
 def getTreeNodes(rootKey):
-    """This is the web service handler"""
+    """This is the web service handler, called by Fancytree's `lazyLoad`."""
     if rootKey == "root":
+        # Assuming "root" is our base key: If this is a tree relod also deliver
+        # expanded children
         expanded_key_list = get_cookie_value("fancytree-1-expanded").split("~")
     else:
         expanded_key_list = []
-
+    # Get the (potentially nested) array of child node definitions
     result_list = get_child_data_list(rootKey, expanded_key_list)
+    # and return the result as JSON
     return to_json(result_list)
 ```
 
@@ -126,3 +147,8 @@ $("#tree").fancytree({
   [...]
 });
 ```
+
+
+# Recipes
+
+##### [Howto] ...

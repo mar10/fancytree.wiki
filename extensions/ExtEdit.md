@@ -49,29 +49,32 @@ For example:
 
 ```js
 $("#tree").fancytree({
-	extensions: ["edit"],
-	source: {url: "ajax-tree-plain.json"},
-	edit: {
-		beforeClose: function(event, data){
-			// Return false to prevent cancel/save (data.input is available)
-		},
-		beforeEdit: function(event, data){
-			// Return false to prevent edit mode
-		},
-		close: function(event, data){
-			// Editor was removed
-		},
-		edit: function(event, data){
-			// Editor was opened (available as data.input)
-		},
-		save: function(event, data){
+  extensions: ["edit"],
+  ...
+  edit: {
+    beforeClose: function(event, data){
+      // data.input is available, e.g. `data.input.val()` is the current text.
+      // Return false to prevent cancel/save (data.input is available)
+    },
+    beforeEdit: function(event, data){
+      // Return false to prevent edit mode
+    },
+    close: function(event, data){
+      // Editor was removed
+    },
+    edit: function(event, data){
+      // Editor <input> element was created (available as data.input) and contains
+      // the current node.title
+    },
+    save: function(event, data){
       // data.node.title still contains the original value.
+      // `data.input.val()` contains the current user input text.
       // Return false to keep editor open, or
-      // save data.input.val() to your backend and return true (node.title will 
-      // be updated then).
-			alert("save " + data.input.val());
-		}
-	}
+      // save data.input.val() to your backend and return true. In this case 
+      // the input control is removed and node.title will be updated.
+      alert("save " + data.input.val());
+    }
+  }
 });
 ```
 

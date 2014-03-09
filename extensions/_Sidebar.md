@@ -2,9 +2,9 @@
 
 * [[Overview|Home]]
 * [[Extensions|ExtensionIndex]]
-  - [[dnd|ExtDnd]]
-  - [[edit|ExtEdit]]
-  - [[persist|ExtPersist]]
+  - [[ext-dnd|ExtDnd]]
+  - [[ext-edit|ExtEdit]]
+  - [[ext-persist|ExtPersist]]
 * [[RFCs|SpecIndex]]
 * [API Reference ^](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
 * [Online Demo ^](http://www.wwwendt.de/tech/fancytree/demo/)
