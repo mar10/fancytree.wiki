@@ -38,6 +38,14 @@ The feature is basically working, but currently there are some main issues and o
 1. **Precedence in simple mode**  
     When the tree source data (or initial Ajax response) contains more than one selected node, 
     should we fix it? If so: how?  
+1. **'unselectable' option**  
+    Nodes may be marked 'unselectable', which should prevent changing the selection state by user clicks.  
+    An unselectable node by be initialized 'selected', which is fine. The user may not deselect it using a click.  
+    (De)Selection using the API should still be possible(?)  
+1. **'unselectable' option in multi-hier mode**  
+    Should the unselectable node preserve its state when the parent is (de)selected?
+    This would mean, that after selecting the parent, the parent is still marked 'partSel'.  
+    Or we mark the parent 'selected', even if some children are unselectable.
 1. **Precedence in multi-hier mode**  
     When the tree source data (or initial Ajax response) contains inconsistent data, should we fix it?  
     If so: how?  
