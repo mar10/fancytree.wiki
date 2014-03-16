@@ -76,7 +76,25 @@ All API function are passed a `data` object:
 
 # Recipes
 
-#### Drop on a lazy node
+#### [Howto] Allow Scrolling inside the tree container while dragging
+
+The Fancytree dnd extension enables the standard [jQuery Draggable](http://api.jqueryui.com/draggable/#option-scroll) options for auto scrolling:
+```js
+scroll: true,
+scrollSpeed: 7,
+scrollSensitivity: 10,
+```
+
+but depending on the the surrounding markup, it may also be necessary to add some CSS to mark the Fancytree container as 'position: relative':
+
+```css
+#tree .fancytree-container {
+    position: relative;
+}
+```
+
+
+#### [Howto] Drop on a lazy node
 
 Dropping a node onto a lazy folder may not work as expected: The item that is 
 dragged will appear in that folder but it stops the node from performing the 
@@ -97,7 +115,7 @@ dragDrop: function(node, data) {
 }
 ```
 
-#### Accept standard jQuery UI draggables as drop source
+#### [Howto] Accept standard jQuery UI draggables as drop source
 
 ```html
 <p class="draggable">
@@ -139,7 +157,7 @@ $("#tree").fancytree({
 ```
 
 
-#### Accept Fancytree nodes as source for a standard droppable
+#### [Howto] Accept Fancytree nodes as source for a standard droppable
 
 Assuming the tree has the dnd extension enabled, you can access the original
 source node like so:
