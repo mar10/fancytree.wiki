@@ -6,6 +6,7 @@
   - [[TutorialEvents]]
   - [[TutorialExtensions]]
   - [[TutorialLoadData]]
+  - [[TutorialTheming]]
   - [[Migration|WhatsNew]]
   - [[Contribute|HowtoContribute]]
   - [[License|LicenseInfo]]

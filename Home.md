@@ -262,6 +262,16 @@ Render tree like a Mac Finder column view.
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html)
 
 
+##### Clones Extension
+
+Introduces `node.refKey`, which may occur multiple times in one tree (as opposed 
+to `key`, which must be unique).  
+New methods `node.isClone()`, `node.getCloneList()` and `tree.getNodesByRef()`.
+
+  * Status: experimental
+  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html)
+
+
 ##### Drag'n'Drop Extension
 
 Add Drag-and-Drop support.
@@ -275,7 +285,7 @@ Add Drag-and-Drop support.
 
 Inline editing for node titles.
 
-  * Status: alpha
+  * Status: beta
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html)
   * Details: [[ExtEdit]]
 
@@ -325,7 +335,7 @@ Attach context menu to nodes.
 
 Store ans restore tree status in cookies (active node, selection, expansion).
 
-  * Status: alpha
+  * Status: beta
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)
   * Details: [[ExtPersist]]
 

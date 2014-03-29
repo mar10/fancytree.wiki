@@ -1,6 +1,6 @@
 *About Fancytree edit extension.*
 
-  * Status: alpha
+  * Status: beta
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html)
   * [[SpecEdit]](Discussion)
 

@@ -22,7 +22,9 @@
 }
 </style>
 </head>
+
 <body>
+    ...
     <div id="tree" class="pinCheckboxes">
     </div>
 </body>
