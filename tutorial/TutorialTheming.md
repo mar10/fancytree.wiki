@@ -3,6 +3,7 @@
 # Recipes
 
 ### [Howto] Change the checkbox icons
+**TODO**: update this for fancytree markup:
 
 ```html
 <head>
