@@ -15,13 +15,12 @@ Store and restore tree status using cookies:
 ### Example
 
 In addition to jQuery, jQueryUI and Fancytree, include `jquery.cookie.js` and
-`query.fancytree.persist.js`:
+`jquery.fancytree.persist.js`:
 
 ```html
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js" type="text/javascript"></script>
-  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js" type="text/javascript"></script>
+  <script src="//ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js" type="text/javascript"></script>
+  <script src="//ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js" type="text/javascript"></script>
   <script src="js/jquery.cookie.js" type="text/javascript"></script>
-
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet" type="text/css">
   <script src="js/jquery.fancytree.js" type="text/javascript"></script>
   <script src="js/jquery.fancytree.persist.js" type="text/javascript"></script>
@@ -72,12 +71,12 @@ Two options are available:
   2. Let the server evaluate the list of expanded nodes and return data accordingly.
 
 
-##### Use the `expandLazy` option
+##### 1. Use the `expandLazy` option
 
 **Note** This option is great way for lazy programmers to flood a server with
 ajax requests ;-). Consider also the next section.  
 **Note** This option requires that all nodes (includng the lazy responses) have
-unique keys.
+unique, *reproducible* keys.
 
 ```js
 $("#tree").fancytree({
@@ -92,9 +91,25 @@ $("#tree").fancytree({
 ```
 
 
-##### Let the server evaluate the list of expanded nodes
+##### 2. Let the server evaluate the list of expanded nodes
 
-*Some pseudo code, based on Python and CherryPy.*
+Give this tree
+```js
+$("#tree").fancytree({
+  extensions: ["persist"],
+  source: {
+    url: "getTreeNodes",
+    data: {rootKey: "root"}
+  }, 
+  lazyLoad: function(event, data){
+    url: "getTreeNodes",
+    data: {rootKey: data.node.key}
+  }, 
+  [...]
+});
+```
+
+we could let the server handle persitence (*pseudo code, based on Python and CherryPy*).
 
 The server reads the key list of expanded nodes from the cookie and adds these 
 child nodes to the response:
@@ -122,32 +137,16 @@ def get_child_data_list(node_key, expanded_key_list):
 def getTreeNodes(rootKey):
     """This is the web service handler, called by Fancytree's `lazyLoad`."""
     if rootKey == "root":
-        # Assuming "root" is our base key: If this is a tree relod also deliver
-        # expanded children
+        # Client requests initial top level nodes: also deliver expanded children
         expanded_key_list = get_cookie_value("fancytree-1-expanded").split("~")
     else:
+        # Client requests children of a lazy node
         expanded_key_list = []
     # Get the (potentially nested) array of child node definitions
     result_list = get_child_data_list(rootKey, expanded_key_list)
     # and return the result as JSON
     return to_json(result_list)
 ```
-
-```JS
-$("#tree").fancytree({
-  [...]
-  source: {
-    url: "getTreeNodes",
-    data: {rootKey: "root"}
-  }, 
-  lazyLoad: function(event, data){
-    url: "getTreeNodes",
-    data: {rootKey: data.node.key}
-  }, 
-  [...]
-});
-```
-
 
 # Recipes
 

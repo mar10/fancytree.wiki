@@ -9,12 +9,16 @@ The API functions and properties are exposed by different interfaces:
   * *Tree methods* on the Fancytree object instance.
   * *Node methods* on the FancytreeNode object instances.
 
+You find a complete overview in the [Fancytree API Reference](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/).
+
 
 **Static functions** and properties are directly available from the `$.ui.fancytree` namespace:
 ```js
 alert($.ui.fancytree.version);
 var node = $.ui.fancytree.getNode(event);
 ```
+See also the [list of static functions](file:///Users/martin/prj/git/fancytree/doc/jsdoc/Fancytree_Static.html).
+
 
 **Widget methods** and properties require a jQuery Widget instance.
 They are called using the special `.fancytree(COMMAND)` syntax:
@@ -27,7 +31,8 @@ $("#tree").fancytree("disable");
 // Get the Fancytree instance for a tree widget
 var tree = $("#tree").fancytree("getTree");
 ```
-See also the [list of widget methods](file:///Users/martin/prj/git/fancytree/doc/jsdoc/ui.fancytree.html).
+See also the [list of widget methods](file:///Users/martin/prj/git/fancytree/doc/jsdoc/Fancytree_Widget.html).
+
 
 We can get *all* Fancytree widgets using a special selector:
 ```js
@@ -53,6 +58,24 @@ Node objects are returned by many functions or passed as argument to event handl
 node = $("#tree").fancytree("getActiveNode");
 // Use the API
 node.setTitle("New title");
+```
+```js
+// Get a FancytreeNode instance
+node = $("#tree").fancytree("getActiveNode");
+// Use the API
+node.setTitle("New title");
+```
+
+```js
+$("#tree").fancytree({
+  ...
+  activate: function(event, data){
+    // A node was activated: display its title:
+    var tree = data.tree,
+        node = data.node;
+    $("#echoActive").text(node.title);
+  },
+});
 ```
 See also the [list of FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/FancytreeNode.html)
 
@@ -95,8 +118,7 @@ for most asynchronous methods:
     // The 'done' function is called after the expansion animation finished.
     alert("Node was expanded");
   }).fail(function(){
-    // The 'fail' function is called on error, or if the node could not 
-    // be expanded when it is empty
+    // The 'fail' function is called on error
   }).always(function(){
     // The 'always' function is always called.
   });

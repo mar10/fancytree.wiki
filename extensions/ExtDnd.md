@@ -14,6 +14,56 @@ Add Drag-and-Drop support:
 
 ### Example
 
+In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.dnd.js`:
+
+```html
+  <script src="//ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js" type="text/javascript"></script>
+  <script src="//ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js" type="text/javascript"></script>
+  <link href="skin-win8/ui.fancytree.css" rel="stylesheet" type="text/css">
+  <script src="js/jquery.fancytree.js" type="text/javascript"></script>
+  <script src="js/jquery.fancytree.dnd.js" type="text/javascript"></script>
+```
+
+Enable `dnd` extension and pass options:
+
+```js
+$("#tree").fancytree({
+  extensions: ["dnd"],
+  dnd: {
+    // Available options with their default:
+    // Make tree nodes draggable:
+    dragStart: null,    // Callback(sourceNode, data), return true, to enable dnd
+    dragStop: null,     // Callback(sourceNode, data)
+    // Make tree nodes accept draggables
+    autoExpandMS: 1000, // Expand nodes after n milliseconds of hovering.
+    preventVoidMoves: true,      // Prevent dropping nodes 'before self', etc.
+    preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
+    dragEnter: null,    // Callback(targetNode, data)
+    dragOver: null,     // Callback(targetNode, data)
+    dragDrop: null,     // Callback(targetNode, data)
+    dragLeave: null     // Callback(targetNode, data)
+  },
+  [...]
+});
+```
+
+All API function are passed a `data` object:
+```js
+{
+    node: ...,
+    tree: ...,
+    options: ...,
+    originalEvent: ...,
+    otherNode: ..., 
+    ui: ..., 
+    hitMode: ..., 
+    draggable: ...,
+}
+```
+
+
+### Example
+
 ```js
 $("#tree").fancytree({
   extensions: ["dnd"],
@@ -38,43 +88,47 @@ $("#tree").fancytree({
        * Return ['before', 'after'] to restrict available hitModes.
        * Any other return value will calc the hitMode from the cursor position.
        */
-/*
-        // Prevent dropping a parent below another parent (only sort
-        // nodes under the same parent)
-        if(node.parent !== data.otherNode.parent){
-          return false;
-        }
-        // Don't allow dropping *over* a node (would create a child)
-        return ["before", "after"];
-*/
-       return true;
+      // Prevent dropping a parent below another parent (only sort
+      // nodes under the same parent):
+//    if(node.parent !== data.otherNode.parent){
+//      return false;
+//    }
+      // Don't allow dropping *over* a node (would create a child). Just
+      // allow changing the order:
+//    return ["before", "after"];
+      // Accept everything:
+      return true;
+    },
+    dragOver: function(node, data) {
+    },
+    dragLeave: function(node, data) {
+    },
+    dragStop: function(node, data) {
     },
     dragDrop: function(node, data) {
-      /** This function MUST be defined to enable dropping of items on
-       *  the tree.
-       */
+      // This function MUST be defined to enable dropping of items on the tree.
+      // hitMode is 'before', 'after', or 'over'.
+      // We could for example move the source to the new target:
       data.otherNode.moveTo(node, data.hitMode);
     }
   }
 });
 ```
 
-All API function are passed a `data` object:
-```js
-{
-    node: ...,
-    tree: ...,
-    options: ...,
-    originalEvent: ...,
-    otherNode: ..., 
-    ui: ..., 
-    hitMode: ..., 
-    draggable: ...,
-}
-```
-
-
 # Recipes
+
+#### [Howto] Copy a node on drop
+
+When a node is copied from a the same tree, we should generate a new key, or let
+the tree generate one.
+```js
+  dragDrop: function(node, data) {
+    newNode = data.otherNode.copyTo(node, data.hitMode, function(n){
+      n.title = "Copy of " + n.title;
+      n.key = null; // make sure, a new key is generated
+    });
+  }
+```
 
 #### [Howto] Allow Scrolling inside the tree container while dragging
 
@@ -85,7 +139,8 @@ scrollSpeed: 7,
 scrollSensitivity: 10,
 ```
 
-but depending on the the surrounding markup, it may also be necessary to add some CSS to mark the Fancytree container as 'position: relative':
+but depending on the the surrounding markup, it may also be necessary to add 
+some CSS to give the Fancytree container 'position: relative':
 
 ```css
 #tree .fancytree-container {
@@ -103,9 +158,7 @@ This is 'works as designed': lazy folders only generate an ajax reques, if
 the `children` property is null or undefined in order to prevent lazy-loading a 
 second time.  
 
-We could however expand the node *before* adding the drop-node.  
-Note that we use `.alwyays()` instead of `.done()`, which is also triggered when 
-the target node has no children:
+We could however expand the node *before* adding the dropped node:
 ```js
 dragDrop: function(node, data) {
   node.setExpanded(true).always(function(){
@@ -114,6 +167,9 @@ dragDrop: function(node, data) {
   });
 }
 ```
+(Another pattern could be: issue an ajax request to notify the server about the 
+new node. Then reload the branch.)
+
 
 #### [Howto] Accept standard jQuery UI draggables as drop source
 
@@ -159,24 +215,13 @@ $("#tree").fancytree({
 
 #### [Howto] Accept Fancytree nodes as source for a standard droppable
 
-Assuming the tree has the dnd extension enabled, you can access the original
-source node like so:
-
+Assuming we have a stabdard droppable
 ```html
 <p class="droppable">
   Droppable.
 </p>
 ```
-
-```js
-$(".droppable").droppable({
-  drop: function(event, ui){
-    var sourceNode = $(ui.helper).data("ftSourceNode");
-    alert("Dropped source node " + sourceNode);
-  }
-});
-```
-
+and the tree has the dnd extension enabled:
 ```js
 $("#tree").fancytree({
   extensions: ["dnd"],
@@ -187,6 +232,17 @@ $("#tree").fancytree({
       return true;
     },
     ...
+  }
+});
+```
+Nodes can be dropped to the standard droppables, and we can access the original
+source node like so::
+
+```js
+$(".droppable").droppable({
+  drop: function(event, ui){
+    var sourceNode = $(ui.helper).data("ftSourceNode");
+    alert("Dropped source node " + sourceNode);
   }
 });
 ```

@@ -6,6 +6,7 @@ If you like to contribute, you can do this in many ways:
 - Create issues for bugs or features requests (see 'Report Issues').
 - Have a look at the RFCs in the Wiki and provide feedback.
 - Fix bugs or propose features (see 'Contribute Source Code').
+- Improve this Wiki.
 - Consider a donation 
   in $ (USD): [![Make a PayPal donation in $ (USD)](https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RA6G29AZRUD44)
   or € (Euro): [![Make a PayPal donation in Euro](https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=AUMUQVFL6TT32) 
@@ -22,20 +23,22 @@ If you like to contribute, you can do this in many ways:
   - Give additional information: what browser/version? What jQuery / jQuery UI / Fancytree version?
   - What output do you see in the browser's debug console?
   - Create a test case.  
-    E.g. attach an html file, post a link to a sample page, upload a sample on http://jsfiddle.net/, ...
+    E.g. attach an [html file that reproduces the problem](https://github.com/mar10/fancytree/tree/master/test/triage), 
+    post a link to a sample page, or upload a sample on http://jsfiddle.net/ 
   - Maybe attach a patch file or describe a potential fix?
 - If it's a **feature request**:  
   - What are you trying to accomplish? 
   - Why is this a cool feature? Give use cases. 
   - Can you propose a specification? Are there similar implementations in other projects?
     Add references or screenshots if you have some.  
-    Remember that the general API must stay generic, extensible, and consistent.
-    How will this interfere with existing API and functionality?
+    Remember that the general API must stay generic, extensible, and consistent.  
+    How will this interfere with existing API and functionality?  
+    Does it play well with the other extensions?
 
 
 ### Improve the Documentation
 
-- This [[Documentation Wiki|Home]] is editable ;-)
+- This [[Documentation Wiki|Home]] is publicly editable ;-)
 
 
 ### Contribute Source Code
@@ -63,8 +66,6 @@ If you like to contribute, you can do this in many ways:
   then run `npm install` from the source folder.
 - After that you can **run `grunt test`** from the console in your checkout folder.  
   This will run the [jshint](http://www.jshint.com/about/) checker and the unit test suite.
-- To run the `grunt build` task, you need to have [tabmix](https://github.com/mar10/tabfix) installed, or
-  remove the `exec:tabfix` task from the `build` target's list of dependencies.
 - Note that also [Travis](https://travis-ci.org/) is configured to do this for every checkin 
   (and pull request).
 - [Create a pull-request](https://help.github.com/articles/using-pull-requests>).

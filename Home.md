@@ -1,30 +1,48 @@
-*A Fancytree Tutorial.*
+*An introduction to Fancytree.*
+
+### Main Features
+
+  * Lazy loading and very efficient and performant handling of large data sets
+  * Keyboard navigation
+  * (Hierarchical) selection and checkboxes
+  * Table view (gridview)
+  * Drag and drop
+  * Persistence of expansion, selection and active state
+  * Inline editing
+  * Themable (comes with WinXP, Win7, Win8, OS X Lion, and Glyph samples)
+  * The tree behaves like a single form control, i.e. it is 'tabbable' ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
+  * Rich object oriented API
+  * Extensible modular design
+  * and more ...
+
 
 ### Try the Demos
 
-Have a look at the [Example Browser](http://wwwendt.de/tech/fancytree/demo/) to play with 
-live demos.  
+Have a look at the [Example Browser](http://wwwendt.de/tech/fancytree/demo/) 
+to play with live demos.
 Click the `View source` link at the bottom of every page to see what's 
 going on.
 
 
 ### Getting Started
 
+There are several ways to get the latest Fancytre release:
 Releases are [available for download](https://github.com/mar10/fancytree/releases):
 
-  1. (recommended) Open a release from the [release list](https://github.com/mar10/fancytree/releases) 
-     and download the production files by clicking the <kbd>jquery.fancytree-2.0.0-1.zip</kbd>
-     button (or similar).
-  2. You can also download the complete source tree with documentation, tests, etc. by clicking
+  1. If you use [bower](http://bower.io/), a simple <kbd>$ bower install fancytree</kbd> will
+     download the latest stable release.
+  2. Open a release from the [release list](https://github.com/mar10/fancytree/releases) 
+     and download the complete source tree with documentation, tests, etc. by clicking
      <kbd>Source code (zip)</kbd>.  
-     You will find the library and CSS files in the `src` folder.  
-     The source tree currently does *not* contain a `dist` folder with the production
-     files. You have to run `npm install` and `grunt build` to build them.
-  3. You can also  click <kbd>Download ZIP</kbd> at the [project page](https://github.com/mar10/fancytree/) 
-     to get the latest development snapshot.
+     You will find the production library and CSS files in the `dist/` folder.  
+  3. You can also  click <kbd>[Download ZIP](https://github.com/mar10/fancytree/archive/master.zip)</kbd>
+     at the [project page](https://github.com/mar10/fancytree/) 
+     to get the latest development snapshot.  
+     Note that the `dist/` folder still contains the latest *stable* release.  
+     You have to run `npm install` and `grunt build` to create current minified
+     files in the `build/` folder (see [[here|HowtoContribute]] for details).
 
-Required minimum versions for jQuery are jQuery 1.5+ (1.6+ recommended) and 
-jQuery UI 1.8.6+
+Required minimum versions are jQuery 1.7+ and jQuery UI 1.8.6+
 
 See [[HowtoContribute]] for details on how to install Fancytree for debugging and 
 contributing.
@@ -33,7 +51,7 @@ contributing.
 ### Understand the Core Concepts
 
 This is *not* required for standard use cases, but you might want to come back 
-to read about the main [[Concepts]] later on.
+to read about the [[Main Concepts|Concepts]] later on.
 
 
 ### Embed Fancytree on Your Web Page
@@ -44,9 +62,10 @@ The most simple way to create a tree is like that:
 <head>
   [...]
   <!-- Include jQuery and jQuery UI -->
-  [...]
+  <script src="//ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js" type="text/javascript"></script>
+  <script src="//ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js" type="text/javascript"></script>
   <!-- Include Fancytree skin and library -->
-  <link href="fancytree/skin-win8/ui.fancytree.css" rel="stylesheet" type="text/css">
+  <link href="fancytree/skin-win8/ui.fancytree.min.css" rel="stylesheet" type="text/css">
   <script src="fancytree/jquery.fancytree-all.min.js" type="text/javascript"></script>
   <!-- Initialize the tree when page is loaded -->
   <script type="text/javascript">
@@ -91,7 +110,7 @@ and the [Option Configurator](http://wwwendt.de/tech/fancytree/demo/sample-confi
 
 ### Define the Tree Data
 
-There are several ways to define the actual tree data:
+There are several ways to define the actual node structure:
 
   1. Use the `source` option to pass a data structure, i.e. an array of nested objects:  
     ```js
@@ -197,9 +216,14 @@ expanded for the first time.
 In order to enable this, we can mark nodes as `lazy`. 
 ```js
   $("#tree").fancytree({
-    source: [...], // the initial tree data should contain some nodes marked as 'lazy'
+    // Initial node data that sets 'lazy' flag on some leaf nodes
+    source: [
+      {title: "Child 1", key: "1", lazy: true},
+      {title: "Folder 2", key: "2", folder: true, lazy: true}
+    ],
     lazyLoad: function(event, data) {
       var node = data.node;
+      // Issue an ajax request to load child nodes
       data.result = {
         url: "/getBranchData",
         data: {key: node.key}
@@ -247,6 +271,8 @@ Use the <kbd>Skin</kbd> combobox on the
 [online sample](http://wwwendt.de/tech/fancytree/demo/sample-default.html), 
 to try them out.
 
+Some more info [[here|TutorialTheming]].
+
 
 ### Extensions
 
@@ -254,12 +280,25 @@ Fancytree is extensible using [extensions](https://github.com/mar10/fancytree/wi
 The standard distribution already contains some extra functionality:
 
 
+##### Childcounter Extension
+
+Add counter badge to parent nodes.
+
+See also the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) for an introduction to writing
+extension modules.
+
+  * Status: experimental, not fit for production  
+    Not part of fanytree-all
+  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html)
+
+
 ##### Column View Extension
 
 Render tree like a Mac Finder column view.
 
-  * Status: pre-alpha
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html)
+  * Status: experimental, not fit for production  
+    Not part of fanytree-all
+  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html)
 
 
 ##### Clones Extension
@@ -268,8 +307,9 @@ Introduces `node.refKey`, which may occur multiple times in one tree (as opposed
 to `key`, which must be unique).  
 New methods `node.isClone()`, `node.getCloneList()` and `tree.getNodesByRef()`.
 
-  * Status: experimental
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html)
+  * Status: experimental, not fit for production  
+    Not part of fanytree-all
+  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html)
 
 
 ##### Drag'n'Drop Extension
@@ -286,7 +326,7 @@ Add Drag-and-Drop support.
 Inline editing for node titles.
 
   * Status: beta
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html)
+  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html)
   * Details: [[ExtEdit]]
 
 
@@ -294,8 +334,8 @@ Inline editing for node titles.
 
 Dimm or hide unmatched nodes.
 
-  * Status: alpha
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html)
+  * Status: beta
+  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html)
   * Details: [[ExtFilter]]
 
 
@@ -307,7 +347,7 @@ ot [Font Awesome](http://fortawesome.github.io/Font-Awesome/)
 can be used.
 
   * Status: alpha
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-bootstrap.html)
+  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-bootstrap.html)
 
 
 ##### Gridnav Extension
@@ -315,8 +355,8 @@ can be used.
 Add keyboard navigation to ext-table to support embedded `<input>` or `<select>`
 controls.
 
-  * Status: preliminary - may be eventually integrated into ext-table
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-multi-ext.html)
+  * Status: alpha
+  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-multi-ext.html)
   * Details: [[ExtTable]]
 
 
@@ -324,11 +364,11 @@ controls.
 
 Attach context menu to nodes.
 
-  * Status: deprecated
+  * Status: deprecated  
     This extension may be removed from the distribution in the future.  
     Consider using a standard menu plugin and bind it to the nodes instead.  
     For example: https://github.com/mar10/jquery-ui-contextmenu
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-menu.html)
+  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-menu.html)
 
 
 ##### Persistance Extension
@@ -336,7 +376,7 @@ Attach context menu to nodes.
 Store ans restore tree status in cookies (active node, selection, expansion).
 
   * Status: beta
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)
+  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)
   * Details: [[ExtPersist]]
 
 
@@ -344,8 +384,8 @@ Store ans restore tree status in cookies (active node, selection, expansion).
 
 Render tree as a table (aka. Tree Grid).
 
-  * Status: alpha
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html)
+  * Status: beta
+  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html)
   * Details: [[ExtTable]]
 
 
@@ -354,5 +394,4 @@ Render tree as a table (aka. Tree Grid).
 Allow theming using [jQuery UI ThemeRoller](http://jqueryui.com/themeroller/)
 
   * Status: alpha
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-themeroller.html)
-  * Details: [[ExtThemeroller]]
+  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-themeroller.html)

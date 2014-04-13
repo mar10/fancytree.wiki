@@ -1,5 +1,8 @@
 *About initializing Fancytree and implementing lazy loading.*
 
+See the [online sample](http://wwwendt.de/tech/fancytree/demo/sample-theming.html).
+
+
 # Recipes
 
 ### [Howto] Change the checkbox icons

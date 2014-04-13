@@ -3,9 +3,9 @@
 Fancytree is a refactored version of Dynatree. Read [[WhatsNew]] for details 
 and migraton hints.
 
-## Main Design Goals
+### Design Goals
 
-  * Efficient handling of *big* data structures.
+  * Performant and efficient handling of *big* data structures.
   * Robust, consistent handling of parallel, asynchronous behavior.
   * Refactor to a more MVC-style design, so new features - like rendering as 
     tree-grid becomes easier.
@@ -14,11 +14,11 @@ and migraton hints.
   * Good test coverage.
 
 
-## Main Concepts
+### Main Concepts
 
 Typically, jQuery Plugins wrap around an existing HTML element, tweak the 
 appearance and add behavior.  
-Fancytree (as well as DynaTree) take a different approach here:
+Fancytree (as well as DynaTree) takes a different approach:
 
 We have a tree **data model** as the backbone, i.e. an instance of the  
 `Fancytree` class that contains a hierarchical structure of `FancytreeNode` objects.
@@ -42,8 +42,8 @@ Hook functions are members of the Fancytree class, with a name prefixed
 
 Hook functions may be overloaded by **extension modules**, in order to implement new
 or customized functionality.  
-Some of the standard functionality is implemented as extension modules,
-for example the 'table' view or 'persistence' using cookies.
+Some of the standard functionality is implemented and delivered as extension modules,
+for example the table view, drag-and-drop, or persistence using cookies.
 
 Some API functions are potentially **asynchronous**. For example `node.setExpanded()`
 on a lazy node may have to issue an ajax request, wait for its response and then
@@ -76,11 +76,3 @@ Lazy loading allows to present hierarchical structures of infinite size in an
 efficient way. But since neither all DOM elements nor even all node data is 
 available, API functions like `tree.getNodeByKey()` or `node.findAll()` may
 not work as expected.
-
-
-## Other Improvements
-
-  * The tool chain was changed to use [node](http://nodejs.org), [grunt](http://gruntjs.com), and [QUnit](http://qunitjs.com/).
-  * The code uses [strict mode](http://ejohn.org/blog/ecmascript-5-strict-mode-json-and-more/) and passes [JS Hint](http://www.jshint.com).
-  * API documentation is based on [JSDoc 3](https://github.com/jsdoc3/jsdoc#readme) ([browse the API docs](http://wwwendt.de/tech/fancytree/doc/jsdoc/index.html)).
-  * Test coverage was improved ([run unit tests](http://wwwendt.de/tech/fancytree/test/unit/test-core.html)).

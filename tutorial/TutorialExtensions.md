@@ -1,13 +1,16 @@
 *About Fancytree extensions.*
 
-**This Page is Work In Progress.**
-
 Part of Fancytrees functionality is factored out into separate modules, called 
 'extensions'.
 [Fancytree] comes with a number of extensions (see the [[tutorial|Home]]).
 
+This page is about
 
-## Using Fancytree Extensions
+1. Using Fancytree Extensions, and
+2. Writing your own Fancytree extensions
+
+
+### Using Fancytree Extensions
 
 1. Include extension module (*after* jQuery, jQueryUI, and the core fancytree 
    libraries).  
@@ -15,7 +18,7 @@ Part of Fancytrees functionality is factored out into separate modules, called
 2. Enable the extension in the trees `extensions` option.
 3. Optionally define options and event handlers for that extension
 
-This example uses two extensions ('table' and 'themeroller'):
+This example uses two extensions ('table' and 'filter'):
 
 ```html
 <!DOCTYPE>
@@ -29,14 +32,18 @@ This example uses two extensions ('table' and 'themeroller'):
     <link href="../src/skin-themeroller/ui.fancytree.css" rel="stylesheet" type="text/css">
 
     <script src="../src/jquery.fancytree.js" type="text/javascript"></script>
+    <script src="../src/jquery.fancytree.filter.js" type="text/javascript"></script>
     <script src="../src/jquery.fancytree.table.js" type="text/javascript"></script>
-    <script src="../src/jquery.fancytree.themeroller.js" type="text/javascript"></script>
 
     <script type="text/javascript">
     $(function(){
         $("#treetable").fancytree({
             // Define additional extensions:
-            extensions: ["table", "themeroller"],
+            extensions: ["filter", "table"],
+            // Define filter-extension options:
+            filter: {
+                mode: "dimm"
+            },
             // Define table-extension options:
             table: {
                 indentation: 24,
@@ -70,7 +77,7 @@ This example uses two extensions ('table' and 'themeroller'):
 See also the [demo page](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html).
 
 
-## Writing your own Fancytree extensions
+### Writing your own Fancytree extensions
 
 See the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) for an introduction.
 

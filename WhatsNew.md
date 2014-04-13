@@ -1,39 +1,38 @@
 *Design goals, new and changed features, compared to Dynatree 1.x.*
 
-# NOTE: this document is work in progress
+### Motivation
 
-## Motivation to spawn Fancytree 
-
-While [DynaTree 1.x](http://dynatree.googlecode.com) seems to work well for many users, bug-fixing 
-and implementation of new features becomes increasingly difficult without breaking compatibility.
+While [DynaTree 1.x](http://dynatree.googlecode.com) seems to work well for many 
+users, bug-fixing and implementation of new features became increasingly 
+difficult without breaking compatibility.
 
 A new project name was chosen, so we can re-think and change the API, attribute 
 names, events, default behavior, etc. - without confusing users that see references
-to 'DynaTree' on mailing lists, or stackoverflow.
+to 'DynaTree' on [formums](https://groups.google.com/forum/#!forum/dynatree) or 
+[stackoverflow](http://stackoverflow.com/questions/tagged/fancytree).
 
 Still most concepts and implementations are based on DynaTree, so we start off 
 with release 2.0.
 
 
-# What's New (compared to Dynatree)
-## New features
-
-*Note:* Not all of this is yet finished.
+# What's New
+### New Features
 
   * More robust on (parallel) asynchronous operations (using deferreds/promises)
-  * Better maintainability using an extension-module pattern<br>The final design was inspired by [jsTree](http://www.jstree.com/), which features a pretty cool plugin concept:<br>credits to Ivan Bozhanov!
+  * Better maintainability using an extension-module pattern  
+    The final design was inspired by [jsTree](http://www.jstree.com/), which 
+    features a pretty cool plugin concept:<br>credits to Ivan Bozhanov!
   * More flexible initialization (unified `source` option)
   * More consistent API, using naming conventions and best practice from jQuery UI widgets.
   * Table tree support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html))
-  * Mac-style [column view] support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html))
+  * Inline editsupport ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html))
   * The tree now behaves more like a form control, i.e. it is 'tabbable' ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
   * Filter support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html))
-  * [WAI-ARIA](http://www.w3.org/WAI/intro/aria.php) support
   * HTML markup changed (not using `<a>` tags)
-  * New skins (Windows 7, 8, [OS X] Lion)
+  * New skins (Windows 7, 8, [OS X] Lion, bootstrap, ...)
 
 
-## Other improvements
+##### Other Improvements
 
   * The tool chain was changed to use [node](http://nodejs.org), [grunt](http://gruntjs.com), and [QUnit](http://qunitjs.com/).
   * Using a [DVCS](http://en.wikipedia.org/wiki/Distributed_revision_control) (i.e. Git) instead of Subversion
@@ -41,18 +40,19 @@ with release 2.0.
   * The code uses [strict mode](http://ejohn.org/blog/ecmascript-5-strict-mode-json-and-more/) and passes [JS Hint](http://www.jshint.com).
   * API documentation now based on [JSDoc 3](https://github.com/jsdoc3/jsdoc#readme) ([browse the API docs](http://wwwendt.de/tech/fancytree/doc/jsdoc/index.html)).
   * Test coverage was improved ([run unit tests](http://wwwendt.de/tech/fancytree/test/unit/test-core.html)).
-  * smaller?
-  * faster?
+  * Use [LESS](http://lesscss.org) for CSS
 
 
-## Dropped features
+##### Dropped features
 
-  * Required minimum versions for jQuery have been lifted to jQuery 1.5+ (1.6+ recommended) and jQuery UI 1.8.6+
-  * `onDeactivate` event was removed (use `activate` and check `data.node.isActive()` instead).
+  * Required minimum versions for jQuery have been lifted to jQuery 1.7+ and 
+    jQuery UI 1.8.6+
 
 
 # Migration from Dynatree 1.x
 
+> Please help to improve this document: send suggestions or edit this Wiki, to 
+clarify things.
 
   * Most attribute names, event names and method signatures have changed.
   ```js
@@ -60,14 +60,25 @@ with release 2.0.
   // -------------------------+------------------------------
   // Requirements
 
-  jQuery 1.5+                   jQuery 1.4+
-  (1.6+ recommended)
+  jQuery 1.7+                   jQuery 1.4+
+  
+  jQuery UI 1.8.6+              jQuery UI 1.7+
 
-  jQuery UI 1.8.6+              jQuery UI 1.7+ (?)
+  // Class names
+  Fancytree                     DynaTree
+  FancytreeNode                 DynaTreeNode
 
   // Attributes
   node.expanded                 node.bExpanded 
   node.selected                 node.bSelected
+  node.children                 node.childList
+  node.key                      node.data.key
+  node.extraClasses             node.data.addClass
+  node.lazy                     node.data.isLazy
+  node.folder                   node.data.isFolder
+  ...
+
+  tree.root                     tree.tnToot
   ...
 
   // Methods
@@ -76,21 +87,29 @@ with release 2.0.
   ...
 
   // Events
-  queryExpand(event, data)      onQueryExpand(flag, node)
+  beforeExpand(event, data)     onQueryExpand(flag, node)
   select(event, data)           onSelect(flag, node)
   ...
 
   // Options
-  source                    <= initAjax, init
-  ```
+  source                        initAjax, init
+  ...
 
-  * Some functionality is enabled as extension:
+  // <ul>/<li> initialization
+  <li class='expanded'>         <li class='expand'>
+  ```
+  See the [API Reference](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/).
+
+  * Some functionality is now implemented as extension and has to be enabled
+    like this:
   ```js
     $("#tree").fancytree({
       extensions: ["persistence", "dnd"],
       [...]
     });
   ```
+  See the [details](https://github.com/mar10/fancytree/wiki/TutorialExtensions).
+
   * New `source` option  for generalized initialization:
   ```js
     $("#tree").fancytree({
@@ -108,6 +127,8 @@ with release 2.0.
       [...]
     });
   ```
+  See the [details](https://github.com/mar10/fancytree/wiki/TutorialLoadData).
+
   * All events have been renamed according to common jQuery widget style.
  Event arguments have been unified to `data`.
  ```js
@@ -115,7 +136,7 @@ with release 2.0.
         var node = data.node;
         alert("activated #" + node.key);
     },
-    queryselect: function(event, data) {
+    beforeSelect: function(event, data) {
         logEvent(event, data, "current state=" + data.node.isSelected());
         // return false to prevent default behavior (i.e. selecting or deselecting)
         if( data.node.isFolder() ){
@@ -128,7 +149,8 @@ with release 2.0.
         $("#echoSelected").text(s);
     },
  ```
-  * The generated markup has changed (structure and class names).
+  See the [details](https://github.com/mar10/fancytree/wiki/TutorialEvents).
+
   * Most asynchronous methods now return [`$.promise`](http://api.jquery.com/deferred.promise/) so handling deferred responses is easy:
     ```js
     node.setExpanded().done(function(){
@@ -136,133 +158,5 @@ with release 2.0.
     });
     ```
 
-# Fancytree 2 Migration
-
-
-
-Class names for initialization are now unified with node property names:
-  DynaTree 1:
-    <li class='expand'>
-  Fancytree 2:
-    <li class='expanded'>
-
-
-Node data
----------
-Most properties of FancytreeNode are renamed moved from the data object to top
-level. 
-  DynaTree 1:                 Fancytree 2:
-
-  node.childList              node.children
-  node.hasSubSel              node.partsel
-  node.bExpanded              node.expanded
-  node.bSelected              node.selected
-  node.data.key               node.key
-  node.data.isFolder          node.folder
-  node.data.isLazy            node.lazy
-  node.data.addClass          node.extraClasses
-  node.data.unselectable      ?
-  node.data.activate          (initDict.active is used to set tree.activeNode)
-  node.data.focus             -
-  node.data.expand            -
-  node.data.select            -
-  node.data.href              node.href
-  node.data.target            ?
-  node.data.tooltip           node.tooltip
-  node.data.hideCheckbox      ?
-  node.data.isStatusNode      ?
-  node.data.icon              ?
-
-  tree.tnFocus                 ? (focus is dirctly set via events)
-  tree.activeNode              tree.activeNode
-  tree.tnRoot                  tree.root
-
-
-### Events
-All events have been renamed according to common jQuery widget style.
-Event arguments have been unified to `data`.
-
-Events cannot return values (except for `false` to prevent default handling).
-The return value must be assigned to `data.result` instead.
-
-TODO: `this` == FancytreeNode?
-
-Events with flags have changed (applies to (onSelect, onQuerySelect, ...)
-
-  DynaTree 1:
-
-      onQueryExpand: function(flag, node){
-        if(flag === true && node.data.isFolder) 
-          return false;
-      },
-      onSelect: function(flag, node){
-        if(flag){
-          node.activate();
-        }
-      }
-
-  Fancytree 2:
-
-      queryexpand: function(data){
-        if(data.node.expanded === false && data.node.folder) 
-          return false;
-      },
-      select: function(ctx){
-        if(ctx.node.selected){
-          ctx.node.activate();
-        }
-      }
-
-
-Lazy loading handling has changed:
-
-  DynaTree 1:
-
-    $("#tree").fancytree({
-      initAjax: {
-        url: "/getTopLevelNodesAsJson"
-      },
-      onLazyRead: function(node){
-        node.appendAjax({
-          url: "/getChildrenAsJson",
-          data: {key: node.data.key}
-        });
-      },
-
-  Fancytree 2:
-
-    $("#tree").fancytree({
-      source: {
-        url: "/getTopLevelNodesAsJson"
-      },
-      lazyLoad: function(event, data){
-        data.result = {
-          url: "/getChildrenAsJson",
-          data: {key: data.node.key}
-        };
-      },
-
-
-### Misc.
-- DynaTree was renamed to Fancytree (also DynaTreeNode was renamed to FancytreeNode).
-- node.icon is no longer supported
-- DND no longer requires to implement dragStart / dragDrop (dnd is enabled if the extension is used)
-- node.getEventTargetType(event)
-  -> $.ui.fancytree.getEventTargetType(event)
-- class fancytree-radio must be set for the container (not node)
-- $("#tree2").fancytree("getRoot") --> $("#tree2").fancytree("getRoot")
-
-
-### New features
-- Extensions
-- Deferreds
-- preload
-- 
-
-
-### CSS
-- fancytree-connector has been removed
-
-
-### Removed features
-- clickFolderMode was
+  * The generated markup has changed (structure and class names).  
+    Check your custom CSS.

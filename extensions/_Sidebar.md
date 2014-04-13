@@ -4,7 +4,9 @@
 * [[Extensions|ExtensionIndex]]
   - [[ext-dnd|ExtDnd]]
   - [[ext-edit|ExtEdit]]
+  - [[ext-filter|ExtFilter]]
   - [[ext-persist|ExtPersist]]
+  - [[ext-table|ExtTable]]
 * [[RFCs|SpecIndex]]
 * [API Reference ^](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
 * [Online Demo ^](http://www.wwwendt.de/tech/fancytree/demo/)

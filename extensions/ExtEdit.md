@@ -13,12 +13,11 @@ Allow to change node titles using inline editing.
 
 ### Example
 
-In addition to jQuery, jQueryUI and Fancytree, include `query.fancytree.edit.js`:
+In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.edit.js`:
 
 ```html
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js" type="text/javascript"></script>
-  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js" type="text/javascript"></script>
-
+  <script src="//ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js" type="text/javascript"></script>
+  <script src="//ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js" type="text/javascript"></script>
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet" type="text/css">
   <script src="js/jquery.fancytree.js" type="text/javascript"></script>
   <script src="js/jquery.fancytree.edit.js" type="text/javascript"></script>
@@ -68,10 +67,10 @@ $("#tree").fancytree({
     },
     save: function(event, data){
       // data.node.title still contains the original value.
-      // `data.input.val()` contains the current user input text.
+      // data.input.val() contains the current user input text.
       // Return false to keep editor open, or
-      // save data.input.val() to your backend and return true. In this case 
-      // the input control is removed and node.title will be updated.
+      // Return true to accept the user input. In this case we could use an ajax 
+      // request to save data.input.val() to the backend.
       alert("save " + data.input.val());
     }
   }
@@ -81,11 +80,4 @@ $("#tree").fancytree({
 
 # Recipes
 
-##### [Howto] Append a new sibling node after an existing node
-
-```js
-var tree = $("#tree").fancytree("getTree"),
-    node = tree.getActiveNode(),
-    newData = {title: "New Node"},
-    newSibling = node.getParent().addChildren(newData, node.getNextSibling());
-```
+##### [Howto] ...

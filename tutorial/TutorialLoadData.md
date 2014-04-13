@@ -6,17 +6,17 @@ There are several ways to define the actual tree data:
   * Format: plain Javascript object, JSON formatted string, or HTML DOM elements 
     (`<ul><li>`)
   * Mode: synchronous or asynchronous
-  * Amount: complete or lazy
+  * Trigger: immediate or lazy (on demand)
 
 
 This information is passed using the `source` and `lazyLoad` options:
 
 ```js
 $("#tree").fancytree({
-  // This option defines the initial tree data:
+  // This option defines the initial tree node structure:
   source: ...,
-  // This (optional) callback allows to load children of lazy nodes when 
-  // expanded for the first time
+  // This callback is triggered when a node with 'lazy' attribute expanded for 
+  // the first time:
   lazyLoad: ...,
   ...
 };
@@ -28,14 +28,14 @@ list of node objects.
 
 ### Passing data with the 'source' option
 
-##### Pass a JavaScript array
+#### Pass a JavaScript array
 i.e. an array of nested objects
 ```js
 $("#tree").fancytree({
   source: [
     {title: "Node 1", key: "1"},
     {title: "Folder 2", key: "2", folder: true, children: [
-      {title: "Node 2.1", key: "3", myCustom: "abc"},
+      {title: "Node 2.1", key: "3", myOwnAttr: "abc"},
       {title: "Node 2.2", key: "4"}
     ]}
   ],
@@ -43,11 +43,11 @@ $("#tree").fancytree({
 };
 ```
 
-The following attributes are available as `node.PROPERTY`:  
+The following attributes are available as 'node.*PROPERTY*':  
 `expanded`, `extraClasses`, `folder`, `hideCheckbox`, `key`, `lazy`, `selected`, `title`, `tooltip`, `unselectable`.
 
-All other fields will be added to the node as `node.data.PROPERTY` (e.g. 
-`node.data.myCustom`).
+All other fields are considered *custom* and will be added to the nodes `data` 
+object as 'node.data.*PROPERTY*' (e.g. 'node.data.myOwnAttr').
 
 Additional information:
 
@@ -73,13 +73,13 @@ children:
   ]
 }
 ```
-The additional properties will be added to the trees `data` object:
+The additional properties will be added to the *trees* `data` object:
 ```js
 alert(tree.data.foo); // -> 'bar'
 ```
 
 
-##### Load the data via ajax
+#### Load the data via ajax
 
 `source` may be set to an [jQuery.ajax()](http://api.jquery.com/jquery.ajax/)
 settings object:
@@ -102,7 +102,7 @@ The ajax service is expected to return [valid JSON](http://www.json.org/) data:
 ```
 
 
-##### Read data from HTML markup
+#### Read data from HTML markup
 
 Note that this will be parsed and converted to the internal data format, 
 so it is not the most efficient way to pass data.  
@@ -156,7 +156,7 @@ using a HTML markup that is functional even when JavaScript is not available:
 ```
 
 
-##### Use a deferred promise
+#### Use a deferred promise
 
 `source` may be a deferred promise as returned by `$.ajax()` or `$.getJSON()`.
 
@@ -174,7 +174,7 @@ $("#tree").fancytree({
 ```
 
 
-##### Using a callback
+#### Using a Callback
 
 `source` may be callback that returns one of the above data formats.
 ```js
@@ -184,7 +184,7 @@ $("#tree").fancytree({
 ```
 
 
-## Lazy loading
+### Lazy Loading
 
 Single nodes may be marked 'lazy'. These nodes will generate ajax 
 request when expanded for the first time.  
@@ -237,9 +237,16 @@ longer expandable.
 TODO
 
 
-### [Howto] Use  `postProcess` event to modify Ajax return values
+### [Howto] Handle custom data formats
 
-TODO
+```js
+      postProcess: function(event, data) {
+        // either modify the ajax response directly
+        data.response[0].title += " - hello from postProcess";
+        // or setup and return a new response object
+//        data.result = [{title: "set by postProcess"}];
+      },
+```
 
 
 ### [Howto] Reload Tree Data

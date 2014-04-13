@@ -1,18 +1,19 @@
 **Index**
 
-* [[Overview|Home]]
-  - [[Concepts]]
-  - [[TutorialApi]]
-  - [[TutorialEvents]]
-  - [[TutorialExtensions]]
-  - [[TutorialLoadData]]
-  - [[TutorialTheming]]
-  - [[Migration|WhatsNew]]
+* [[Tutorial|Home]]
+  - [[Overview|Home]]
+  - [[Main Conecpts|Concepts]]
+  - [[Load Data|TutorialLoadData]]
+  - [[Event Handling|TutorialEvents]]
+  - [[Programming API|TutorialApi]]
+  - [[Extensions|TutorialExtensions]]
+  - [[Theming|TutorialTheming]]
   - [[Contribute|HowtoContribute]]
-  - [[License|LicenseInfo]]
+  - [[Migration Info|WhatsNew]]
   - [[FAQ]]
 * [[Extensions|ExtensionIndex]]
 * [[RFCs|SpecIndex]]
+* [[License|LicenseInfo]]
 * [API Reference ^](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
 * [Online Demo ^](http://www.wwwendt.de/tech/fancytree/demo/)
 * [Project Home ^](https://github.com/mar10/fancytree/)
