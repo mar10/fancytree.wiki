@@ -15,7 +15,6 @@ Still most concepts and implementations are based on DynaTree, so we start off
 with release 2.0.
 
 
-# What's New
 ### New Features
 
   * More robust on (parallel) asynchronous operations (using deferreds/promises)
