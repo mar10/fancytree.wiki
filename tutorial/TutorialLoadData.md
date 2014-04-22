@@ -142,10 +142,12 @@ Additional data can be added to `node.data. ...` using data attributes:
 <ul>
   <li class="folder">jQuery links
     <ul>
-      <li class="active" data-foo="bar">jQuery home</li>
-      <li data-url="http://code.google.com">Google Code</li>
-      <li data-json='{"url": "http://docs.jquery.com"}'>jQuery docs</li>
+      <li class="active" data-foo="bar" data-selected="true">jQuery home</li>
+      <li data-json='{expanded: true, "like": 42}'>jQuery docs</li>
 ```
+will create `node.data.foo = "bar"`, `node.data.like = 42`.  
+Note that special attributes will change the node status instead:  
+one node will be selected, the other expanded.
 
 A special syntax allows to set `node.data.href` and `node.data.target` while 
 using a HTML markup that is functional even when JavaScript is not available:
@@ -154,6 +156,18 @@ using a HTML markup that is functional even when JavaScript is not available:
   <ul>
     <li id="1"><a href="http://example.com" target="_blank">Go home</a></li>
 ```
+will be parsed as `node.data.href = "http://example.com"`, 
+`node.data.target = "_blank"`.
+
+It is possible to pass additional tree meta-data with the container or outer 
+`<ul>` element:
+```html
+<div id="tree" data-foo="bar">
+  <ul data-json='{"baz": "x", "like": 42}'>
+    <li id="1">node 1</li>
+```
+The additional properties will be added to the *trees* `data` object:
+`tree.data.foo = "bar"` and `tree.data.like = 42`.
 
 
 #### Use a deferred promise
