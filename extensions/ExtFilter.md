@@ -51,7 +51,14 @@ $("#tree").fancytree({
   ...
 });
 
-$("#tree").getTree().applyFilter("foo");
+$("#tree").getTree().applyFilter(function(node) {
+  if(node.title.indexOf("foo") > -1) {
+    return true;
+  }
+  else {
+    return false;
+  }
+});
 ```
 
 
