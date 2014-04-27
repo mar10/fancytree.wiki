@@ -84,9 +84,10 @@ $("#tree").fancytree({
 	source: SORUCE,
 	extensions: ["table", "gridnav"],
 	table: {
+		checkboxColumnIdx: null, // render the checkboxes into the this column index (default: nodeColumnIdx)
+		customStatus: false,	 // true: generate renderColumns events for status nodes
 		indentation: 16,         // indent every node level by 16px
-		nodeColumnIdx: 2,        // render node expander, icon, and title to column #2
-		checkboxColumnIdx: 0     // render the checkboxes into the 1st column
+		nodeColumnIdx: 0         // render node expander, icon, and title to this column (default: #0)
 	},
 	gridnav: {
 		autofocusInput:   false, // Focus first embedded input if node gets activated
