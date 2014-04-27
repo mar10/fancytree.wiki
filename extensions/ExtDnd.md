@@ -42,6 +42,9 @@ $("#tree").fancytree({
     dragOver: null,     // Callback(targetNode, data)
     dragDrop: null,     // Callback(targetNode, data)
     dragLeave: null     // Callback(targetNode, data)
+    //
+    draggable: null,  // Additional options passed to jQuery draggable
+    droppable: null   // Additional options passed to jQuery droppable
   },
   [...]
 });
@@ -110,6 +113,10 @@ $("#tree").fancytree({
       // hitMode is 'before', 'after', or 'over'.
       // We could for example move the source to the new target:
       data.otherNode.moveTo(node, data.hitMode);
+    }
+    draggable: {
+      zIndex: 1000,
+      scroll: false
     }
   }
 });
