@@ -44,7 +44,16 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.edit.
 ```
 
 For example:
+**String example:**
+```js
+$("#tree").fancytree({
+  extensions: ["filter"],
+  ...
+});
 
+$("#tree").getTree().applyFilter("foo");
+```
+**Function example:**
 ```js
 $("#tree").fancytree({
   extensions: ["filter"],
