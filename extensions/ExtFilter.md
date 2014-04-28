@@ -44,7 +44,7 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.edit.
 ```
 
 For example:
-**String example:**
+##### String example
 ```js
 $("#tree").fancytree({
   extensions: ["filter"],
@@ -53,7 +53,7 @@ $("#tree").fancytree({
 
 $("#tree").getTree().applyFilter("foo");
 ```
-**Function example:**
+##### Function example
 ```js
 $("#tree").fancytree({
   extensions: ["filter"],
