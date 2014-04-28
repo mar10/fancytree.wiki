@@ -61,7 +61,7 @@ $("#tree").fancytree({
 });
 
 $("#tree").getTree().applyFilter(function(node) {
-  if(node.title.indexOf("foo") > -1) {
+  if(new RegExp("foo", "i").test(node.title)) {
     return true;
   }
   else {
