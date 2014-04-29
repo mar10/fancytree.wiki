@@ -57,7 +57,7 @@ This example uses two extensions ('table' and 'filter'):
             activate: function(event, data) {
             },
             // This event is part of the table extension:
-            rendercolumns: function(event, data) {
+            renderColumns: function(event, data) {
                 var node = data.node,
                     $tdList = $(node.tr).find(">td");
                 $tdList.eq(1).text(node.key);
