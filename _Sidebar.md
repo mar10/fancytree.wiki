@@ -2,7 +2,7 @@
 
 * [[Tutorial|Home]]
   - [[Overview|Home]]
-  - [[Main Conecpts|Concepts]]
+  - [[Main Concepts|Concepts]]
   - [[Load Data|TutorialLoadData]]
   - [[Event Handling|TutorialEvents]]
   - [[Programming API|TutorialApi]]
