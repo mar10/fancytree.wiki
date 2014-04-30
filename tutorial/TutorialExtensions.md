@@ -1,12 +1,11 @@
 *About Fancytree extensions.*
 
 Part of Fancytrees functionality is factored out into separate modules, called 
-'extensions'.
-[Fancytree] comes with a number of extensions (see the [[tutorial|Home]]).
+'extensions' (see the [[tutorial|Home]] for a list).
 
 This page is about
 
-1. Using Fancytree Extensions, and
+1. Using existing Fancytree extensions, and
 2. Writing your own Fancytree extensions
 
 
@@ -79,7 +78,8 @@ See also the [demo page](http://wwwendt.de/tech/fancytree/demo/sample-ext-childc
 
 ### Writing your own Fancytree extensions
 
-See the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) for an introduction.
+See the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) 
+for an introduction.
 
 
 [Fancytree]: https://github.com/mar10/fancytree
