@@ -2,7 +2,7 @@
 
 Fancytree exposes an extensive, object oriented interface to query and manipulate
 the data model.
-The API functions and properties are exposed by different interfaces:  
+The API functions and properties are exposed by different interfaces:
 
   * *Static methods* in the `$.ui.fancytree` namespace.
   * *Widget methods* on the Fancytree jQuery widget instance.
@@ -17,7 +17,7 @@ You find a complete overview in the [Fancytree API Reference](http://www.wwwendt
 alert($.ui.fancytree.version);
 var node = $.ui.fancytree.getNode(event);
 ```
-See also the [list of static functions](file:///Users/martin/prj/git/fancytree/doc/jsdoc/Fancytree_Static.html).
+See also the [list of static functions](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree_Static.html).
 
 
 **Widget methods** and properties require a jQuery Widget instance.
@@ -31,7 +31,7 @@ $("#tree").fancytree("disable");
 // Get the Fancytree instance for a tree widget
 var tree = $("#tree").fancytree("getTree");
 ```
-See also the [list of widget methods](file:///Users/martin/prj/git/fancytree/doc/jsdoc/Fancytree_Widget.html).
+See also the [list of widget methods](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree_Widget.html).
 
 
 We can get *all* Fancytree widgets using a special selector:
@@ -83,8 +83,8 @@ See also the [list of FancytreeNode methods](http://wwwendt.de/tech/fancytree/do
 
 Additional information:
 
-  * Have a look at the [API Reference](http://wwwendt.de/tech/fancytree/doc/jsdoc/) 
-    for details, especially 
+  * Have a look at the [API Reference](http://wwwendt.de/tech/fancytree/doc/jsdoc/)
+    for details, especially
     [Fancytree methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree.html)
     and [FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/FancytreeNode.html).
   * See the [demo page](http://wwwendt.de/tech/fancytree/demo/sample-api.html).
@@ -129,7 +129,7 @@ for most asynchronous methods:
 
 ```js
   var tree = $("#tree").fancytree("getTree");
-    
+
   // Expand all tree nodes
   tree.visit(function(node){
     node.setExpanded(true);
@@ -141,7 +141,7 @@ for most asynchronous methods:
 
 ```js
   var activeNode = $("#tree").fancytree("getActiveNode");
-    
+
   activeNode.addChildren({
     title: "Document using a custom icon",
     icon: "customdoc1.gif"
