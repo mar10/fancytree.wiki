@@ -3,7 +3,7 @@
 
 There are several ways to define the actual tree data:
 
-  * Format: plain Javascript object, JSON formatted string, or HTML DOM elements 
+  * Format: plain Javascript object, JSON formatted string, or HTML DOM elements
     (`<ul><li>`)
   * Mode: synchronous or asynchronous
   * Trigger: immediate or lazy (on demand)
@@ -15,14 +15,14 @@ This information is passed using the `source` and `lazyLoad` options:
 $("#tree").fancytree({
   // This option defines the initial tree node structure:
   source: ...,
-  // This callback is triggered when a node with 'lazy' attribute expanded for 
+  // This callback is triggered when a node with 'lazy' attribute expanded for
   // the first time:
   lazyLoad: ...,
   ...
 };
 ```
 
-The data format for `source` and `lazyLoad` is similar: a - possibly nested - 
+The data format for `source` and `lazyLoad` is similar: a - possibly nested -
 list of node objects.
 
 
@@ -43,10 +43,10 @@ $("#tree").fancytree({
 };
 ```
 
-The following attributes are available as 'node.*PROPERTY*':  
+The following attributes are available as 'node.*PROPERTY*':
 `expanded`, `extraClasses`, `folder`, `hideCheckbox`, `key`, `lazy`, `selected`, `title`, `tooltip`, `unselectable`.
 
-All other fields are considered *custom* and will be added to the nodes `data` 
+All other fields are considered *custom* and will be added to the nodes `data`
 object as 'node.data.*PROPERTY*' (e.g. 'node.data.myOwnAttr').
 
 Additional information:
@@ -56,7 +56,7 @@ Additional information:
 
 **Passing Tree Meta Data**
 
-It is possible to pass additional tree meta-data along with the list of 
+It is possible to pass additional tree meta-data along with the list of
 children:
 
 ```js
@@ -104,8 +104,8 @@ The ajax service is expected to return [valid JSON](http://www.json.org/) data:
 
 #### Read data from HTML markup
 
-Note that this will be parsed and converted to the internal data format, 
-so it is not the most efficient way to pass data.  
+Note that this will be parsed and converted to the internal data format,
+so it is not the most efficient way to pass data.
 If Javascript is not available however, the UL markup will still be visible
 to the user.
 
@@ -128,12 +128,12 @@ $("#tree").fancytree();
   ...
 ```
 
-The `id` attribute becomes the `node.key` (a unique key is generated if ommitted).  
-The `title` attribute becomes `node.tooltip` and is displayed on hover.  
+The `id` attribute becomes the `node.key` (a unique key is generated if omitted).
+The `title` attribute becomes `node.tooltip` and is displayed on hover.
 
-The following boolean node properties may be set using class attributes of the 
-`<li>` tag:  
-`active`, `expanded`, `focus`, `folder`, `lazy`, `selected`, `unselectable`.  
+The following boolean node properties may be set using class attributes of the
+`<li>` tag:
+`active`, `expanded`, `focus`, `folder`, `lazy`, `selected`, `unselectable`.
 All other classes will be added to `node.extraClasses`, and thus become classes
 of the generated tree nodes.
 
@@ -145,21 +145,21 @@ Additional data can be added to `node.data. ...` using data attributes:
       <li class="active" data-foo="bar" data-selected="true">jQuery home</li>
       <li data-json='{expanded: true, "like": 42}'>jQuery docs</li>
 ```
-will create `node.data.foo = "bar"`, `node.data.like = 42`.  
-Note that special attributes will change the node status instead:  
+will create `node.data.foo = "bar"`, `node.data.like = 42`.
+Note that special attributes will change the node status instead:
 one node will be selected, the other expanded.
 
-A special syntax allows to set `node.data.href` and `node.data.target` while 
+A special syntax allows to set `node.data.href` and `node.data.target` while
 using a HTML markup that is functional even when JavaScript is not available:
 ```html
 <div id="tree">
   <ul>
     <li id="1"><a href="http://example.com" target="_blank">Go home</a></li>
 ```
-will be parsed as `node.data.href = "http://example.com"`, 
+will be parsed as `node.data.href = "http://example.com"`,
 `node.data.target = "_blank"`.
 
-It is possible to pass additional tree meta-data with the container or outer 
+It is possible to pass additional tree meta-data with the container or outer
 `<ul>` element:
 ```html
 <div id="tree" data-foo="bar">
@@ -200,10 +200,10 @@ $("#tree").fancytree({
 
 ### Lazy Loading
 
-Single nodes may be marked 'lazy'. These nodes will generate ajax 
-request when expanded for the first time.  
+Single nodes may be marked 'lazy'. These nodes will generate ajax
+request when expanded for the first time.
 Lazy loading allows to present hierarchical structures of infinite size in an
-efficient way. 
+efficient way.
 
 For example:
 ```js
@@ -229,10 +229,10 @@ $("#tree").fancytree({
 
 The data format for lazy loading is similar to that of the source option.
 
-If `node.lazy` is true and `node.children` is `null` or undefined, the `lazyLoad` 
-event is triggered, when this node is expanded.  
-Note that a handler can return an empty array (`[]`) in order to mark the node 
-as 'no children available'. It then becomes a standard end-node which is no 
+If `node.lazy` is true and `node.children` is `null` or undefined, the `lazyLoad`
+event is triggered, when this node is expanded.
+Note that a handler can return an empty array (`[]`) in order to mark the node
+as 'no children available'. It then becomes a standard end-node which is no
 longer expandable.
 
 
@@ -241,10 +241,10 @@ longer expandable.
 ![Fancytree lazy loading](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgRmFuY3l0cmVlIGxhenkgbG9hZGluZwoKVXNlci0-ABUJOiBPcGVuIHdlYiBwYWdlCgAuCS0-PlNlcnZlcjogQWpheCByZXF1ZXN0Cgpub3RlIHJpZ2h0IG9mIAAcCFJlYWQgAGoFcm9vdCBub2Rlcy5cbklmAAULIGhhdmUgY2hpbGRyZW4sXG5zZXQgJ2xhenknIGZsYWcuCgoAbQYtLT4AgRYMSlNPTiByZXNwb25zZQBxEACBPwtSZW5kZXIAgQAGd2l0aCBjb2xsYXBzZWRcbgCBDAoAgXATRXhwYW5kIGEAgiUGbm9kAIFJPwCBXgUAgXgMbm9kZSBoYXMgc3ViAIIWBgCBJVkAgWkLAHwLCg&s=default)
 
 
-    
+
 # Recipes
 
-### [Howto] Handle data that is passed as 'd' property 
+### [Howto] Handle data that is passed as 'd' property
 
 <http://flask.pocoo.org/docs/security/#json-security>
 
@@ -265,7 +265,7 @@ TODO
 
 ### [Howto] Reload Tree Data
 ```js
-// Reload the tree from previous `source` option 
+// Reload the tree from previous `source` option
 tree.reload().done(function(){
   alert("reloaded");
 });
