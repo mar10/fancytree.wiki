@@ -372,7 +372,7 @@ Attach context menu to nodes.
 
 ##### Persistance Extension
 
-Store ans restore tree status in cookies (active node, selection, expansion).
+Store and restore tree status in cookies (active node, selection, expansion).
 
   * Status: beta
   * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)
