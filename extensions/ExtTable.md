@@ -128,9 +128,10 @@ $("#tree").fancytree({
 
 Wrap the table into a scrollable `<div>`
 ```html
-<div id="scrollParent" style="height: 150px; overflow: auto; border: 1px solid green;">
+<div id="scrollParent" style="height: 150px; overflow: auto;">
 	<table id="tree">
 		...
+	</table>
 </div>
 ```
 and tell Fancytree to use this as scrollParent:
@@ -144,10 +145,11 @@ $("#tree").fancytree({
 	},
 ```
 
-Alternativley, we can use the browser window as scroll parent:
+Alternativley, we can use the browser viewport as scroll parent:
 ```js
 $("#tree").fancytree({
 	...
 	scrollParent: $(window),
+	...
 ```
 
