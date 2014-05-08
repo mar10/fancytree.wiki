@@ -44,29 +44,26 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.edit.
 ```
 
 For example:
-##### String example
+
 ```js
 $("#tree").fancytree({
   extensions: ["filter"],
   ...
 });
-
+// Case insensitive search for titles containing 'foo':
 $("#tree").getTree().applyFilter("foo");
 ```
-##### Function example
+
+for more complex searches, we can pass a compare function:
+
 ```js
-$("#tree").fancytree({
-  extensions: ["filter"],
-  ...
+var rex = new RegExp("foo", "i");
+$("#tree").getTree().applyFilter(function(node) {
+  return rex.test(node.title);
 });
 
 $("#tree").getTree().applyFilter(function(node) {
-  if(new RegExp("foo", "i").test(node.title)) {
-    return true;
-  }
-  else {
-    return false;
-  }
+  return node.data.customFlag === true;
 });
 ```
 
