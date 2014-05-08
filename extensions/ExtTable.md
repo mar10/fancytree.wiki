@@ -124,5 +124,30 @@ $("#tree").fancytree({
 
 # Recipes
 
-##### [Howto] ...
+##### [Howto] Make a table scrollable
+
+Wrap the table into a scrollable `<div>`
+```html
+<div id="scrollParent" style="height: 150px; overflow: auto; border: 1px solid green;">
+	<table id="tree">
+		...
+</div>
+```
+and tell Fancytree to use this as scrollParent:
+```js
+$("#tree").fancytree({
+	extensions: ["table", "gridnav"],
+	source: SORUCE,
+	scrollParent: $("#scrollParent"),
+	table: {
+		...
+	},
+```
+
+Alternativley, we can use the browser window as scroll parent:
+```js
+$("#tree").fancytree({
+	...
+	scrollParent: $(window),
+```
 
