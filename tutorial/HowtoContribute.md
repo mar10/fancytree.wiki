@@ -20,7 +20,10 @@ If you like to contribute, you can do this in many ways:
 - If it's a **bug report**:  
   *Please help us to help you.*
   - Carefully describe the required steps to reproduce the failure.
-  - Give additional information: what browser/version? What jQuery / jQuery UI / Fancytree version?
+  - Give additional information:  
+    What browser/version?  
+    What jQuery / jQuery UI / Fancytree version?
+    Which Fancytree extensions are enabled?
   - What output do you see in the browser's debug console?
   - Create a test case.  
     E.g. attach an [html file that reproduces the problem](https://github.com/mar10/fancytree/tree/master/test/triage), 
