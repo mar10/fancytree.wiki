@@ -1,6 +1,6 @@
 **Index**
 
-* [[Tutorial|Home]]
+* **Tutorial**
   - [[Overview|Home]]
   - [[Main Concepts|Concepts]]
   - [[Load Data|TutorialLoadData]]

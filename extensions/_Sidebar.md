@@ -1,7 +1,7 @@
 **Index**
 
-* [[Overview|Home]]
-* [[Extensions|ExtensionIndex]]
+* [[Tutorial|Home]]
+* **Extensions**
   - [[Overview|ExtensionIndex]]
   - [[ext-dnd|ExtDnd]]
   - [[ext-edit|ExtEdit]]
