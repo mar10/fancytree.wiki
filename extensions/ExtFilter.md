@@ -9,11 +9,8 @@ Allow to dimm or hide nodes based on a matching expression.
 
 #### Options
 
-- **mode**, type: {'dimm' | 'hide'}, default: 'dimm'  
+- **mode**, type: {'dimm' | 'hide'}, default: 'dimm'<br>
   Defines if unmatched nodes are grayed out or hidden.
-
-- **leavesOnly**, type: {boolean}, default: *false*  
-  Defines if only end nodes should be considered for matching.
 
 
 #### Events
@@ -23,12 +20,17 @@ Allow to dimm or hide nodes based on a matching expression.
 
 #### Methods
 
-- `{integer} tree.applyFilter(filter)`  
-  Dimm or hide nodes.
+- `{void} tree.clearFilter()`<br>
+  Reset the filter.
+
+- `{integer} tree.filterBranches(filter)`<br>
+  Dimm or hide unmatched branches. Matching nodes are displayed *together with all descendants*.<br>
   `filter: {function | string} `
 
-- `{void} tree.clearFilter()`  
-  Reset the filter.
+- `{integer} tree.filterNodes(filter, leavesOnly)`<br>
+  Dimm or hide unmatched nodes.<br>
+  `filter: {function | string}`<br>
+  `leavesOnly {boolean}`, default: *false*. Defines if only end nodes should be considered for matching.
 
 
 ### Example
@@ -43,27 +45,36 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.edit.
   <script src="js/jquery.fancytree.filter.js" type="text/javascript"></script>
 ```
 
-For example:
-
 ```js
 $("#tree").fancytree({
   extensions: ["filter"],
   ...
 });
 // Case insensitive search for titles containing 'foo':
-$("#tree").getTree().applyFilter("foo");
+$("#tree").getTree().filterNodes("foo");
+
+// Restrict search to end nodes:
+$("#tree").getTree().filterNodes("foo", true);
 ```
 
-for more complex searches, we can pass a compare function:
+For more complex searches, we can pass a compare function:
 
 ```js
 var rex = new RegExp("foo", "i");
-$("#tree").getTree().applyFilter(function(node) {
+$("#tree").getTree().filterNodes(function(node) {
   return rex.test(node.title);
 });
 
-$("#tree").getTree().applyFilter(function(node) {
+$("#tree").getTree().filterNodes(function(node) {
   return node.data.customFlag === true;
+});
+```
+
+We can match whole branches too:
+
+```js
+$("#tree").getTree().filterBranches(function(node) {
+  return node.key === "abc";
 });
 ```
 

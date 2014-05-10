@@ -12,6 +12,46 @@ Store and restore tree status using cookies:
   * Restore tree state from cookies when page is reloaded.
 
 
+#### Options
+
+- **cookieDelimiter**, type: {string}, default: '~'<br>
+  Character used to join key strings.
+
+- **cookiePrefix**, type: {string}, default: 'fancytree-<treeId>-'<br>
+  Used to generate storage keys.
+
+- **cookie**, type: {object}, default: use a session cookie<br>
+  Options passed to [`$.cookie` plugin](https://github.com/carhartl/jquery-cookie)
+  (only if cookies are used; see also 'store' option).
+
+- **expandLazy**, type: {object}, default: use a session cookie<br>
+  *true*: recursively expand and load lazy nodes.
+
+- **overrideSource**, type: {boolean}, default: false<br>
+  Options passed to [`$.cookie` plugin](https://github.com/carhartl/jquery-cookie).
+
+- **store**, type: {string}, default: 'auto'<br>
+  Storage type 'local': localStorage, 'session': sessionStorage, 'cookie': use 
+  [`$.cookie` plugin](https://github.com/carhartl/jquery-cookie).<br>
+  'auto': use sessionStorage if available, fallback to cookie.<br>
+  Use 'local' (or 'cookie' with expiration settings) to store status over sessions.
+
+- **types**, type: {string}, default: 'active expanded focus selected'<br>
+  Which status types to store.
+
+
+#### Events
+
+(n.a.)
+
+
+#### Methods
+
+- `{void} tree.clearCookies(types)`<br>
+  Reset persistence data.<br>
+  {string} [types='active expanded focus selected'] 
+
+
 ### Example
 
 In addition to jQuery, jQueryUI and Fancytree, include `jquery.cookie.js` and
@@ -45,6 +85,7 @@ $("#tree").fancytree({
     },
     expandLazy: false, // true: recursively expand and load lazy nodes
     overrideSource: false,  // true: cookie takes precedence over `source` data attributes.
+    store: "auto",     // 'cookie': use cookie, 'local': use localStore, 'session': use sessionStore
     types: "active expanded focus selected"  // which status types to store
   },
   [...]
@@ -54,7 +95,9 @@ $("#tree").fancytree({
 Clear all status types:
 
 ```js
-$("#tree").fancytree("getTree").clearCookies("active expanded focus selected");
+$("#tree").fancytree("getTree").clearCookies();
+// only selection data:
+$("#tree").fancytree("getTree").clearCookies("selected");
 ```
 
 
@@ -97,6 +140,12 @@ Give this tree
 ```js
 $("#tree").fancytree({
   extensions: ["persist"],
+  persist: {
+    expandLazy: false,
+    overrideSource: false,
+    store: "cookie", // force using cookies!
+    ...
+  },
   source: {
     url: "getTreeNodes",
     data: {rootKey: "root"}
@@ -109,7 +158,7 @@ $("#tree").fancytree({
 });
 ```
 
-we could let the server handle persitence (*pseudo code, based on Python and CherryPy*).
+we could let the server handle persistence (*pseudo code, based on Python and CherryPy*).
 
 The server reads the key list of expanded nodes from the cookie and adds these 
 child nodes to the response:
