@@ -2,6 +2,7 @@
 
 * [[Overview|Home]]
 * [[Extensions|ExtensionIndex]]
+  - [[Overview|ExtensionIndex]]
   - [[ext-dnd|ExtDnd]]
   - [[ext-edit|ExtEdit]]
   - [[ext-filter|ExtFilter]]
