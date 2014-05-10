@@ -17,7 +17,7 @@ Store and restore tree status using cookies:
 - **cookieDelimiter**, type: {string}, default: '~'<br>
   Character used to join key strings.
 
-- **cookiePrefix**, type: {string}, default: 'fancytree-<treeId>-'<br>
+- **cookiePrefix**, type: {string}, default: 'fancytree-&lt;treeId>-'<br>
   Used to generate storage keys.
 
 - **cookie**, type: {object}, default: use a session cookie<br>
