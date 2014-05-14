@@ -246,9 +246,8 @@ longer expandable.
 
 ### [Howto] Handle data that is passed as 'd' property
 
+See the `enableAspx` option to process ASPX WebMethod JSON object inside "d" property.
 <http://flask.pocoo.org/docs/security/#json-security>
-
-TODO
 
 
 ### [Howto] Handle custom data formats
@@ -275,4 +274,18 @@ tree.reload({
 }).done(function(){
   alert("reloaded");
 });
+```
+
+
+### [Howto] Recursively load lazy data
+
+This can be achieved using standard functionality and this simple pattern:
+```js
+loadChildren: function(event, data) {
+    data.node.visit(function(subNode){
+        if( subNode.isUndefined() && subNode.isExpanded() ) {
+            subNode.load();
+        }
+    });
+}
 ```
