@@ -31,20 +31,19 @@ $("#tree").fancytree({
   extensions: ["dnd"],
   dnd: {
     // Available options with their default:
-    // Make tree nodes draggable:
+    autoExpandMS: 1000, // Expand nodes after n milliseconds of hovering.
+    draggable: null,    // Additional options passed to jQuery draggable
+    droppable: null,    // Additional options passed to jQuery droppable
+    preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
+    preventVoidMoves: true,      // Prevent dropping nodes 'before self', etc.
+    // Events that make tree nodes draggable
     dragStart: null,    // Callback(sourceNode, data), return true, to enable dnd
     dragStop: null,     // Callback(sourceNode, data)
-    // Make tree nodes accept draggables
-    autoExpandMS: 1000, // Expand nodes after n milliseconds of hovering.
-    preventVoidMoves: true,      // Prevent dropping nodes 'before self', etc.
-    preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
+    // Events that make tree nodes accept draggables
     dragEnter: null,    // Callback(targetNode, data)
     dragOver: null,     // Callback(targetNode, data)
     dragDrop: null,     // Callback(targetNode, data)
     dragLeave: null     // Callback(targetNode, data)
-    //
-    draggable: null,  // Additional options passed to jQuery draggable
-    droppable: null   // Additional options passed to jQuery droppable
   },
   [...]
 });
