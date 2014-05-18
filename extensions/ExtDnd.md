@@ -73,9 +73,13 @@ $("#tree").fancytree({
   // .. other options...
   
   dnd: {
+    autoExpandMS: 400,
+    draggable: { // modify default jQuery draggable options
+      zIndex: 1000,
+      scroll: false
+    },
     preventVoidMoves: true, // Prevent dropping nodes 'before self', etc.
     preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
-    autoExpandMS: 400,
     dragStart: function(node, data) {
       // This function MUST be defined to enable dragging for the tree.
       // Return false to cancel dragging of node.
@@ -112,10 +116,6 @@ $("#tree").fancytree({
       // hitMode is 'before', 'after', or 'over'.
       // We could for example move the source to the new target:
       data.otherNode.moveTo(node, data.hitMode);
-    }
-    draggable: {
-      zIndex: 1000,
-      scroll: false
     }
   }
 });
