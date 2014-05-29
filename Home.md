@@ -331,7 +331,7 @@ Inline editing for node titles.
 
 ##### Filter Extension
 
-Dimm or hide unmatched nodes.
+Dimm or hide unmatched nodes or sub-trees.
 
   * Status: beta
   * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html)
@@ -372,7 +372,7 @@ Attach context menu to nodes.
 
 ##### Persistence Extension
 
-Store and restore tree status in cookies (active node, selection, expansion).
+Store and restore tree status in localStorage or cookies (active node, selection, expansion).
 
   * Status: beta
   * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)
