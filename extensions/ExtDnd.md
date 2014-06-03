@@ -147,7 +147,7 @@ scrollSensitivity: 10,
 
 but depending on the the surrounding markup, it may also be necessary to add 
 some CSS to give the Fancytree container 'position: relative':
-
+**Note**: starting with 2.1 this is added to common CSS.
 ```css
 #tree .fancytree-container {
     position: relative;
@@ -159,10 +159,10 @@ some CSS to give the Fancytree container 'position: relative':
 
 Dropping a node onto a lazy folder may not work as expected: The item that is 
 dragged will appear in that folder but it stops the node from performing the 
-ajax request.  
+ajax request.<br>
 This is 'works as designed': lazy folders only generate an ajax reques, if
 the `children` property is null or undefined in order to prevent lazy-loading a 
-second time.  
+second time.<br>
 
 We could however expand the node *before* adding the dropped node:
 ```js
