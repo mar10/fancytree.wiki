@@ -7,28 +7,27 @@
 Stretch the selection bar to 100% of the container width.
 
 This is done by stretching the title `<span>` accross the left `<ul>` limit.
+We add then a padding-left to the title to adjust for level indentation.
 
-**NOTE** The skin-win8 and skin-bootstrap currently use the **node** `span` for 
-highlighting, so they currently don't work with ext-wide.
+**NOTE** The 'skin-win8-n' and 'skin-bootstrap-n' skins use the *node* `<span>` 
+for highlighting, which also results in a wide selection bar, but with a left
+indentation per level. However these variants don't require - or even work with -
+the *ext-wide* plugin.
 
 
 #### Options
 
-- **autoResize**, type: {boolean}, default: *true*<br>
-  Call wideUpdate() on window.resize events.<br>
-  Use this if the container resizes with the window width, maybe because its
-  width is set to x%.<br>
-  Note however that this will *not* recognize size changes if the container is
-  resized by any other means. In this case we have to call `tree.wideUpdate()`
-  explicitly.
+- **iconWidth**, type: {string}, optional, default: *guess from css* (typically "16px")<br>
+  Width of one single icon, e.g. '1em' or '32px'. Used to calculate the title 
+  indentation.
 
-- **cheap**, type: {boolean}, default: *false*<br>
-  true: use static css only (no performance impact, but may produce unwanted 
-  scrollbars).
+- **iconSpacing**, type: {string}, optional, default: *guess from css* (typically "3px")<br>
+  Width of margin between two icons, or right icon and title. Used to calculate 
+  the title indentation.
   
-- **margin**, type: {object}, default: {left: 3, right: 3}<br>
-  Free margins near the selection bar
-  
+- **levelOfs**, type: {string}, optional, default: *guess from css* (typically "16px")<br>
+  Indentation per level. Used to calculate the title indentation.
+
 
 #### Events
 
@@ -37,8 +36,7 @@ highlighting, so they currently don't work with ext-wide.
 
 #### Methods
 
-- `{void} tree.wideUpdate()`<br>
-  Recalculate the selection bar width after a container resize.
+(n.a.)
 
 
 ### Example
