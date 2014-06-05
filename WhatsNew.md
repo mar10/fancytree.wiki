@@ -8,7 +8,7 @@ difficult without breaking compatibility.
 
 A new project name was chosen, so we can re-think and change the API, attribute 
 names, events, default behavior, etc. - without confusing users that see references
-to 'DynaTree' on [formums](https://groups.google.com/forum/#!forum/dynatree) or 
+to 'DynaTree' on [forums](https://groups.google.com/forum/#!forum/dynatree) or 
 [stackoverflow](http://stackoverflow.com/questions/tagged/fancytree).
 
 Still most concepts and implementations are based on DynaTree, so we start off 
