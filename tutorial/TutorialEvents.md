@@ -96,3 +96,15 @@ $(document).click(function(event) {
       tt = $.ui.fancytree.getEventTargetType(event);
 });
 ```
+
+##### [Howto] Add a hover handler for node titles
+
+```js
+$("#tree").fancytree({
+    ...
+}).on("mouseenter,mouseleave", "span.fancytree-title", function(event){
+  // Add a hover handler to all node titles (using event delegation)
+  var node = $.ui.fancytree.getNode(event);
+  node.info(event.type);
+});
+```

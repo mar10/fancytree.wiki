@@ -37,7 +37,7 @@ The feature is basically working, but currently there are some main issues and o
 
 1. **Precedence in simple mode**  
     When the tree source data (or initial Ajax response) contains more than one selected node, 
-    should we fix it? If so: how?  
+    should we fix it? If so: how?
 1. **'unselectable' option**  
     Nodes may be marked 'unselectable', which should prevent changing the selection state by user clicks.  
     An unselectable node by be initialized 'selected', which is fine. The user may not deselect it using a click.  
@@ -54,7 +54,7 @@ The feature is basically working, but currently there are some main issues and o
 1. **Lazy trees in multi-hier mode**  
     When we select a lazy/unloaded node, this means 'select all children'.  
     Now we expand the parent, which triggers lazy loading. The response may contain unselected nodes; 
-    what now?
+    what now? (see issue #247)
 1. **Persistence**  
     This feature must be compatible with persistence (see [[SpecPersistence]])
 
@@ -78,6 +78,45 @@ But we should also make the following - less likely - use case possible:
 > Selecting a node will modify the global data.
 > If the tree sends selected nodes, this should take precedence.
 
-## Current Specification
+## Current Implementation
 
-**TODO** (see the demo)
+([See the demo](http://wwwendt.de/tech/fancytree/demo/sample-select.html)).
+
+Select mode 3 (multi-hier) is implemented, so that (de-)selection of nodes by the 
+user will update the tree automatically .<br>
+In addition, two API functions are available to implement desired behavior after 
+lazy loading or manipulating the tree structure:
+
+* `fixSelection3AfterClick()`<br>
+  Fix selection status, after this node was (de)selected in multi-hier mode.
+  This includes (de)selecting all children.<br>
+  This method is called internally after checkbox clicks, but may be handy in
+  other situations as well.
+
+* `fixSelection3FromEndNodes()`<br>
+  Fix selection status for multi-hier mode.
+  Only end-nodes are considered to update the descendants branch and parents.<br>
+  Should be called after this node has loaded new children or after children 
+  have been modified using the API.
+
+Example:
+
+Fix the check-status of children after lazy load. This assumes that the expanded
+parent node should apply its status to the children, even if the server sent
+different selection statuses:
+```js
+$("#tree").fancytree({
+    ...
+    loadChildren: function(event, ctx) {
+        ctx.node.fixSelection3AfterClick();
+    },
+});
+```
+
+Fix the check-status of all nodes, assuming that the end nodes currently contain 
+the truth. This will repair the status, after nodes have been added or removed
+using the API:
+```js
+$("#tree").fancytree("getRootNode").fixSelection3FromEndNodes();
+```
+
