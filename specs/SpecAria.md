@@ -20,6 +20,7 @@ Yet there are still open questions, so this feature is open for discussion and t
 - Discussion: https://groups.google.com/forum/#!topic/dynatree/bUvVMEWQltk
 - http://test.cita.uiuc.edu/aria/tree/tree1.php
 - http://jqueryui.com/menu/
+- https://github.com/WilcoFiers/treevue
 
 ### Problems
 - Testing with ChromeVox and VoiceOver:  
