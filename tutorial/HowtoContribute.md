@@ -5,6 +5,9 @@ If you like to contribute, you can do this in many ways:
 - Use Fancytree and send feedback.
 - Create issues for bugs or features requests (see 'Report Issues').
 - Have a look at the RFCs in the Wiki and provide feedback.
+
+*** Where's the feedback link?
+
 - Fix bugs or propose features (see 'Contribute Source Code').
 - Improve this Wiki.
 - Consider a donation 
