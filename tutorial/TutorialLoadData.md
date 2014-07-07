@@ -77,6 +77,8 @@ The additional properties will be added to the *trees* `data` object:
 ```js
 alert(tree.data.foo); // -> 'bar'
 ```
+**Note:** A top-level property named `error` is reserved to signal error 
+conditions.
 
 
 #### Load the data via ajax
@@ -100,6 +102,7 @@ The ajax service is expected to return [valid JSON](http://www.json.org/) data:
   ]}
 ]
 ```
+See also '[Howto] Handle custom data formats' below.
 
 
 #### Read data from HTML markup
@@ -252,13 +255,52 @@ See the `enableAspx` option to process ASPX WebMethod JSON object inside "d" pro
 
 ### [Howto] Handle custom data formats
 
+The `postProcess` callback allows to modify node data before it is added to the 
+tree.
+`data.response` contains a reference to original data as returned by the ajax request.
+It may be modified in-place:
 ```js
-      postProcess: function(event, data) {
-        // either modify the ajax response directly
-        data.response[0].title += " - hello from postProcess";
-        // or setup and return a new response object
-//        data.result = [{title: "set by postProcess"}];
-      },
+postProcess: function(event, data) {
+  // assuming the ajax resonse contains a list of child nodes:
+  data.response[0].title += " - hello from postProcess";
+}
+```
+It is also possible to create a new response object that will be used instead.
+```js
+postProcess: function(event, data) {
+  data.result = [{title: "Node created by postProcess"}];
+}
+```
+
+A typical usecase would be to handle ajax return formats that wrap the node data
+in order to pass additional fault information.
+Example resonse:
+```json
+{ "status": "ok",
+  "result": [ (... list of child nodes...) ] 
+  }
+```
+Example response in case of error:
+```json
+{"status": "error",
+ "faultMsg": "Bad luck :-/",
+ "faultCode": 17,
+ "faultDetails": "Sonething went wrong."
+ }
+```
+could be handles like this:
+```js
+postProcess: function(event, data) {
+  var orgResponse = data.response;
+  if( orgResponse.status === "ok" ) {
+    data.result = orgResponse.result;
+  } else {
+    // Signal error condition to tree loader
+    data.result = {
+      error: "ERROR #" + orgResponse.faultCode + ": " + orgResponse.faultMsg
+    }
+  }
+}
 ```
 
 

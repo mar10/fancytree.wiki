@@ -3,7 +3,11 @@
 If you like to contribute, you can do this in many ways:
 
 - Use Fancytree and send feedback.
-- Create issues for bugs or features requests (see 'Report Issues').
+- Create issues for bugs or features requests (see 'Report Issues').<br>
+  **Note**: the issue tracker is for bugs and feature requests. Please use 
+  [the Q&A forum](https://groups.google.com/forum/#!forum/fancytree) or 
+  [Stackoverflow](http://stackoverflow.com/questions/tagged/fancytree) 
+  if you have questions.
 - Have a look at the RFCs in the Wiki and provide feedback.
 - Fix bugs or propose features (see 'Contribute Source Code').
 - Improve this Wiki.
@@ -14,6 +18,10 @@ If you like to contribute, you can do this in many ways:
 
 ### Report Issues
 
+- Note: the issue tracker is for bugs and feature requests. Please use 
+  [the Q&A forum](https://groups.google.com/forum/#!forum/fancytree) or 
+  [Stackoverflow](http://stackoverflow.com/questions/tagged/fancytree) 
+  if you have questions.
 - Please make sure that there is not already an existing issue for this problem/request.  
   Use the search function to find out.  
   If you have additional information, add a comment.

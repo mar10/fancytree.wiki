@@ -36,6 +36,7 @@ $("#tree").fancytree({
     droppable: null,    // Additional options passed to jQuery droppable
     preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
     preventVoidMoves: true,      // Prevent dropping nodes 'before self', etc.
+    focusOnClick: false,  // Focus, although draggable cancels mousedown event (#270)
     // Events that make tree nodes draggable
     dragStart: null,    // Callback(sourceNode, data), return true, to enable dnd
     dragStop: null,     // Callback(sourceNode, data)
