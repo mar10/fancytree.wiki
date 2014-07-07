@@ -8,7 +8,8 @@ If you like to contribute, you can do this in many ways:
   [the Q&A forum](https://groups.google.com/forum/#!forum/fancytree) or 
   [Stackoverflow](http://stackoverflow.com/questions/tagged/fancytree) 
   if you have questions.
-- Have a look at the RFCs in the Wiki and provide feedback.
+- Have a look at [the RFCs in the Wiki](https://github.com/mar10/fancytree/wiki/SpecIndex) 
+  and provide feedback.
 - Fix bugs or propose features (see 'Contribute Source Code').
 - Improve this Wiki.
 - Consider a donation 
