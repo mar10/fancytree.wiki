@@ -3,6 +3,7 @@
 * [[Tutorial|Home]]
 * **Extensions**
   - [[Overview|ExtensionIndex]]
+  - [[ext-clones|ExtClones]]
   - [[ext-dnd|ExtDnd]]
   - [[ext-edit|ExtEdit]]
   - [[ext-filter|ExtFilter]]
