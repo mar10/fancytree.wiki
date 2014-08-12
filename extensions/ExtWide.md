@@ -1,4 +1,4 @@
-*About Fancytree filter extension.*
+*About Fancytree 'wide' extension.*
 
   * Status: experimental
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-wide.html)
@@ -41,7 +41,7 @@ the *ext-wide* plugin.
 
 ### Example
 
-In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.edit.js`:
+In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.wide.js`:
 
 ```html
   <script src="//ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js" type="text/javascript"></script>
@@ -55,7 +55,6 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.edit.
 $("#tree").fancytree({
   extensions: ["wide"],
   wide: {
-      margin: {left: 5, right: 5}
   },
   ...
 });

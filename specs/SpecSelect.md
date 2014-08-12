@@ -41,7 +41,7 @@ The feature is basically working, but currently there are some main issues and o
 1. **'unselectable' option**  
     Nodes may be marked 'unselectable', which should prevent changing the selection state by user clicks.  
     An unselectable node by be initialized 'selected', which is fine. The user may not deselect it using a click.  
-    (De)Selection using the API should still be possible(?)  
+    (De)Selection using the API should still be possible 
 1. **'unselectable' option in multi-hier mode**  
     Should the unselectable node preserve its state when the parent is (de)selected?
     This would mean, that after selecting the parent, the parent is still marked 'partSel'.  
@@ -61,7 +61,7 @@ The feature is basically working, but currently there are some main issues and o
 ### Proposal
 We assume the following use case as most likely:
 
-> The server does maintain the tree structure, but not the selection state. For example we have a hierarchical structure of options, but any user will choose its own selection set.  
+> The server does maintain the tree *structure*, but not the selection state. For example we have a hierarchical structure of options, but any user will choose its own selection set.  
 If the user has finished its selections, she will submit this data to the server (or the selection set is only used by client-side JavaScript).
 
 This allows the following decisions:
@@ -77,6 +77,41 @@ But we should also make the following - less likely - use case possible:
 > server maintains the tree model by user.
 > Selecting a node will modify the global data.
 > If the tree sends selected nodes, this should take precedence.
+
+#### Thoughts about *unselectable* nodes
+
+* We have to consider that *unselectable* nodes can contain selected nodes (either 
+  defined in the source or lazy-loaded)
+* *unselectable* means 'can never be selected **or deselected** by user interaction'.<br>
+  (This covers '*unselectable* means: can never be selected by user' if programmers 
+  take care not to set the selected flag in the child data).
+  **So basically *unselectable* disables the checkbox.**
+* (De)Selecting a parent should never change *unselectable* subnodes.<br>
+  (But it is possible to implement simple custom select handlers to overide this 
+  using the API)
+* Clicking a parent checkbox must be consistent with the child statuses.<br>
+  *and*<br>
+  A selected parent could mean 'all children selected' or 'all children *that a 
+  user can select* are selected'.<br>
+  <br>
+  The first case could lead to situations where the user clicks a parent checkbox,
+  but it remains 'partsel', since it still contains unchecked *unselectable*
+  children -> this would feel like a bug, especially if the parent is collapsed.
+  It also is hard to implement if the children are lazy-loaded.<br>
+  <br>
+  The second case would always toggle the parent checkbox and is easy to 
+  implment without knowing unloaded lazy child statuses.<br>
+  It may however produce situations where the parent is checked although it 
+  contains unchecked *unselectable* children -> depending on the use case this 
+  *may* feel like a bug. It could be mitigated by giving *unselectable* nodes a 
+  visual clue (e.g. gray out or remove the checkbox).<br>
+  <br>
+  Conclusion: A selected parent means 'all children that a user can select 
+  are selected'.
+
+After all it is always possible to fallback to selectMode 2 and implement custom
+select event handlers.
+
 
 ## Current Implementation
 
