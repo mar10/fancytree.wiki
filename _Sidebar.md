@@ -10,7 +10,7 @@
   - [[Theming|TutorialTheming]]
   - [[Contribute|HowtoContribute]]
   - [[Migration Info|WhatsNew]]
-  - [[FAQ]]
+  - [[FAQ|FAQ]]
 * [[Extensions|ExtensionIndex]]
 * [[RFCs|SpecIndex]]
 * [[License|LicenseInfo]]
