@@ -6,7 +6,7 @@
   - [[Load Data|TutorialLoadData]]
   - [[Event Handling|TutorialEvents]]
   - [[Programming API|TutorialApi]]
-  - [[Extensions|TutorialExtensions]]
+  - [[Using Extensions|TutorialExtensions]]
   - [[Theming|TutorialTheming]]
   - [[Contribute|HowtoContribute]]
   - [[Migration Info|WhatsNew]]
