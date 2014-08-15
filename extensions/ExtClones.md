@@ -94,7 +94,7 @@ $("#tree").fancytree({
   },
   ...
 });
-
+```
 
 # Recipes
 
