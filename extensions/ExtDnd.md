@@ -77,7 +77,8 @@ $("#tree").fancytree({
     autoExpandMS: 400,
     draggable: { // modify default jQuery draggable options
       zIndex: 1000,
-      scroll: false
+      scroll: false,
+      revert: "invalid"
     },
     preventVoidMoves: true, // Prevent dropping nodes 'before self', etc.
     preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
@@ -137,21 +138,43 @@ the tree generate one.
   }
 ```
 
-#### [Howto] Allow Scrolling inside the tree container while dragging
+#### [Howto] Control scrolling inside the tree container while dragging
 
-The Fancytree dnd extension enables the standard [jQuery Draggable](http://api.jqueryui.com/draggable/#option-scroll) options for auto scrolling:
+By default, [jQuery Draggable](http://api.jqueryui.com/draggable/#option-scroll) 
+options for auto scrolling are enabled for the tree:
 ```js
 scroll: true,
 scrollSpeed: 7,
 scrollSensitivity: 10,
 ```
 
-but depending on the the surrounding markup, it may also be necessary to add 
-some CSS to give the Fancytree container 'position: relative':
-**Note**: starting with 2.1 this is added to common CSS.
+Scrolling also requires that the Fancytree container has 'position: relative'.
+Starting with v2.1 this is added to common CSS:
 ```css
-#tree .fancytree-container {
+ul.fancytree-container {
     position: relative;
+}
+```
+
+While this may be handy when nodes should be dragged *inside one* large tree, 
+scrolling may be undesirable when nodes are dragged to outside targets.<br>
+In order to **prevent** scrolling inside the tree container, this can be turned 
+off for draggable and container:
+```js
+$("#tree").fancytree({
+  ...  
+  dnd: {
+    ...
+    draggable: { // modify default jQuery draggable options
+      scroll: false
+    },
+```
+
+and custom CSS
+
+```css
+ul.fancytree-container {
+    position: inherit;
 }
 ```
 
