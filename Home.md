@@ -26,6 +26,8 @@ going on.
 
 ### Getting Started
 
+Required minimum versions are jQuery 1.7+ and jQuery UI 1.8.6+
+
 There are several ways to get the latest Fancytree release:
 
   1. If you use [bower](http://bower.io/), a simple <kbd>$ bower install fancytree</kbd> will
@@ -37,11 +39,26 @@ There are several ways to get the latest Fancytree release:
   3. You can also  click <kbd>[Download ZIP](https://github.com/mar10/fancytree/archive/master.zip)</kbd>
      at the [project page](https://github.com/mar10/fancytree/)
      to get the latest development snapshot.
-     Note that the `dist/` folder still contains the latest *stable* release.
+     Note that the `dist/` folder still contains the latest *released* version.
      You have to run `npm install` and `grunt build` to create current minified
      files in the `build/` folder (see [[here|HowtoContribute]] for details).
 
-Required minimum versions are jQuery 1.7+ and jQuery UI 1.8.6+
+Currently we deliver
+```
+fancytree/
+  demo/                                 Example browser
+  src/                                  Current development code ('nightly build')
+  dist/                                 Latest released version:
+    jquery.fancytree.js                   Core library (no extensions)
+    jquery.fancytree.min.js               Same as above, minified
+    jquery.fancytree-all.js               Library with most extensions (uncompressed)
+    jquery.fancytree-custom.min.js        Library with most extensions, minified 
+                                          and with AMD support. This is what you 
+                                          would use for production 
+                                          (maybe removing unwanted extensions)
+    src/                                This folder contains all singe extensions
+    skin-NAME/                          CSS styles for the stock themes
+```
 
 See [[HowtoContribute]] for details on how to install Fancytree for debugging and
 contributing.
@@ -65,7 +82,7 @@ The most simple way to create a tree is like that:
   <script src="//ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js" type="text/javascript"></script>
   <!-- Include Fancytree skin and library -->
   <link href="fancytree/skin-win8/ui.fancytree.min.css" rel="stylesheet" type="text/css">
-  <script src="fancytree/jquery.fancytree-all.min.js" type="text/javascript"></script>
+  <script src="fancytree/jquery.fancytree-custom.min.js" type="text/javascript"></script>
   <!-- Initialize the tree when page is loaded -->
   <script type="text/javascript">
     $(function(){
@@ -306,9 +323,9 @@ Introduces `node.refKey`, which may occur multiple times in one tree (as opposed
 to `key`, which must be unique).
 New methods `node.isClone()`, `node.getCloneList()` and `tree.getNodesByRef()`.
 
-  * Status: experimental, not fit for production
-    Not part of fancytree-all
+  * Status: beta
   * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html)
+  * Details: [[ExtClones]]
 
 
 ##### Drag'n'Drop Extension
