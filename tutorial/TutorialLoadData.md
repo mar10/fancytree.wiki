@@ -331,3 +331,26 @@ loadChildren: function(event, data) {
     });
 }
 ```
+
+
+### [Howto] Handle lazy loading in selectMode 3
+
+In selectMode 3 (multi-hier) we can fix the the selection state of child nodes
+after a lazy parent was loaded:
+```js
+$("#tree").fancytree({
+  checkbox: true,
+  selectMode: 3,
+  source: { url: "/getTreeData", cache: false },
+  lazyLoad: function(event, data) {
+      data.result = {
+          url: "/getTreeData",
+          data: {mode: "children", parent: node.key},
+          cache: false
+      };
+  },
+  loadChildren: function(event, data) {
+    // Apply parent's state to new child nodes:
+    data.node.fixSelection3AfterClick();
+  },
+```
