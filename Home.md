@@ -295,119 +295,97 @@ Some more info [[here|TutorialTheming]].
 Fancytree is extensible using [extensions](https://github.com/mar10/fancytree/wiki/TutorialExtensions).
 The standard distribution already contains some extra functionality:
 
+1. **Childcounter Extension**<br>
+  Add counter badge to parent nodes.<br>
+  **Status**: *experimental / not fit for production*,
+  **Details**: *n.a.*,
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html),<br>
+  **Deployment**: *jquery.fancytree.childcounter.js*<br>
+  (This is mainly provided as a demo. see also the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) 
+  for an introduction to writing extension modules.)
+  
+1. **Column View Extension**<br>
+  *Render tree like a Mac Finder column view.*<br>
+  **Status**: *experimental, not fit for production*,
+  **Details**: *n.a.*,
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html),<br>
+  **Deployment**: *jquery.fancytree.columnview.js and part of jquery.fancytree-all.js*
 
-##### Childcounter Extension
+1. **Clones Extension**<br>
+  *Introduces `node.refKey`, which may occur multiple times in one tree (as 
+  opposed to `key`, which must be unique).
+  New methods `node.isClone()`, `node.getCloneList()` and `tree.getNodesByRef()`.*<br>
+  **Status**: *beta*,
+  **Details**: [[ExtClones]],
+  **Status**: *beta*,
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html),<br>
+  **Deployment**: *jquery.fancytree.clones.js and part of jquery.fancytree-all.js*
 
-Add counter badge to parent nodes.
+1. **Drag'n'Drop Extension**<br>
+  *Add Drag-and-Drop support.*<br>
+  **Status**: *beta*,
+  **Details**: [[ExtDnd]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd.html),<br>
+  **Deployment**: *jquery.fancytree.dnd.js and part of jquery.fancytree-all.js*
 
-See also the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) for an introduction to writing
-extension modules.
+1. **Edit Extension**<br>
+  *Inline editing for node titles.*<br>
+  **Status**: *beta*,
+  **Details**: [[ExtEdit]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html),<br>
+  **Deployment**: *jquery.fancytree.edit.js and part of jquery.fancytree-all.js*
 
-  * Status: experimental, not fit for production
-    Not part of fancytree-all
-  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html)
+1. **Filter Extension**<br>
+  *Dimm or hide unmatched nodes or sub-trees.*<br>
+  **Status**: *beta*,
+  **Details**: [[ExtFilter]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html),<br>
+  **Deployment**: *jquery.fancytree.filter.js and part of jquery.fancytree-all.js*
 
+1. **Glyph Extension**<br>
+  *Add classes to the node's `<span>` tags, so scalable vector icons like
+  [Bootstrap Glyphicons](http://getbootstrap.com/components/)
+  or [Font Awesome](http://fortawesome.github.io/Font-Awesome/) can be used.*<br>
+  **Status**: *alpha*,
+  **Details**: *n.a.*,
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-bootstrap.html),<br>
+  **Deployment**: *jquery.fancytree.glyph.js and part of jquery.fancytree-all.js*
 
-##### Column View Extension
+1. **Gridnav Extension**<br>
+  *Add keyboard navigation to ext-table to support embedded `<input>` or 
+  `<select>` controls.*<br>
+  **Status**: *alpha*,
+  **Details**: [[ExtTable]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-multi-ext.html),<br>
+  **Deployment**: *jquery.fancytree.NAME.js and part of jquery.fancytree-all.js*
 
-Render tree like a Mac Finder column view.
+1. **Menu Extension**<br>
+  *Attach context menu to nodes.*<br>
+  **Note:** This extension may be removed from the distribution in the future!
+  Consider using a standard menu plugin and bind it to the nodes instead.
+  For example: https://github.com/mar10/jquery-ui-contextmenu<br>
+  **Status**: *deprecated*,
+  **Details**: *n.a.*,
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-menu.html),<br>
+  **Deployment**: *jquery.fancytree.menu.js*
 
-  * Status: experimental, not fit for production
-    Not part of fancytree-all
-  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html)
+1. **Persistence Extension**<br>
+  *Store and restore tree status in localStorage or cookies (active node, selection, expansion).*<br>
+  **Status**: *beta*,
+  **Details**: [[ExtPersist]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html),<br>
+  **Deployment**: *jquery.fancytree.persist.js and part of jquery.fancytree-all.js*
 
+1. **Table Tree Extension**<br>
+  *Render tree as a table (aka. Tree Grid).*<br>
+  **Status**: *beta*,
+  **Details**: [[ExtTable]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html),<br>
+  **Deployment**: *jquery.fancytree.table.js and part of jquery.fancytree-all.js*
 
-##### Clones Extension
-
-Introduces `node.refKey`, which may occur multiple times in one tree (as opposed
-to `key`, which must be unique).
-New methods `node.isClone()`, `node.getCloneList()` and `tree.getNodesByRef()`.
-
-  * Status: beta
-  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html)
-  * Details: [[ExtClones]]
-
-
-##### Drag'n'Drop Extension
-
-Add Drag-and-Drop support.
-
-  * Status: beta
-  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd.html)
-  * Details: [[ExtDnd]]
-
-
-##### Edit Extension
-
-Inline editing for node titles.
-
-  * Status: beta
-  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html)
-  * Details: [[ExtEdit]]
-
-
-##### Filter Extension
-
-Dimm or hide unmatched nodes or sub-trees.
-
-  * Status: beta
-  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html)
-  * Details: [[ExtFilter]]
-
-
-##### Glyph Extension
-
-Add classes to the node's `<span>` tags, so scalable vector icons like
-[Bootstrap Glyphicons](http://getbootstrap.com/components/)
-ot [Font Awesome](http://fortawesome.github.io/Font-Awesome/)
-can be used.
-
-  * Status: alpha
-  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-bootstrap.html)
-
-
-##### Gridnav Extension
-
-Add keyboard navigation to ext-table to support embedded `<input>` or `<select>`
-controls.
-
-  * Status: alpha
-  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-multi-ext.html)
-  * Details: [[ExtTable]]
-
-
-##### Menu Extension
-
-Attach context menu to nodes.
-
-  * Status: deprecated
-    This extension may be removed from the distribution in the future.
-    Consider using a standard menu plugin and bind it to the nodes instead.
-    For example: https://github.com/mar10/jquery-ui-contextmenu
-  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-menu.html)
-
-
-##### Persistence Extension
-
-Store and restore tree status in localStorage or cookies (active node, selection, expansion).
-
-  * Status: beta
-  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)
-  * Details: [[ExtPersist]]
-
-
-##### Table Tree Extension
-
-Render tree as a table (aka. Tree Grid).
-
-  * Status: beta
-  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html)
-  * Details: [[ExtTable]]
-
-
-##### ThemeRoller Extension
-
-Allow theming using [jQuery UI ThemeRoller](http://jqueryui.com/themeroller/)
-
-  * Status: alpha
-  * [Example](http://wwwendt.de/tech/fancytree/demo/sample-ext-themeroller.html)
+1. **ThemeRoller Extension**<br>
+  *Allow theming using [jQuery UI ThemeRoller](http://jqueryui.com/themeroller/)*<br>
+  **Status**: *alpha*,
+  **Details**: *n.a.*,
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-themeroller.html),<br>
+  **Deployment**: *jquery.fancytree.themeroller.js and part of jquery.fancytree-all.js*
