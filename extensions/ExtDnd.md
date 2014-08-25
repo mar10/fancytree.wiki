@@ -276,3 +276,23 @@ $(".droppable").droppable({
   }
 });
 ```
+
+##### [Howto] Prevent ext-dnd to suppress mouse clicks
+
+Fancytree uses tthe standard [jQuery UI draggable](http://jqueryui.com/draggable/)
+plugin to implement drag'n'drop. `draggable`` however prevents mouse clicks from
+setting the focus (so you can drag an object without activating it).
+
+In combination with keyboard navigation, this can prevent setting the focus
+to the tree container, so that keyboard input is not delivered to the tree.<br>
+Use the `dnd.focusOnClick: true` option in this case:
+
+```js
+$("#tree").fancytree({
+  dnd: {
+    focusOnClick: false,  // Focus, although draggable cancels mousedown event (#270)
+    ...
+  }
+  [...]
+});
+```

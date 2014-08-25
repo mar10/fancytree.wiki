@@ -80,4 +80,26 @@ $("#tree").fancytree({
 
 # Recipes
 
-##### [Howto] ...
+##### [Howto] Use ext-edit together with ext-dnd
+
+Fancytree uses the standard [jQuery UI draggable](http://jqueryui.com/draggable/)
+which prevents mouse clicks from setting the focus 
+([details](https://github.com/mar10/fancytree/wiki/ExtDnd)).
+
+In combination with the ext-edit extension, this can prevent that keyboard input 
+(such as [F2]) is delivered to the tree.<br>
+Use the `dnd.focusOnClick: true` option in this case.
+
+```js
+$("#tree").fancytree({
+  extensions: ["dnd", "edit"],
+  dnd: {
+    focusOnClick: true,  // Focus, although draggable cancels mousedown event
+    ...
+  },
+ edit: {
+    ...
+ },
+ [...]
+});
+```
