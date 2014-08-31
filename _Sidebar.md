@@ -11,7 +11,7 @@
   - [[Contribute|HowtoContribute]]
   - [[Migration Info|WhatsNew]]
   - [[FAQ|FAQ]]
-* [[Using Extensions|ExtensionIndex]]
+* [[Extension Details|ExtensionIndex]]
 * [[RFCs|SpecIndex]]
 * [[License|LicenseInfo]]
 * [API Reference ^](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)

@@ -304,13 +304,6 @@ The standard distribution already contains some extra functionality:
   (This is mainly provided as a demo. see also the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) 
   for an introduction to writing extension modules.)
   
-1. **Column View Extension**<br>
-  *Render tree like a Mac Finder column view.*<br>
-  **Status**: *experimental, not fit for production*,
-  **Details**: *n.a.*,
-  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html),<br>
-  **Deployment**: *jquery.fancytree.columnview.js and part of jquery.fancytree-all.js*
-
 1. **Clones Extension**<br>
   *Introduces `node.refKey`, which may occur multiple times in one tree (as 
   opposed to `key`, which must be unique).
@@ -320,6 +313,13 @@ The standard distribution already contains some extra functionality:
   **Status**: *beta*,
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html),<br>
   **Deployment**: *jquery.fancytree.clones.js and part of jquery.fancytree-all.js*
+
+1. **Column View Extension**<br>
+  *Render tree like a Mac Finder column view.*<br>
+  **Status**: *experimental, not fit for production*,
+  **Details**: *n.a.*,
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html),<br>
+  **Deployment**: *jquery.fancytree.columnview.js and part of jquery.fancytree-all.js*
 
 1. **Drag'n'Drop Extension**<br>
   *Add Drag-and-Drop support.*<br>

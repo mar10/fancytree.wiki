@@ -16,7 +16,7 @@ Yet there are still open questions, so this feature is open for discussion and t
 ### Resources
 - Good analysis on different approaches:  
   http://accessibleculture.org/articles/2013/02/not-so-simple-aria-tree-views-and-screen-readers/
-
+- Sample implementation: http://longmatthewh.github.io/a11yTree/, https://github.com/longmatthewh/jquery-a11ytree
 - Discussion: https://groups.google.com/forum/#!topic/dynatree/bUvVMEWQltk
 - http://test.cita.uiuc.edu/aria/tree/tree1.php
 - http://jqueryui.com/menu/

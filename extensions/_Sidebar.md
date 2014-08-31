@@ -1,7 +1,7 @@
 **Index**
 
 * [[Tutorial|Home]]
-* **Extensions**
+* **Extension Details**
   - [[Overview|ExtensionIndex]]
   - [[ext-clones|ExtClones]]
   - [[ext-dnd|ExtDnd]]
