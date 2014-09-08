@@ -4,10 +4,7 @@
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html)
 
 
-Allow to change node titles using inline editing.
-
-  * Edit titles by pressing F2
-  * ...
+Allow to change node titles or create new nodes using inline editing.
 
 
 #### Options
@@ -124,7 +121,7 @@ $("#tree").fancytree({
 Here is an example for a robust handling of node renaming with user feeback.
 ```js
 $("#tree").fancytree({
-  extensions: [edit"],
+  extensions: ["edit"],
   ...
   edit: {
     save: function(event, data){
@@ -159,6 +156,7 @@ $("#tree").fancytree({
   },
   ...
 });
+```
 
 We also might add some CSS for a nice 'pending' style:
 ```css
