@@ -124,7 +124,7 @@ $("#tree").fancytree({
 Here is an example for a robust handling of node renaming with user feeback.
 ```js
 $("#tree").fancytree({
-  extensions: [edit"],
+  extensions: ["edit"],
   ...
   edit: {
     save: function(event, data){
