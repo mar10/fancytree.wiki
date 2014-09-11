@@ -88,9 +88,9 @@ $("#tree").fancytree({
     beforeClose: function(event, data){
       // Editing is about to end (either cancel or save).
       // Additional information is available:
-      // - `data.orgTitle`: The original node title text.
-      // - `data.value`:    The new value of the input box.
+      // - `data.orgTitle`: The previous node title text.
       // - `data.input`:    The input element (jQuery object).
+      //                    `data.input.val()` returns the new node title.
       // - `data.save`:     false if saving is not required, i.e. user pressed  
       //                    cancel or text is unchanged.
       // - `data.dirty`:    true if text was modified by user.
@@ -136,7 +136,7 @@ $("#tree").fancytree({
         data: { key: node.key, title: data.input.val() }
 
       }).done(function(result){
-        // Server might return an error or a modified title
+        // Server might return an error or a modified title?
         node.setTitle(result.acceptedTitle); // in case server modified it
         // Maybe also check for non-ajax errors, e.g. 'title invalid', ...
 
@@ -146,6 +146,7 @@ $("#tree").fancytree({
 
       }).always(function(){
         data.input.removeClass("pending");
+        
       });
       // Optimistically assume that save will succeed. Accept the user input
       return true;
