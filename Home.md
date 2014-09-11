@@ -52,7 +52,7 @@ fancytree/
     jquery.fancytree.js                   Core library (no extensions)
     jquery.fancytree.min.js               Same as above, minified
     jquery.fancytree-all.js               Library with most extensions (uncompressed)
-    jquery.fancytree-custom.min.js        Library with most extensions, minified 
+    jquery.fancytree-all.min.js           Library with most extensions, minified 
                                           and with AMD support. This is what you 
                                           would use for production 
                                           (maybe removing unwanted extensions)
@@ -82,7 +82,7 @@ The most simple way to create a tree is like that:
   <script src="//ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js" type="text/javascript"></script>
   <!-- Include Fancytree skin and library -->
   <link href="fancytree/skin-win8/ui.fancytree.min.css" rel="stylesheet" type="text/css">
-  <script src="fancytree/jquery.fancytree-custom.min.js" type="text/javascript"></script>
+  <script src="fancytree/jquery.fancytree-all.min.js" type="text/javascript"></script>
   <!-- Initialize the tree when page is loaded -->
   <script type="text/javascript">
     $(function(){
