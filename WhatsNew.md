@@ -27,7 +27,7 @@ with release 2.0.
   * Inline editsupport ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html))
   * The tree now behaves more like a form control, i.e. it is 'tabbable' ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
   * Filter support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html))
-  * HTML markup changed (not using `<a>` tags)
+  * HTML markup changed (not using `<a>` tags anymore)
   * New skins (Windows 7, 8, [OS X] Lion, bootstrap, ...)
 
 
@@ -58,9 +58,7 @@ clarify things.
   // Fancytree 2.x            | DynaTree 1.x
   // -------------------------+------------------------------
   // Requirements
-
-  jQuery 1.7+                   jQuery 1.4+
-  
+  jQuery 1.7+                   jQuery 1.4+  
   jQuery UI 1.8.6+              jQuery UI 1.7+
 
   // Class names
@@ -72,17 +70,26 @@ clarify things.
   node.selected                 node.bSelected
   node.children                 node.childList
   node.key                      node.data.key
+  node.title                    node.data.title
   node.extraClasses             node.data.addClass
   node.lazy                     node.data.isLazy
   node.folder                   node.data.isFolder
   ...
-
   tree.root                     tree.tnToot
   ...
 
+  // Note: it is reccomended to use access methods instead:
+  node.isFolder()
+  tree.getRootNode()
+  ...
+
   // Methods
+  tree = $("#tree").fancytree("getTree");
+                                tree = $("#tree").dynatree("getTree");
+ 
   node.toggleSelected()         node.toggleSelect() 
   node.setSelected()            node.select()
+  node.setActive()              node.activate()
   ...
 
   // Events
@@ -159,3 +166,139 @@ clarify things.
 
   * The generated markup has changed (structure and class names).  
     Check your custom CSS.
+
+<table>
+<thead>
+  <tr><th colspan=2> More Examples </th></tr>
+  <tr><th>Fancytree 2.x</th><th>DynaTree 1.x</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><pre>node.setActive(true, {noEvents: true})</pre></td>
+  <td><pre> node.activateSilently(); </pre></td>
+</tr>
+
+<tr><td><pre>
+  $("#tree").fancytree("disable");
+</pre></td> <td><pre>
+  tree.disable();
+</pre></td></tr>
+
+<tr><td><pre>
+  tree.reload().done(function(){
+    // Root node was reloaded
+  }).fail(function(){
+    // Reload failed
+  });
+</pre></td> <td><pre>
+  tree.reload(function(status){
+    // Root node was reloaded
+  });
+</pre></td></tr>
+
+<tr><td><pre>
+  node.addChildren({
+    title: "n.a.", 
+    hideCheckbox: true, 
+    icon: false, 
+    selected: true, 
+    nodeStatus: "empty", 
+    key: "_empty" 
+  });
+</pre></td> <td><pre>
+  rootNode.addChild({
+    title: "n.a.", 
+    hideCheckbox: true, 
+    icon: false, 
+    select: true, 
+    nodeStatus: "empty", 
+    key: "_empty" 
+  });
+</pre></td></tr>
+
+<tr><td><pre>
+$("#tree").fancytree({
+  extensions: ["clones", "edit"],
+  autoCollapse: true,
+    // Pass an array of nodes (and child nodes)
+    source: [
+      {title: "Node 1", folder: true, lazy: true, 
+        treeMode: "variant", 
+        keyType:"root", key: "_famtree_", 
+        refKey: "_famtree_", 
+        extraClasses: "scioFamilyTree" },
+      {title: "Node 2", folder: true, lazy: true, 
+        treeMode: "struct", 
+        keyType: "root", key: "_structtree_", 
+        refKey: "_structtree_", 
+        extraClasses: "scioStructureTree" }
+  ],
+  init: function(event, data){
+  },
+  beforeActivate: function(event, data) {
+  },
+  click: function(event, data) {
+  },
+  activate: function(event, data) {
+    var node = data.node,
+        isUserEvent = event.originalEvent 
+                && event.originalEvent.type === "click";
+    if( !node.data.isFolder ){
+              node.setExpanded(true);
+    }
+  },
+  deactivate: function(event, data) {
+  },
+  expand: function(event, data) {
+  },
+  lazyLoad: function(event, data){
+      var node = data.node;
+          data.result = $.getJSON("tree/getChildren", {
+            mode: node.data.treeMode,
+            keyType: node.data.keyType,
+            key: node.refKey
+          });
+  },
+  render: function(event, data) {
+    var node = data.node;
+  },
+});
+</pre></td> <td><pre>
+$("#tree").dynatree({
+  fx: { height: "toggle", duration: 200 },
+  autoCollapse: true,
+  noLink: true,
+    // Pass an array of nodes (and child nodes)
+    children: [
+      {title: "Node 1", isFolder: true, isLazy: true, mode: "variants", 
+        keyType:"root", key: "_famtree_", addClass: "scioFamilyTree" },
+      {title: "Node 2", isFolder: true, isLazy: true, mode: "struct", 
+        keyType: "root", key: "_structtree_", addClass: "scioStructureTree" }
+    ],
+    onQueryActivate: function(dtnode) {
+      return broadcastEvent("queryModelDeactivate") !== false;
+    },
+    onClick: function(dtnode, event) {
+    },
+    onActivate: function(dtnode) {
+    },
+    onDeactivate: function(dtnode) {
+    },
+    onExpand: function(flag, dtnode) {
+    },
+    onLazyRead: function(dtnode){
+      dtnode.appendAjax({
+        url: "tree/getChildren",
+          data: {mode: dtnode.data.mode,
+            keyType: dtnode.data.keyType,
+            key: dtnode.data.key
+          }
+      });
+    },
+    onRender: function(node, span) {
+    },
+});
+</pre></td></tr>
+
+</tbody>
+</table>
