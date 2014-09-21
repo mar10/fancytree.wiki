@@ -32,6 +32,7 @@ There are several ways to get the latest Fancytree release:
 
   1. If you use [bower](http://bower.io/), a simple <kbd>$ bower install fancytree</kbd> will
      download the latest stable release.
+  1. Include a [CDN link](http://www.jsdelivr.com/#!jquery.fancytree) on your page.
   2. Open a release from the [release list](https://github.com/mar10/fancytree/releases)
      and download the complete source tree with documentation, tests, etc. by clicking
      <kbd>Source code (zip)</kbd>.
