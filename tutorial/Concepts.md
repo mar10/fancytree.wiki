@@ -33,7 +33,7 @@ It is also possible to pass a reference to a `<ul>`/`<li>` element, which then w
 be parsed into the equivalent data model.
 
 The tree's data model can be accessed and modified using an extensive
-**object oriented API** like `tree.findNode()` or `node.setExpanded()`.
+**object oriented API** like `tree.getNodeByKey()` or `node.setExpanded()`.
 
 Most of these API methods will eventually call **hook functions**, which do the
 real work.
