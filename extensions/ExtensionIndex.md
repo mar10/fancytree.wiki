@@ -26,8 +26,8 @@ This example uses two extensions ('table' and 'filter'):
     <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
     <title>Fancytree - Example</title>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js" type="text/javascript"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js" type="text/javascript"></script>
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js" type="text/javascript"></script>
+    <script src="https://code.jquery.com/ui/1.11.1/jquery-ui.min.js" type="text/javascript"></script>
     <link href="../src/skin-themeroller/ui.fancytree.css" rel="stylesheet" type="text/css">
 
     <script src="../src/jquery.fancytree.js" type="text/javascript"></script>
