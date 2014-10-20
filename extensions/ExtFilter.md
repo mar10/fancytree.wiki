@@ -35,7 +35,7 @@ Allow to dimm or hide nodes based on a matching expression.
 
 ### Example
 
-In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.edit.js`:
+In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.filter.js`:
 
 ```html
   <script src="//code.jquery.com/jquery-1.11.1.min.js" type="text/javascript"></script>
@@ -51,21 +51,21 @@ $("#tree").fancytree({
   ...
 });
 // Case insensitive search for titles containing 'foo':
-$("#tree").getTree().filterNodes("foo");
+$("#tree").fancytree("getTree").filterNodes("foo");
 
 // Restrict search to end nodes:
-$("#tree").getTree().filterNodes("foo", true);
+$("#tree").fancytree("getTree").filterNodes("foo", true);
 ```
 
 For more complex searches, we can pass a compare function:
 
 ```js
 var rex = new RegExp("foo", "i");
-$("#tree").getTree().filterNodes(function(node) {
+$("#tree").fancytree("getTree").filterNodes(function(node) {
   return rex.test(node.title);
 });
 
-$("#tree").getTree().filterNodes(function(node) {
+$("#tree").fancytree("getTree").filterNodes(function(node) {
   return node.data.customFlag === true;
 });
 ```
@@ -73,7 +73,7 @@ $("#tree").getTree().filterNodes(function(node) {
 We can match whole branches too:
 
 ```js
-$("#tree").getTree().filterBranches(function(node) {
+$("#tree").fancytree("getTree").filterBranches(function(node) {
   return node.key === "abc";
 });
 ```
@@ -82,4 +82,3 @@ $("#tree").getTree().filterBranches(function(node) {
 # Recipes
 
 ##### [Howto] ...
-
