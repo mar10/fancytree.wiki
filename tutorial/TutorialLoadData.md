@@ -175,7 +175,7 @@ The additional properties will be added to the *trees* `data` object:
 
 #### Use a deferred promise
 
-`source` may be a deferred promise as returned by `$.ajax()` or `$.getJSON()`.
+`source` may be a deferred promise as returned by `$.ajax()` or `$.getJSON()`:
 
 ```js
 $("#tree").fancytree({
@@ -189,6 +189,9 @@ $("#tree").fancytree({
   [...]
 });
 ```
+
+Promises are also a general way to pass results that are asynchronuosly created.
+Have a look at <a href='http://api.jquery.com/category/deferred-object/'>the documentation</a>.
 
 
 #### Using a Callback
