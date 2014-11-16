@@ -18,7 +18,7 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.dnd.j
 
 ```html
   <script src="//code.jquery.com/jquery-1.11.1.min.js" type="text/javascript"></script>
-  <script src="//code.jquery.com/ui/1.11.1/jquery-ui.min.js" type="text/javascript"></script>
+  <script src="//code.jquery.com/ui/1.11.2/jquery-ui.min.js" type="text/javascript"></script>
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet" type="text/css">
   <script src="js/jquery.fancytree.js" type="text/javascript"></script>
   <script src="js/jquery.fancytree.dnd.js" type="text/javascript"></script>
@@ -277,6 +277,7 @@ $(".droppable").droppable({
 });
 ```
 
+
 ##### [Howto] Prevent ext-dnd to suppress mouse clicks
 
 Fancytree uses tthe standard [jQuery UI draggable](http://jqueryui.com/draggable/)
@@ -292,6 +293,40 @@ $("#tree").fancytree({
   dnd: {
     focusOnClick: false,  // Focus, although draggable cancels mousedown event (#270)
     ...
+  }
+  [...]
+});
+```
+
+
+##### [Howto] Modify the draggable helper, helper parent, and others
+
+The dnd extension allows to pass options to the standard 
+[jQuery UI draggable](http://jqueryui.com/draggable/) plugin.
+
+```js
+$("#tree").fancytree({
+  dnd: {
+    ...
+    draggable: {
+      revert: "invalid"
+      scroll: false,
+      appendTo: "body", // Helper parent (defaults to tree.$container)
+      helper: function(event) {
+        var $helper,
+          sourceNode = $.ui.fancytree.getNode(event.target),
+          $nodeTag = $(sourceNode.span);
+
+        $helper = $("<div class='fancytree-drag-helper'><span class='fancytree-drag-helper-img' /></div>")
+          .append($nodeTag.find("span.fancytree-title").clone());
+
+        // Attach node reference to helper object
+        $helper.data("ftSourceNode", sourceNode);
+        // we return an unconnected element, so `draggable` will add this
+        // to the parent specified as `appendTo` option
+        return $helper;
+      },
+    },
   }
   [...]
 });

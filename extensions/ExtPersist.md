@@ -27,8 +27,10 @@ Store and restore tree status using cookies:
 - **expandLazy**, type: {object}, default: use a session cookie<br>
   *true*: recursively expand and load lazy nodes.
 
-- **overrideSource**, type: {boolean}, default: false<br>
-  Options passed to [`$.cookie` plugin](https://github.com/carhartl/jquery-cookie).
+- **overrideSource**, type: {boolean}, default: true<br>
+  *true*: persisted information will be used, even if source data is set to 
+  `true` or `false`.<br>
+  *false*: persisted information will only be used if source data is undefined.
 
 - **store**, type: {string}, default: 'auto'<br>
   Storage type 'local': localStorage, 'session': sessionStorage, 'cookie': use 
@@ -37,7 +39,7 @@ Store and restore tree status using cookies:
   Use 'local' (or 'cookie' with expiration settings) to store status over sessions.
 
 - **types**, type: {string}, default: 'active expanded focus selected'<br>
-  Which status types to store.
+  Which status types to store, separated by space.
 
 
 #### Events
@@ -59,7 +61,7 @@ In addition to jQuery, jQueryUI and Fancytree, include `jquery.cookie.js` and
 
 ```html
   <script src="//code.jquery.com/jquery-1.11.1.min.js" type="text/javascript"></script>
-  <script src="//code.jquery.com/ui/1.11.1/jquery-ui.min.js" type="text/javascript"></script>
+  <script src="//code.jquery.com/ui/1.11.2/jquery-ui.min.js" type="text/javascript"></script>
   <script src="js/jquery.cookie.js" type="text/javascript"></script>
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet" type="text/css">
   <script src="js/jquery.fancytree.js" type="text/javascript"></script>
@@ -84,7 +86,7 @@ $("#tree").fancytree({
       secure: false
     },
     expandLazy: false, // true: recursively expand and load lazy nodes
-    overrideSource: false,  // true: cookie takes precedence over `source` data attributes.
+    overrideSource: true,  // true: cookie takes precedence over `source` data attributes.
     store: "auto",     // 'cookie': use cookie, 'local': use localStore, 'session': use sessionStore
     types: "active expanded focus selected"  // which status types to store
   },

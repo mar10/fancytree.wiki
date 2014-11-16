@@ -28,7 +28,9 @@ Yet there are still open questions, so this feature is open for discussion and t
 The feature is basically working, but currently there are some main issues and open questions:
 
 1. **Events**  
-    When node is re-activated, should the `activate` event be fired again?
+    When node is re-activated, should the `activate` event be fired again?<br>
+    -> Rather not, since this could easily be done calling `node.reactivate()`
+    in the `ìnit` event.
 1. **Precedence**  
     When we reload, and the tree data (or initial Ajax response) contains nodes with a status
     (i.e. active, expanded, selected) should we still override this with the cookie information?
