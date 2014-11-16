@@ -27,7 +27,7 @@ This example uses two extensions ('table' and 'filter'):
     <title>Fancytree - Example</title>
 
     <script src="https://code.jquery.com/jquery-1.11.1.min.js" type="text/javascript"></script>
-    <script src="https://code.jquery.com/ui/1.11.1/jquery-ui.min.js" type="text/javascript"></script>
+    <script src="https://code.jquery.com/ui/1.11.2/jquery-ui.min.js" type="text/javascript"></script>
     <link href="../src/skin-themeroller/ui.fancytree.css" rel="stylesheet" type="text/css">
 
     <script src="../src/jquery.fancytree.js" type="text/javascript"></script>
