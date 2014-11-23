@@ -32,12 +32,15 @@ There are several ways to get the latest Fancytree release:
 
   1. If you use [bower](http://bower.io/), a simple <kbd>$ bower install fancytree</kbd> will
      download the latest stable release.
+  1. If you use [npm Registry](https://www.npmjs.org/package/jquery.fancytree), 
+     a simple <kbd>$ npm install jquery.fancytree</kbd> will download the latest 
+     stable release.
   1. Include a [CDN link](http://www.jsdelivr.com/#!jquery.fancytree) on your page.
-  2. Open a release from the [release list](https://github.com/mar10/fancytree/releases)
+  1. Open a release from the [release list](https://github.com/mar10/fancytree/releases)
      and download the complete source tree with documentation, tests, etc. by clicking
      <kbd>Source code (zip)</kbd>.
      You will find the production library and CSS files in the `dist/` folder.
-  3. You can also  click <kbd>[Download ZIP](https://github.com/mar10/fancytree/archive/master.zip)</kbd>
+  1. You can also  click <kbd>[Download ZIP](https://github.com/mar10/fancytree/archive/master.zip)</kbd>
      at the [project page](https://github.com/mar10/fancytree/)
      to get the latest development snapshot.
      Note that the `dist/` folder still contains the latest *released* version.
