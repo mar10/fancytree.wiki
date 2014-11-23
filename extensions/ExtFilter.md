@@ -9,6 +9,9 @@ Allow to dimm or hide nodes based on a matching expression.
 
 #### Options
 
+- **autoApply**, type: {boolean}, default: true<br>
+  Re-apply filter on lazy loading.
+
 - **mode**, type: {'dimm' | 'hide'}, default: 'dimm'<br>
   Defines if unmatched nodes are grayed out or hidden.
 
