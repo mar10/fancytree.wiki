@@ -35,7 +35,8 @@ There are several ways to get the latest Fancytree release:
   1. If you use [npm Registry](https://www.npmjs.org/package/jquery.fancytree), 
      a simple <kbd>$ npm install jquery.fancytree</kbd> will download the latest 
      stable release.
-  1. Include a [CDN link](http://www.jsdelivr.com/#!jquery.fancytree) on your page.
+  1. Include a CDN link to [jsdelivr](http://www.jsdelivr.com/#!jquery.fancytree) 
+     or [cdnjs](https://cdnjs.com/libraries/jquery.fancytree) on your page.
   1. Open a release from the [release list](https://github.com/mar10/fancytree/releases)
      and download the complete source tree with documentation, tests, etc. by clicking
      <kbd>Source code (zip)</kbd>.
@@ -393,3 +394,10 @@ The standard distribution already contains some extra functionality:
   **Details**: *n.a.*,
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-themeroller.html),<br>
   **Deployment**: *jquery.fancytree.themeroller.js and part of jquery.fancytree-all.js*
+
+1. **Wide Extension**<br>
+  *Stretch the selection bar to 100% of the container width.*<br>
+  **Status**: *experimental*,
+  **Details**: [[ExtWide]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-wide.html),<br>
+  **Deployment**: *jquery.fancytree.wide.js and part of jquery.fancytree-all.js*
