@@ -357,6 +357,7 @@ $("#tree").fancytree({
 ```
 
 We also might add some CSS for a nice 'pending' style:
+
 ```css
 span.pending span.fancytree-title {
   font-style: italic;
