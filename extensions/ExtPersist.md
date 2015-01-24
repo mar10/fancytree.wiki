@@ -33,7 +33,7 @@ Store and restore tree status using cookies:
   *false*: persisted information will only be used if source data is undefined.
 
 - **store**, type: {string}, default: 'auto'<br>
-  Storage type 'local': localStorage, 'session': sessionStorage, 'cookie': use 
+  Storage type 'local': [localStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API), 'session': [sessionStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API), 'cookie': use 
   [`$.cookie` plugin](https://github.com/carhartl/jquery-cookie).<br>
   'auto': use sessionStorage if available, fallback to cookie.<br>
   Use 'local' (or 'cookie' with expiration settings) to store status over sessions.
@@ -119,7 +119,7 @@ Two options are available:
 ##### 1. Use the `expandLazy` option
 
 **Note** This option is great way for lazy programmers to flood a server with
-ajax requests ;-). Consider also the next section.  
+ajax requests ;-), so also have a look at the next section.  
 **Note** This option requires that all nodes (includng the lazy responses) have
 unique, *reproducible* keys.
 
@@ -138,7 +138,7 @@ $("#tree").fancytree({
 
 ##### 2. Let the server evaluate the list of expanded nodes
 
-Give this tree
+Given this tree
 ```js
 $("#tree").fancytree({
   extensions: ["persist"],
