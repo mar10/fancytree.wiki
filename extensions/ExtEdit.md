@@ -28,8 +28,7 @@ Allow to change node titles or create new nodes using inline editing.
 
 - `{void} node.editCreateNode(mode, init)`<br>
   Create a new child or sibling node and start edit mode.<br>
-  {boolean} [applyChanges=false]
-  {string} [mode='child'] 'before', 'after', or 'child'
+  {string} [mode='child'] 'before', 'after', or 'child'<br>
   {object} [init] NodeData (or simple title string) 
 
 
