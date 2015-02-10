@@ -309,6 +309,13 @@ postProcess: function(event, data) {
 ```
 
 
+### [Howto] Load XML data
+
+Also XML responses can be parsed and converted in the `postProcess` event.
+See this [Stackoverflow answer](http://stackoverflow.com/a/28442096/19166) for 
+an example.
+
+
 ### [Howto] Reload Tree Data
 ```js
 // Reload the tree from previous `source` option
