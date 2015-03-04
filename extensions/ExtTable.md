@@ -81,7 +81,7 @@ Other columns have to be renderd in the `renderColumns` event:
 $("#tree").fancytree({
 	checkbox: true,
 	titlesTabbable: true,        // Add all node titles to TAB chain
-	source: SORUCE,
+	source: SOURCE,
 	extensions: ["table", "gridnav"],
 	table: {
 		checkboxColumnIdx: null, // render the checkboxes into the this column index (default: nodeColumnIdx)
