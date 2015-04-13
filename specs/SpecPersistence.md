@@ -13,7 +13,7 @@ Yet there are still open questions, so this feature is open for discussion and t
 
 ## Requirements
 - When a page is refreshed, or visited after a given time, the tree status should be maintained.
-- The tree state should be stored in cookies.
+- The tree state should be stored in cookies or session storage.
 - This feature should be optional and configurable.
 - Tree status is defined by
     - active node
@@ -34,6 +34,7 @@ The feature is basically working, but currently there are some main issues and o
 1. **Precedence**  
     When we reload, and the tree data (or initial Ajax response) contains nodes with a status
     (i.e. active, expanded, selected) should we still override this with the cookie information?
+    --> see `overrideSource``option
 1. **Lazy trees**  
     When a page with a lazy tree is reloaded, expanded nodes may no longer be available.  
     To retain the active node, it may be necessary reload its parent nodes via ajax first.

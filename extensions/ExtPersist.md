@@ -11,6 +11,17 @@ Store and restore tree status using cookies:
   * Store key list of expanded and selected nodes as cookie.
   * Restore tree state from cookies when page is reloaded.
 
+**A note about selection persistence**
+Currently, the `overrideSource` option only considers nodes that have been 
+*selected* by the user and thus are persisted in the cookie.
+In this case, a node will be selected in the reloaded tree, even if the Ajax 
+response contains `selected: false`.<br>
+However, if the user *deselects* a previously selected node, this fact is not 
+stored in the cookie: the deselected keys are simply removed from the list, and
+ cannot be distinguisehd from nodes that where initially deselected.
+Persistence for selection will work best, if the Ajax data does not contain 
+preselected nodes.
+
 
 #### Options
 
@@ -30,7 +41,7 @@ Store and restore tree status using cookies:
 - **overrideSource**, type: {boolean}, default: true<br>
   *true*: persisted information will be used, even if source data is set to 
   `true` or `false`.<br>
-  *false*: persisted information will only be used if source data is undefined.
+  *false*: persisted information will only be used if source data is `undefined`.
 
 - **store**, type: {string}, default: 'auto'<br>
   Storage type 'local': [localStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API), 'session': [sessionStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API), 'cookie': use 
