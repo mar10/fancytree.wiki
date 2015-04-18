@@ -26,14 +26,19 @@ Allow to dimm or hide nodes based on a matching expression.
 - `{void} tree.clearFilter()`<br>
   Reset the filter.
 
-- `{integer} tree.filterBranches(filter)`<br>
+- `{integer} tree.filterBranches(filter, opts)`<br>
   Dimm or hide unmatched branches. Matching nodes are displayed *together with all descendants*.<br>
-  `filter: {function | string} `
+  `filter: {function | string}`<br>
+  `opts {object}`, default: <code>{autoExpand: false, leavesOnly: false}</code>.<br>
+  &nbsp;&nbsp;autoExpand: Temporarily expand matching node parents, while filter is active.<br>
+  &nbsp;&nbsp;leavesOnly: Defines if only end nodes should be considered for matching.
 
-- `{integer} tree.filterNodes(filter, leavesOnly)`<br>
+- `{integer} tree.filterNodes(filter, opts)`<br>
   Dimm or hide unmatched nodes.<br>
   `filter: {function | string}`<br>
-  `leavesOnly {boolean}`, default: *false*. Defines if only end nodes should be considered for matching.
+  `opts {object}`, default: <code>{autoExpand: false, leavesOnly: false}</code>.<br>
+  &nbsp;&nbsp;autoExpand: Temporarily expand matching node parents, while filter is active.<br>
+  &nbsp;&nbsp;leavesOnly: Defines if only end nodes should be considered for matching.
 
 
 ### Example
