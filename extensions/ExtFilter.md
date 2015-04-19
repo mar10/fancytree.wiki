@@ -29,14 +29,13 @@ Allow to dimm or hide nodes based on a matching expression.
 - `{integer} tree.filterBranches(filter, opts)`<br>
   Dimm or hide unmatched branches. Matching nodes are displayed *together with all descendants*.<br>
   `filter: {function | string}`<br>
-  `opts {object}`, default: <code>{autoExpand: false, leavesOnly: false}</code>.<br>
-  &nbsp;&nbsp;autoExpand: Temporarily expand matching node parents, while filter is active.<br>
-  &nbsp;&nbsp;leavesOnly: Defines if only end nodes should be considered for matching.
+  `opts {object}`, default: `{autoExpand: false}`.<br>
+  &nbsp;&nbsp;autoExpand: Temporarily expand matching node parents, while filter is active.
 
 - `{integer} tree.filterNodes(filter, opts)`<br>
   Dimm or hide unmatched nodes.<br>
   `filter: {function | string}`<br>
-  `opts {object}`, default: <code>{autoExpand: false, leavesOnly: false}</code>.<br>
+  `opts {object}`, default: `{autoExpand: false, leavesOnly: false}`.<br>
   &nbsp;&nbsp;autoExpand: Temporarily expand matching node parents, while filter is active.<br>
   &nbsp;&nbsp;leavesOnly: Defines if only end nodes should be considered for matching.
 
@@ -61,11 +60,12 @@ $("#tree").fancytree({
 // Case insensitive search for titles containing 'foo':
 $("#tree").fancytree("getTree").filterNodes("foo");
 
-// Restrict search to end nodes:
-$("#tree").fancytree("getTree").filterNodes("foo", true);
+// Pass additional options in order to restrict search to end nodes or 
+automatically expand matching nodes:
+$("#tree").fancytree("getTree").filterNodes("foo", {autoExpand: true, leavesOnly: true});
 ```
 
-For more complex searches, we can pass a compare function:
+For more complex searches, we can pass a compare function instead of a string:
 
 ```js
 var rex = new RegExp("foo", "i");
@@ -78,7 +78,7 @@ $("#tree").fancytree("getTree").filterNodes(function(node) {
 });
 ```
 
-We can match whole branches too:
+We can match whole branches too, i.e. matching nodes include all descendants:
 
 ```js
 $("#tree").fancytree("getTree").filterBranches(function(node) {
