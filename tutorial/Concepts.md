@@ -56,7 +56,7 @@ node.setExpanded().done(function(){
 });
 ```
 
-The HTML markup is **rendered on demand**. If a large tree with 10.000
+The HTML markup is **rendered on demand**. If a large tree with 10,000
 nodes is partly expanded, only those visible nodes will have DOM elements.
 Reducing the number of DOM elements allows to hold large data structures in the
 browser, but also has some implications. For example it might not be possible to
