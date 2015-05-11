@@ -266,7 +266,7 @@ tree.
 It may be modified in-place:
 ```js
 postProcess: function(event, data) {
-  // assuming the ajax resonse contains a list of child nodes:
+  // assuming the ajax response contains a list of child nodes:
   data.response[0].title += " - hello from postProcess";
 }
 ```
@@ -279,8 +279,8 @@ postProcess: function(event, data) {
 
 A typical usecase would be to handle ajax return formats that wrap the node data
 in order to pass additional fault information.
-Example resonse:
-```json
+Example response:
+```
 { "status": "ok",
   "result": [ (... list of child nodes...) ] 
   }
@@ -297,6 +297,7 @@ could be handles like this:
 ```js
 postProcess: function(event, data) {
   var orgResponse = data.response;
+
   if( orgResponse.status === "ok" ) {
     data.result = orgResponse.result;
   } else {
@@ -309,6 +310,70 @@ postProcess: function(event, data) {
 ```
 
 
+### [Howto] Load data from a flat, parent-referencing list
+
+This example converts a flat list of tasks into the nested structure that 
+Fancytree expects.
+Every task has an `id` property and an optional `parent` property to define 
+hierarchical relationship. Child order is defined by a `position` property and
+may differ from appearance in the flat list. (This example is taken from
+the [Google Tasks API](https://developers.google.com/google-apps/tasks/v1/reference/tasks),
+see also [issue 431](https://github.com/mar10/fancytree/issues/431).)
+
+```js
+function convertData(childList) {
+    var parent,
+        nodeMap = {};
+    
+    if( childList.kind === "tasks#tasks" ) {
+        childList = childList.items;
+    }
+    // Pass 1: store all tasks in reference map
+    $.each(childList, function(i, c){
+        nodeMap[c.id] = c;
+    });
+    // Pass 2: adjust fields and fix child structure
+    childList = $.map(childList, function(c){
+        // Rename 'key' to 'id'
+        c.key = c.id;
+        delete c.id;
+        // Set checkbox for completed tasks
+        c.selected = (c.status === "completed");
+        // Check if c is a child node
+        if( c.parent ) {
+            // add c to `children` array of parent node
+            parent = nodeMap[c.parent];
+            if( parent.children ) {
+                parent.children.push(c);
+            } else {
+                parent.children = [c];
+            }
+            return null;  // Remove c from childList
+        }
+        return c;  // Keep top-level nodes
+    });
+    // Pass 3: sort chldren by 'position'
+    $.each(childList, function(i, c){
+        if( c.children && c.children.length > 1 ) {
+            c.children.sort(function(a, b){
+                return ((a.position < b.position) ? -1 : ((a.position > b.position) ? 1 : 0));
+            });
+        }
+    });
+    return childList;
+}
+
+// Initialize Fancytree
+$("#tree").fancytree({
+    checkbox: true,
+    source: {url: "get_tasks.json"},
+    postProcess: function(event, data){
+        data.result = convertData(data.response);
+    }
+});
+```
+
+
 ### [Howto] Load XML data
 
 Also XML responses can be parsed and converted in the `postProcess` event.
@@ -317,6 +382,7 @@ an example.
 
 
 ### [Howto] Reload Tree Data
+
 ```js
 // Reload the tree from previous `source` option
 tree.reload().done(function(){
