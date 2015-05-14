@@ -80,8 +80,8 @@ provided methods instead.
 In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.clones.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-1.11.1.min.js" type="text/javascript"></script>
-  <script src="//code.jquery.com/ui/1.11.2/jquery-ui.min.js" type="text/javascript"></script>
+  <script src="//code.jquery.com/jquery-1.11.3.min.js" type="text/javascript"></script>
+  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js" type="text/javascript"></script>
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet" type="text/css">
   <script src="js/jquery.fancytree.js" type="text/javascript"></script>
   <script src="js/jquery.fancytree.clones.js" type="text/javascript"></script>
