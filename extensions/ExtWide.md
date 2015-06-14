@@ -8,7 +8,7 @@
 Stretch the selection bar to 100% of the container width.
 
 This is done by stretching the title `<span>` accross the left `<ul>` limit.
-We then add then a padding-left to the title in order to adjust for level 
+We then add a padding-left to the title in order to adjust for level 
 indentation.<br>
 Every node span gets a `fancytree-level-N` class. The required css rules are
 dynamically generated as `<style>` tag in the header. A special rule disables 

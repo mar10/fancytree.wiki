@@ -377,8 +377,9 @@ $("#tree").fancytree({
 ### [Howto] Load XML data
 
 Also XML responses can be parsed and converted in the `postProcess` event.
-See this [Stackoverflow answer](http://stackoverflow.com/a/28442096/19166) for 
-an example.
+See this [Stackoverflow answer](http://stackoverflow.com/a/28442096/19166) 
+and [this demo](https://github.com/mar10/fancytree/blob/master/demo/sample-load-xml.html) 
+for an example.
 
 
 ### [Howto] Reload Tree Data
