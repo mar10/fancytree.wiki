@@ -10,9 +10,9 @@ Fancytree requires that `node.key` values are unique throughout the whole tree.
 If we want to display a hierarchy of articles and a single article may appear
 under different product categories, we need these unique keys to distinguish which 
 *node* was clicked or should be selected. This implies that we cannot use
-the key to hold the article number.<br>
+the `key` to hold the article number.<br>
 Another common use case are trees that are used to display a net, i.e. map a 
-graph onto a hierarchy, because nodes may be reached via different paths.
+graph onto a hierarchy, because nodes may be reached via multiple paths.
 
 We call nodes with more than one occurrence 'clones'.<br>
 Note that there is nothing like a master or original node: all clones are equal
@@ -37,12 +37,12 @@ provided methods instead.
 - **highlightActiveClones**, type: {boolean}, optional, default: *true*<br>
   Set 'fancytree-active-clone' class on active node and its peers if node has clones.
   (You will typically add some custom CSS, see 
-  [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html).
+  [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html).)
   
 - **highlightClones**, type: {boolean}, optional, default: *false*<br>
   Set 'fancytree-clone' class on any node that has at least one clone.
   (You will typically add some custom CSS, see 
-  [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html).
+  [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html).)
 
 
 #### Events

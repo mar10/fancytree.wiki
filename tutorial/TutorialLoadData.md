@@ -293,7 +293,7 @@ Example response in case of error:
  "faultDetails": "Sonething went wrong."
  }
 ```
-could be handles like this:
+could be handled like this:
 ```js
 postProcess: function(event, data) {
   var orgResponse = data.response;
