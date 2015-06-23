@@ -67,13 +67,17 @@ preselected nodes.
 
 ### Example
 
-In addition to jQuery, jQueryUI and Fancytree, include `jquery.cookie.js` and
-`jquery.fancytree.persist.js`:
+In addition to jQuery, jQueryUI and Fancytree, include 
+[js-cookie](https://github.com/js-cookie/js-cookie) 
+(or
+[jquery-cookie](https://github.com/carhartl/jquery-cookie)
+) and `jquery.fancytree.persist.js`:
 
 ```html
   <script src="//code.jquery.com/jquery-1.11.3.min.js" type="text/javascript"></script>
   <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js" type="text/javascript"></script>
-  <script src="js/jquery.cookie.js" type="text/javascript"></script>
+  <script src="//cdnjs.cloudflare.com/ajax/libs/js-cookie/2.0.1/js.cookie.min.js"></script>
+
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet" type="text/css">
   <script src="js/jquery.fancytree.js" type="text/javascript"></script>
   <script src="js/jquery.fancytree.persist.js" type="text/javascript"></script>

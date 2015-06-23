@@ -184,7 +184,17 @@ $("#tree").fancytree({
     dataType: "json"
   }),
   lazyLoad: function(event, data){
-    data.result = $.getJSON("ajax-sub2.json");
+    // Pass on a deferred promise from another method:
+//  data.result = $.getJSON("ajax-sub2.json");
+    // Immediately return a deferred and resolve it as soon as data is available:
+    var dfd = new $.Deferred();
+    data.result = dfd.promise();
+    window.setTimeout(function(){  // Simulate a slow ajax request
+      dfd.resolve([
+        { title: "node 1", lazy: true },
+        { title: "node 2", select: true }
+      ]);
+    }, 1500);
   },
   [...]
 });
