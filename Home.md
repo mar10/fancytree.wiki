@@ -51,18 +51,19 @@ There are several ways to get the latest Fancytree release:
 Currently we deliver
 ```
 fancytree/
-  demo/                                 Example browser
-  src/                                  Current development code ('nightly build')
-  dist/                                 Latest released version:
-    jquery.fancytree.js                   Core library (no extensions)
-    jquery.fancytree.min.js               Same as above, minified
-    jquery.fancytree-all.js               Library with most extensions (uncompressed)
-    jquery.fancytree-all.min.js           Library with most extensions, minified 
-                                          and with AMD support. This is what you 
-                                          would use for production 
-                                          (maybe removing unwanted extensions)
-    src/                                This folder contains all singe extensions
-    skin-NAME/                          CSS styles for the stock themes
+├─ demo/                                 Example browser
+├─ src/                                  Current development code ('nightly build')
+├─ test/                                 Unit tests and triage
+└─ dist/                                 Latest released version:
+   ├─ jquery.fancytree.js                  Core library (no extensions)
+   ├─ jquery.fancytree.min.js              Same as above, minified
+   ├─ jquery.fancytree-all.js              Library with most extensions (uncompressed)
+   ├─ jquery.fancytree-all.min.js          Library with most extensions, minified 
+   │                                         and with AMD support. This is what you 
+   │                                         would use for production 
+   │                                         (maybe removing unwanted extensions)
+   ├─ src/                                 This folder contains all single extensions
+   └─ skin-NAME/                           CSS styles for the stock theme NAME
 ```
 
 See [[HowtoContribute]] for details on how to install Fancytree for debugging and
