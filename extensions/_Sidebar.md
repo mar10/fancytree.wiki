@@ -1,12 +1,13 @@
 **Index**
 
 * [[Tutorial|Home]]
-* **Extension Details**
+* **Extensions**
   - [[Overview|ExtensionIndex]]
   - [[ext-clones|ExtClones]]
   - [[ext-dnd|ExtDnd]]
   - [[ext-edit|ExtEdit]]
   - [[ext-filter|ExtFilter]]
+  - [[ext-glyph|ExtGlyph]]
   - [[ext-persist|ExtPersist]]
   - [[ext-table|ExtTable]]
   - [[ext-wide|ExtWide]]

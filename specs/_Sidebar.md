@@ -1,7 +1,7 @@
 **Index**
 
 * [[Overview|Home]]
-* [[Extension Details|ExtensionIndex]]
+* [[Extensions|ExtensionIndex]]
 * [[RFCs|SpecIndex]]
   - [[SpecAria]] `*`
   - [[SpecExtensions]] `*`
