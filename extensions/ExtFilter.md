@@ -10,7 +10,13 @@ Allow to dimm or hide nodes based on a matching expression.
 #### Options
 
 - **autoApply**, type: {boolean}, default: true<br>
-  Re-apply filter on lazy loading.
+  Re-apply last filter if lazy data is loaded.
+
+- **counter**, type: {boolean}, default: true<br>
+  Show a badge with number of matching child nodes near parent icons.
+
+- **hideExpandedCounter**, type: {boolean}, default: true<br>
+  Hide counter badge, when parent is expanded.
 
 - **mode**, type: {'dimm' | 'hide'}, default: 'dimm'<br>
   Defines if unmatched nodes are grayed out or hidden.
@@ -55,6 +61,12 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.filte
 ```js
 $("#tree").fancytree({
   extensions: ["filter"],
+  filter: {
+    autoApply: true, // Re-apply last filter if lazy data is loaded
+    counter: true, // Show a badge with number of matching child nodes near parent icons
+    hideExpandedCounter: true, // Hide counter badge, when parent is expanded
+    mode: "hide"  // "dimm": Grayout unmatched nodes, "hide": remove unmatched nodes
+  },
   ...
 });
 // Case insensitive search for titles containing 'foo':
