@@ -15,8 +15,14 @@ Allow to dimm or hide nodes based on a matching expression.
 - **counter**, type: {boolean}, default: true<br>
   Show a badge with number of matching child nodes near parent icons.
 
+- **fuzzy**, type: {boolean}, default: false<br>
+  Match single characters in order, e.g. 'fb' will match 'FooBar'.
+
 - **hideExpandedCounter**, type: {boolean}, default: true<br>
   Hide counter badge, when parent is expanded.
+
+- **highlight**, type: {boolean}, default: true<br>
+  Highlight matches by wrapping inside <mark> tags.
 
 - **mode**, type: {'dimm' | 'hide'}, default: 'dimm'<br>
   Defines if unmatched nodes are grayed out or hidden.
