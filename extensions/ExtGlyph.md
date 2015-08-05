@@ -28,11 +28,14 @@ Use glyph fonts as instead of icon sprites.
 
 In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.glyph.js`.
 
+Then add the glyph css, like `bootstrap.min.css`, `font-awesome.min.css`, or similar.
+
 It is also important to use a Fancytree theme that is optimized for glyph icons 
 instead of gif sprites, for example `skin-awesome` or `skin-bootstrap`:
 
 ```html
   <link href="../src/skin-bootstrap/ui.fancytree.css" rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css">
 
   <script src="//code.jquery.com/jquery-1.11.3.min.js" type="text/javascript"></script>
   <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js" type="text/javascript"></script>
@@ -55,7 +58,7 @@ $("#tree").fancytree({
       expanderLazy: "glyphicon glyphicon-plus-sign",
       expanderOpen: "glyphicon glyphicon-minus-sign",
       // Default node icons.
-      // (Use tree.options.iconClass(node) callback to define custom icons based on node data)
+      // (Use tree.options.iconClass callback to define custom icons based on node data)
       doc: "glyphicon glyphicon-file",
       docOpen: "glyphicon glyphicon-file",
       folder: "glyphicon glyphicon-folder-close",
@@ -96,7 +99,7 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
     expanderLazy: "glyphicon glyphicon-plus-sign",
     expanderOpen: "glyphicon glyphicon-minus-sign",
     // Default node icons.
-    // (Use tree.options.iconClass(node) callback to define custom icons based on node data)
+    // (Use tree.options.iconClass callback to define custom icons based on node data)
     doc: "glyphicon glyphicon-file",
     docOpen: "glyphicon glyphicon-file",
     folder: "glyphicon glyphicon-folder-close",
@@ -127,7 +130,7 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
     expanderLazy: "fa fa-angle-right",
     expanderOpen: "fa fa-caret-down",
     // Default node icons.
-    // (Use tree.options.iconClass(node) callback to define custom icons based on node data)
+    // (Use tree.options.iconClass callback to define custom icons based on node data)
     doc: "fa fa-file-o",
     docOpen: "fa fa-file-o",
     folder: "fa fa-folder-o",
@@ -159,7 +162,7 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
     expanderOpen: "icon-caret-down",
     noExpander: "",
     // Default node icons.
-    // (Use tree.options.iconClass(node) callback to define custom icons based on node data)
+    // (Use tree.options.iconClass callback to define custom icons based on node data)
     doc: "icon-file-alt",
     docOpen: "icon-file-alt",
     folder: "icon-folder-close-alt",
@@ -171,4 +174,24 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
 
 # Recipes
 
-##### [Howto] ...
+##### [Howto] Define custom icons per node type
+
+Use the `iconClass` callback to define per-node custom icons:
+
+```js
+$("#tree").fancytree({
+  ...
+  iconClass: function(event, data){
+    if( data.node.isFolder() ) {
+      return "glyphicon glyphicon-book";
+    }
+  },
+```
+
+Another approach is to override the icon class directly with the node data:
+```json
+[
+  {"title": "Node 1", "key": "1", "iconclass": "glyphicon glyphicon-book" },
+  ...
+```
+
