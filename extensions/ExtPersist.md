@@ -2,17 +2,22 @@
 
   * Status: beta
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)
-  * [[SpecPersistence]](Discussion)
+  * [[Discussion|SpecPersistence]]
 
 
-Store and restore tree status using cookies:
+Store and restore tree status using local/session storage or cookies:
 
   * Store key of active and focused node as cookie.
   * Store key list of expanded and selected nodes as cookie.
   * Restore tree state from cookies when page is reloaded.
 
-**A note about selection persistence**
-Currently, the `overrideSource` option only considers nodes that have been 
+
+**Some notes about selection persistence**<br>
+We currently store only the key of selected *top* nodes using 
+`tree.getSelectedNodes(true)` and call `fixSelection3AfterClick()` for those
+nodes when they are restored.
+
+Also, the `overrideSource` option only considers nodes that have been 
 *selected* by the user and thus are persisted in the cookie.
 In this case, a node will be selected in the reloaded tree, even if the Ajax 
 response contains `selected: false`.<br>
@@ -35,8 +40,11 @@ preselected nodes.
   Options passed to [`$.cookie` plugin](https://github.com/carhartl/jquery-cookie)
   (only if cookies are used; see also 'store' option).
 
-- **expandLazy**, type: {object}, default: use a session cookie<br>
+- **expandLazy**, type: {boolean}, default: false<br>
   *true*: recursively expand and load lazy nodes.
+
+- **fireActivate**, type: {boolean}, default: true<br>
+  *false*: suppress `activate` event after active node was restored.
 
 - **overrideSource**, type: {boolean}, default: true<br>
   *true*: persisted information will be used, even if source data is set to 
@@ -44,8 +52,9 @@ preselected nodes.
   *false*: persisted information will only be used if source data is `undefined`.
 
 - **store**, type: {string}, default: 'auto'<br>
-  Storage type 'local': [localStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API), 'session': [sessionStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API), 'cookie': use 
-  [`$.cookie` plugin](https://github.com/carhartl/jquery-cookie).<br>
+  Storage type 'local': [localStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API),
+  'session': [sessionStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API), 
+  'cookie': use [js-cookie](https://github.com/js-cookie/js-cookie) (or [jquery-cookie](https://github.com/carhartl/jquery-cookie) ) plugin.<br>
   'auto': use sessionStorage if available, fallback to cookie.<br>
   Use 'local' (or 'cookie' with expiration settings) to store status over sessions.
 
@@ -55,7 +64,8 @@ preselected nodes.
 
 #### Events
 
-(n.a.)
+- **restore**<br>
+  Fired after tree status is restored.
 
 
 #### Methods
