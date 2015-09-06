@@ -31,20 +31,20 @@ $("#tree").fancytree({
   extensions: ["dnd"],
   dnd: {
     // Available options with their default:
-    autoExpandMS: 1000, // Expand nodes after n milliseconds of hovering.
-    draggable: null,    // Additional options passed to jQuery draggable
-    droppable: null,    // Additional options passed to jQuery droppable
+    autoExpandMS: 1000,   // Expand nodes after n milliseconds of hovering
+    draggable: null,      // Additional options passed to jQuery UI draggable
+    droppable: null,      // Additional options passed to jQuery UI droppable
     preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
     preventVoidMoves: true,      // Prevent dropping nodes 'before self', etc.
     focusOnClick: false,  // Focus, although draggable cancels mousedown event (#270)
     // Events that make tree nodes draggable
-    dragStart: null,    // Callback(sourceNode, data), return true, to enable dnd
-    dragStop: null,     // Callback(sourceNode, data)
+    dragStart: null,      // Callback(sourceNode, data), return true to enable dnd
+    dragStop: null,       // Callback(sourceNode, data)
     // Events that make tree nodes accept draggables
-    dragEnter: null,    // Callback(targetNode, data)
-    dragOver: null,     // Callback(targetNode, data)
-    dragDrop: null,     // Callback(targetNode, data)
-    dragLeave: null     // Callback(targetNode, data)
+    dragEnter: null,      // Callback(targetNode, data)
+    dragOver: null,       // Callback(targetNode, data)
+    dragDrop: null,       // Callback(targetNode, data)
+    dragLeave: null       // Callback(targetNode, data)
   },
   [...]
 });
@@ -86,6 +86,7 @@ $("#tree").fancytree({
       // This function MUST be defined to enable dragging for the tree.
       // Return false to cancel dragging of node.
 //    if( data.originalEvent.shiftKey ) ...          
+//    if( node.isFolder() ) { return false; }
       return true;
     },
     dragEnter: function(node, data) {
@@ -115,7 +116,7 @@ $("#tree").fancytree({
     },
     dragDrop: function(node, data) {
       // This function MUST be defined to enable dropping of items on the tree.
-      // hitMode is 'before', 'after', or 'over'.
+      // data.hitMode is 'before', 'after', or 'over'.
       // We could for example move the source to the new target:
       data.otherNode.moveTo(node, data.hitMode);
     }
@@ -127,8 +128,9 @@ $("#tree").fancytree({
 
 #### [Howto] Copy a node on drop
 
-When a node is copied from a the same tree, we should generate a new key, or let
-the tree generate one.
+This is accomplished by the `node.copyTo()` method.<br>
+When a node is copied from <i>the same</i> tree, we should define a new key, or let
+the tree generate one:
 ```js
   dragDrop: function(node, data) {
     newNode = data.otherNode.copyTo(node, data.hitMode, function(n){
@@ -140,7 +142,7 @@ the tree generate one.
 
 #### [Howto] Control scrolling inside the tree container while dragging
 
-By default, [jQuery Draggable](http://api.jqueryui.com/draggable/#option-scroll) 
+By default, [jQuery UI Draggable](http://api.jqueryui.com/draggable/#option-scroll) 
 options for auto scrolling are enabled for the tree:
 ```js
 scroll: true,
@@ -148,17 +150,29 @@ scrollSpeed: 7,
 scrollSensitivity: 10,
 ```
 
-Scrolling also requires that the Fancytree container has 'position: relative'.
-Starting with v2.1 this is added to common CSS:
+Scrolling also requires that the Fancytree container has `position: relative`
+and the draggable helper is a child of the scroll parent.<br>
+Therefore the draggable helper is appended to the tree container by default
+and this rule is part of common CSS:
 ```css
 ul.fancytree-container {
     position: relative;
 }
 ```
+The container should also be sized by a custom rule, for example:
+```css
+ul.fancytree-container {
+    height: 200px;
+}
+```
 
-While this may be handy when nodes should be dragged *inside one* large tree, 
-scrolling may be undesirable when nodes are dragged to outside targets.<br>
-In order to **prevent** scrolling inside the tree container, this can be turned 
+**Prevent Scrolling**
+
+While auto-scrolling may be handy when nodes should be dragged *inside one* 
+large tree, it may be undesirable when nodes should be dragged to *outside* 
+targets.
+
+In order to *prevent* scrolling inside the tree container, this can be turned 
 off for draggable and container:
 ```js
 $("#tree").fancytree({
@@ -166,7 +180,8 @@ $("#tree").fancytree({
   dnd: {
     ...
     draggable: { // modify default jQuery draggable options
-      scroll: false
+      scroll: false  // disable auto-scrolling
+      ...
     },
 ```
 
@@ -174,8 +189,21 @@ and custom CSS
 
 ```css
 ul.fancytree-container {
-    position: inherit;
+    position: inherit;  /* prevent clipping */
 }
+```
+
+**Note:** `position: inherit;` does not play well with the `wide` extension.<br>
+In this case try to move the helper element outside the container:
+```js
+$("#tree").fancytree({
+  ...  
+  dnd: {
+    ...
+    draggable: { // modify default jQuery draggable options
+      appendTo: "body",
+      ...
+    },
 ```
 
 
@@ -184,9 +212,9 @@ ul.fancytree-container {
 Dropping a node onto a lazy folder may not work as expected: The item that is 
 dragged will appear in that folder but it stops the node from performing the 
 ajax request.<br>
-This is 'works as designed': lazy folders only generate an ajax reques, if
-the `children` property is null or undefined in order to prevent lazy-loading a 
-second time.<br>
+This is 'works as designed': lazy folders only generate an ajax request if
+the `children` property is null or undefined (in order to prevent lazy-loading a 
+second time).<br>
 
 We could however expand the node *before* adding the dropped node:
 ```js
@@ -203,6 +231,8 @@ new node. Then reload the branch.)
 
 #### [Howto] Accept standard jQuery UI draggables as drop source
 
+Assuming we have a standard <a href="https://jqueryui.com/draggable/">jQuery UI draggable</a>
+element:
 ```html
 <p class="draggable">
   Draggable.
@@ -216,6 +246,7 @@ $(".draggable").draggable({
   revert: true, //"invalid",
   cursorAt: { top: -5, left: -5 },
   connectToFancytree: true,   // let Fancytree accept drag events
+  ...
 });
 ```
 
@@ -245,7 +276,8 @@ $("#tree").fancytree({
 
 #### [Howto] Accept Fancytree nodes as source for a standard droppable
 
-Assuming we have a stabdard droppable
+Assuming we have a standard <a href="https://jqueryui.com/droppable/">jQuery UI droppable</a>
+element:
 ```html
 <p class="droppable">
   Droppable.
@@ -265,27 +297,31 @@ $("#tree").fancytree({
   }
 });
 ```
+**Notes:** See also <<a href="">[Howto] Control scrolling inside the tree container while dragging</a>
+
 Nodes can be dropped to the standard droppables, and we can access the original
-source node like so::
+source node like so:
 
 ```js
 $(".droppable").droppable({
   drop: function(event, ui){
     var sourceNode = $(ui.helper).data("ftSourceNode");
     alert("Dropped source node " + sourceNode);
-  }
+  },
+  ...
 });
 ```
 
 
-##### [Howto] Prevent ext-dnd to suppress mouse clicks
+#### [Howto] Prevent ext-dnd to suppress mouse clicks
 
-Fancytree uses tthe standard [jQuery UI draggable](http://jqueryui.com/draggable/)
-plugin to implement drag'n'drop. `draggable`` however prevents mouse clicks from
-setting the focus (so you can drag an object without activating it).
+Fancytree uses the standard [jQuery UI draggable](http://jqueryui.com/draggable/)
+plugin to implement drag'n'drop.
+However `draggable` prevents mouse clicks from setting the focus (probably 
+because this allows to drag an object without activating it).
 
 In combination with keyboard navigation, this can prevent setting the focus
-to the tree container, so that keyboard input is not delivered to the tree.<br>
+to the tree container, so that keyboard input events are not dispatched to the tree.<br>
 Use the `dnd.focusOnClick: true` option in this case:
 
 ```js
@@ -299,7 +335,7 @@ $("#tree").fancytree({
 ```
 
 
-##### [Howto] Modify the draggable helper, helper parent, and others
+#### [Howto] Modify the draggable helper, helper parent, and others
 
 The dnd extension allows to pass options to the standard 
 [jQuery UI draggable](http://jqueryui.com/draggable/) plugin.
@@ -331,3 +367,15 @@ $("#tree").fancytree({
   [...]
 });
 ```
+
+
+#### [Howto] Implement copy/move modifier keys
+
+TODO:
+([example](http://wwwendt.de/tech/fancytree/demo/sample-multi-dnd.html))
+
+
+#### [Howto] Implement multi-node drag'n'drop
+
+TODO:
+([example](http://wwwendt.de/tech/fancytree/demo/sample-multi-dnd.html))
