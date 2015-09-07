@@ -37,9 +37,11 @@ $("#tree").fancytree({
     preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
     preventVoidMoves: true,      // Prevent dropping nodes 'before self', etc.
     focusOnClick: false,  // Focus, although draggable cancels mousedown event (#270)
+
     // Events that make tree nodes draggable
     dragStart: null,      // Callback(sourceNode, data), return true to enable dnd
     dragStop: null,       // Callback(sourceNode, data)
+    
     // Events that make tree nodes accept draggables
     dragEnter: null,      // Callback(targetNode, data)
     dragOver: null,       // Callback(targetNode, data)
@@ -78,10 +80,12 @@ $("#tree").fancytree({
     draggable: { // modify default jQuery draggable options
       zIndex: 1000,
       scroll: false,
+      containment: "parent",
       revert: "invalid"
     },
-    preventVoidMoves: true, // Prevent dropping nodes 'before self', etc.
     preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
+    preventVoidMoves: true, // Prevent dropping nodes 'before self', etc.
+
     dragStart: function(node, data) {
       // This function MUST be defined to enable dragging for the tree.
       // Return false to cancel dragging of node.
@@ -371,11 +375,17 @@ $("#tree").fancytree({
 
 #### [Howto] Implement copy/move modifier keys
 
+There is no built-in 'useModifiers' option, because the potential use cases are too
+diverse. But we can implement the desired behavior using callbacks.
+
 TODO:
 ([example](http://wwwendt.de/tech/fancytree/demo/sample-multi-dnd.html))
 
 
 #### [Howto] Implement multi-node drag'n'drop
+
+There is no built-in 'multiDnd' option, because the potential use cases are too
+diverse. But we can implement the desired behavior using callbacks.
 
 TODO:
 ([example](http://wwwendt.de/tech/fancytree/demo/sample-multi-dnd.html))
