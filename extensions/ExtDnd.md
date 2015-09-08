@@ -34,13 +34,16 @@ $("#tree").fancytree({
     autoExpandMS: 1000,   // Expand nodes after n milliseconds of hovering
     draggable: null,      // Additional options passed to jQuery UI draggable
     droppable: null,      // Additional options passed to jQuery UI droppable
+    focusOnClick: false,  // Focus, although draggable cancels mousedown event (#270)
     preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
     preventVoidMoves: true,      // Prevent dropping nodes 'before self', etc.
-    focusOnClick: false,  // Focus, although draggable cancels mousedown event (#270)
+    smartRevert: true,    // set draggable.revert = true if drop was rejected
 
     // Events that make tree nodes draggable
     dragStart: null,      // Callback(sourceNode, data), return true to enable dnd
     dragStop: null,       // Callback(sourceNode, data)
+    initHelper: null,     // Callback(sourceNode, data)
+    updateHelper: null,   // Callback(sourceNode, data)
     
     // Events that make tree nodes accept draggables
     dragEnter: null,      // Callback(targetNode, data)
@@ -378,8 +381,7 @@ $("#tree").fancytree({
 There is no built-in 'useModifiers' option, because the potential use cases are too
 diverse. But we can implement the desired behavior using callbacks.
 
-TODO:
-([example](http://wwwendt.de/tech/fancytree/demo/sample-multi-dnd.html))
+[See the example](http://wwwendt.de/tech/fancytree/demo/#sample-multi-dnd.html)
 
 
 #### [Howto] Implement multi-node drag'n'drop
@@ -387,5 +389,4 @@ TODO:
 There is no built-in 'multiDnd' option, because the potential use cases are too
 diverse. But we can implement the desired behavior using callbacks.
 
-TODO:
-([example](http://wwwendt.de/tech/fancytree/demo/sample-multi-dnd.html))
+[See the example](http://wwwendt.de/tech/fancytree/demo/#sample-multi-dnd.html)
