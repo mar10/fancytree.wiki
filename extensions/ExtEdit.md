@@ -113,6 +113,16 @@ $("#tree").fancytree({
 });
 ```
 
+New nodes can be created in edit mode like this.
+Hitting <kbd>Esc</kbd> would cancel and <kbd>Enter</kbd> will accept:
+
+```js
+node.editCreateNode("after", {
+  title: "Node title",
+  folder: true
+});
+```
+
 
 # Recipes
 
