@@ -24,8 +24,8 @@ depending on node types or attributes.
   1. Define icons based on initialization data<br>
      The node initialization data `icon: "customIcon1"` is evaluated:<br>
      If the icon definition contains a '.' or '/' character, it is considered
-     to be an image URL and will result in an `&lt;img src='...'>` tag.<br>
-     Otherwise (recommended), a `&lt;span class='fancytree-custom-icon customIcon1'/>`
+     to be an image URL and will result in an <code>&lt;img src='...'></code> tag.<br>
+     Otherwise (recommended), a <code>&lt;span class='fancytree-custom-icon customIcon1'/></code>
      tag is created. We need to add some custom CSS to assign an image:
      ```css
      span.fancytree-custom-icon.customIcon1 {
