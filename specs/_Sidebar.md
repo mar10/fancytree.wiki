@@ -9,6 +9,7 @@
   - [[SpecFocus]] `*`
   - [[SpecKeyboard]] `*`
   - [[SpecMarkup]] `*`
+  - [[SpecPaging]] `*`
   - [[SpecPersistence]] `*`
   - [[SpecSelect]] `*`
 * [API Reference ^](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
