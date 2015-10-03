@@ -2,7 +2,7 @@
 
 See also the [online sample](http://wwwendt.de/tech/fancytree/demo/sample-theming.html).
 
-**Preview / Proposal for v2.13 **
+**Preview / Proposal for v2.13**
 
 # Recipes
 
@@ -24,8 +24,8 @@ depending on node types or attributes.
   1. Define icons based on initialization data<br>
      The node initialization data `icon: "customIcon1"` is evaluated:<br>
      If the icon definition contains a '.' or '/' character, it is considered
-     to be an image URL and will result in an &lt;img src='...'> tag.<br>
-     Otherwise (recommended), a &lt;span class='fancytree-custom-icon customIcon1'/>
+     to be an image URL and will result in an `&lt;img src='...'>` tag.<br>
+     Otherwise (recommended), a `&lt;span class='fancytree-custom-icon customIcon1'/>`
      tag is created. We need to add some custom CSS to assign an image:
      ```css
      span.fancytree-custom-icon.customIcon1 {
@@ -54,28 +54,20 @@ depending on node types or attributes.
   1. Customize node style depending on `extraClasses`<br>
     This is yet another option, as explained below.
 
-  * render
-  * `icon` node option
-    http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData
-  * `iconclass` node option (small caps)
-    http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData
-
-  * `icons` tree option
-    http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeOptions
-  * `imagePath` tree option
-    http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeOptions
-  * `iconClass` tree callback
-    http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeOptions
-
-
 
 ### [Howto] Customize node style depending on `extraClasses`
 
-```js
-node.extraClasses = "custom1";
-// node.icon = "customDoc1.gif";
-node.renderTitle();
+The `extraClasses` option adds classes to the node markup:
+
+```html
+<span class="fancytree-node custom1">
+  <span class="fancytree-expander"></span>
+  <span class="fancytree-icon"></span>
+  <span class="fancytree-title">Node 1</span>
+</span>
 ```
+
+CSS rules can be added to modify style:
 
 ```css
 span.fancytree-node.custom1 > span.fancytree-title {
@@ -83,9 +75,16 @@ span.fancytree-node.custom1 > span.fancytree-title {
 	font-family: "Audiowide";
 }
 span.fancytree-node.custom1 > span.fancytree-icon {
-	background-image: url("skin-custom/customDoc2.gif");
 	background-position: 0 0;
+  background-image: url("customDoc2.gif");
 }
+```
+
+This can also be done using the API:
+
+```js
+node.extraClasses = "custom1";
+node.renderTitle();
 ```
 
 

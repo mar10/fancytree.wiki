@@ -108,8 +108,8 @@ affecting the structure.
 
 First of all: **do we need this feature?**<br>
 Displaying a flat list of 10.000+ nodes is questionable usability and may not 
-necessarily needs to be a thing that a tree control is optimized for, since hierarchy could be
-used instead.<br>
+necessarily be a thing that a tree control is optimized for, since hierarchy 
+could be used instead.<br>
 Also existing grid controls may already handle this better.
 
 Also:
