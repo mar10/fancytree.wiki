@@ -303,10 +303,10 @@ The standard distribution already contains some extra functionality:
 
 1. **Childcounter Extension**<br>
   Add counter badge to parent nodes.<br>
-  **Status**: *experimental / not fit for production*,
+  **Status**: *beta*,
   **Details**: *n.a.*,
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html),<br>
-  **Deployment**: *jquery.fancytree.childcounter.js*<br>
+  **Deployment**: *jquery.fancytree.childcounter.js and part of jquery.fancytree-all.js*<br>
   (This is mainly provided as a demo. see also the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) 
   for an introduction to writing extension modules.)
   
