@@ -36,7 +36,9 @@ If you like to contribute, you can do this in many ways:
   - What output do you see in the browser's debug console?
   - Create a test case.  
     E.g. attach an [html file that reproduces the problem](https://github.com/mar10/fancytree/tree/master/test/triage), 
-    post a link to a sample page, or upload a sample on http://jsfiddle.net/ 
+    post a link to a sample page, or upload a sample on 
+    [jsFiddle](http://jsfiddle.net/mar10/KcxRd/) or 
+    [Plunker](http://plnkr.co/edit/8sdy3r?p=preview)
   - Maybe attach a patch file or describe a potential fix?
 - If it's a **feature request**:  
   - What are you trying to accomplish? 
