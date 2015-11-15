@@ -10,7 +10,8 @@
   * Persistence of expansion, selection and active state
   * Inline editing
   * Themable (comes with WinXP, Win7, Win8, OS X Lion, and Glyph samples)
-  * The tree behaves like a single form control, i.e. it is 'tabbable' ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
+  * The tree behaves like a single form control, i.e. it is 'tabbable' 
+    ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
   * Rich object oriented API
   * Extensible modular design
   * and more ...
@@ -26,7 +27,16 @@ going on.
 
 ### Getting Started
 
-Required minimum versions are jQuery 1.7+ and jQuery UI 1.8.6+
+Requirements:
+
+  * jQuery 1.7+ (1.11+ recommended)
+  * jQuery UI 1.8.6+ (1.11+ recommended)<br>
+    If a [custom download](https://jqueryui.com/download/) is used, 
+    at least the follwing components should be included:<br>
+    'UI Core',<br>
+    'Effects': 'Effects Core', 'Blind Effect'<br>
+    The dnd extension also requires 'Interactions': 'Draggable', 'Droppable'
+
 
 There are several ways to get the latest Fancytree release:
 
@@ -62,8 +72,10 @@ fancytree/
    │                                         and with AMD support. This is what you 
    │                                         would use for production 
    │                                         (maybe removing unwanted extensions)
+   ├─ skin-common.less                     Shared CSS, used by stock themes
    ├─ src/                                 This folder contains all single extensions
-   └─ skin-NAME/                           CSS styles for the stock theme NAME
+   ├─ skin-NAME/                           CSS styles for the stock theme NAME
+   └─ skin-custom-1/                       Starting point for a custom theme
 ```
 
 See [[HowtoContribute]] for details on how to install Fancytree for debugging and

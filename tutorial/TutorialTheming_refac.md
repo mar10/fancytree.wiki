@@ -12,30 +12,38 @@ See also the [online sample](http://wwwendt.de/tech/fancytree/demo/sample-themin
 `iconclass` have been deprecated since v2.13.
 
 There are multiple ways to customize the standard icons or display icons 
-depending on node types or attributes.
+depending on node types or attributes:
  
-  1. If you want to change the overall look and feel, consider creating a new
-     theme as described below.
+  1. In order to change the overall look and feel, a new theme could be created 
+     as described below.
 
   1. Hide icons altogether<br>
      The tree option `icon: false` will hide all icons (except for nodes that
-     have the explicitly set the *node* option `icon: true`).
+     have explicitly set the *node* option `icon: true`).
 
   1. Define icons based on initialization data<br>
-     The node initialization data `icon: "customIcon1"` is evaluated:<br>
+     The node initialization data `icon: "icon_path_or_class"` is evaluated:<br>
      If the icon definition contains a '.' or '/' character, it is considered
      to be an image URL and will result in an <code>&lt;img src='...'></code> tag.<br>
-     Otherwise (recommended), a <code>&lt;span class='fancytree-custom-icon customIcon1'/></code>
-     tag is created. We need to add some custom CSS to assign an image:
+     Otherwise a class name is assumed and added to the markup. Also the `fancytree-icon`
+     class name is replaced with `fancytree-custom-icon`:
+     ```html
+      <span class="fancytree-node custom1">
+        <span class="fancytree-expander"></span>
+        <span class="fancytree-custom-icon myCustomClass"></span>
+        <span class="fancytree-title">Node 1</span>
+      </span>
+     ```
+     We need to add some custom CSS to assign an image:
      ```css
-     span.fancytree-custom-icon.customIcon1 {
+     span.fancytree-custom-icon.myCustomClass {
        background-image: url("customDoc.png");
      }
      ```
 
   1. Define icons at runtime using the API<br>
      ```js
-     node.icon = "customIcon1";
+     node.icon = "icon_path_or_class";
      node.renderTitle();
      ```
 
@@ -66,17 +74,18 @@ The `extraClasses` option adds classes to the node markup:
   <span class="fancytree-title">Node 1</span>
 </span>
 ```
-
-CSS rules can be added to modify style:
+Note that in contrast to the `icon` option, the custom class is added 
+to the surrounding node-span. This may be preferred if we want to modify title
+appearance as well:
 
 ```css
+span.fancytree-node.custom1 > span.fancytree-icon {
+  background-position: 0 0;
+  background-image: url("customDoc2.gif");
+}
 span.fancytree-node.custom1 > span.fancytree-title {
 	color: maroon;
 	font-family: "Audiowide";
-}
-span.fancytree-node.custom1 > span.fancytree-icon {
-	background-position: 0 0;
-  background-image: url("customDoc2.gif");
 }
 ```
 

@@ -59,12 +59,6 @@ node = $("#tree").fancytree("getActiveNode");
 // Use the API
 node.setTitle("New title");
 ```
-```js
-// Get a FancytreeNode instance
-node = $("#tree").fancytree("getActiveNode");
-// Use the API
-node.setTitle("New title");
-```
 
 ```js
 $("#tree").fancytree({
