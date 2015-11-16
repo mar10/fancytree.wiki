@@ -6,6 +6,9 @@
 
 Allow to dimm or hide nodes based on a matching expression.
 
+**Note:** This plugin might not work as expected if the node titles contain
+HTML markup.
+
 
 #### Options
 
