@@ -66,16 +66,16 @@ depending on node types or attributes:
 ### [Howto] Customize icons using `options.icon` and `node.icon`
 
 If `opts.icon` is a callback function, it will be called like `icon(event, data)`.
-If the returned value is a boolean or string, this value will be used.
-Otherwise, if `node.icon` is a boolean or string, this value will be used.
-Otherwise, if `tree.options.icon` is a boolean or string, this value will be used.
+If the returned value is a boolean or string, this value will be used.<br>
+Otherwise, if `node.icon` is a boolean or string, this value will be used.<br>
+Otherwise, if `tree.options.icon` is a boolean or string, this value will be used.<br>
 Oterhwise show the standard icon as defined by the theme and depends on the type 
 (document/folder) and status (expanded/collapsed).
 
-A boolean value can be used to show / hide an icon.
+A boolean value can be used to show / hide an icon.<br>
 A string value like `icon: "icon_path_or_class"` is evaluated like this:<br>
 If the icon definition contains a '.' or '/' character, it is considered
-to be an image URL and will result in an <code>&lt;img src='...'></code> tag.<br>
+to be an image URL and will result in an <code>&lt;img src='...'></code> tag:<br>
 ```html
 <span class="fancytree-node">
   <span class="fancytree-expander"></span>
