@@ -16,6 +16,10 @@ Options of the *ext-table* extension:
 - **checkboxColumnIdx**, type: {integer}, default: *null*  
   Render the checkboxes into the 1st column.
 
+- <del>**customStatus**</del>, type: {boolean}, default: *false*
+  true: generate renderColumns events for status nodes
+  **Deprecated!** Use the global tree event `renderStatusColumns` instead
+
 - **indentation**, type: {integer}, default: 16  
   Indent every node level by 16px.
 
@@ -34,6 +38,16 @@ Options of the *ext-gridnav* extension:
 #### Events
 
 - **renderColumns**
+  Render table columns for this node's &lt;tr>.
+  Note that the columns defined by `nodeColumnIdx` and  `checkboxColumnIdx` 
+  are already handled by default.
+  See examples below.
+
+- **renderStatusColumns**
+  Custom rendering for status nodes (i.e. 'errors', 'loading...', etc.)
+  If this option is set to *true* instead of a callback, `renderColumns` is 
+  called, even for status nodes.
+  @since v2.15
 
 
 #### Methods
@@ -55,7 +69,7 @@ and optionally `jquery.fancytree.gridnav.js`:
   <script src="js/jquery.fancytree.table.js" type="text/javascript"></script>
 ```
 
-we also define an empty table with its headers
+we also define an empty table with its headers:
 
 ```html
 <table id="tree">
@@ -85,7 +99,6 @@ $("#tree").fancytree({
 	extensions: ["table", "gridnav"],
 	table: {
 		checkboxColumnIdx: null, // render the checkboxes into the this column index (default: nodeColumnIdx)
-		customStatus: false,	 // true: generate renderColumns events for status nodes
 		indentation: 16,         // indent every node level by 16px
 		nodeColumnIdx: 0         // render node expander, icon, and title to this column (default: #0)
 	},
@@ -94,6 +107,7 @@ $("#tree").fancytree({
 		handleCursorKeys: true   // Allow UP/DOWN in inputs to move to prev/next node
 	},
 
+//	renderStatusColumns: false,	 // true: generate renderColumns events for status nodes
 	renderColumns: function(event, data) {
 		var node = data.node,
 			$tdList = $(node.tr).find(">td");
@@ -120,6 +134,41 @@ $("#tree").fancytree({
 	}
 });
 ```
+
+**TIP:** Columns can be styled using CSS rules like this:
+```css
+#tree >thead th:nth-child(1),
+#tree >tbody td:nth-child(1) {
+	text-align: right;
+}
+```
+
+Sometimes we need to add class names or attributes to cells of every row, for 
+example to add responsive support with bootstrap.
+This may be done in the `renderColumns` callback:
+```js
+renderColumns: function(event, data) {
+	...
+	$tdList.eq(2)
+		.text(node.data.description)
+		.addClass("hidden-xs hidden-sm");
+}
+```
+However a more performant approach is to define this as part of a row template
+in the HTML markup:
+```html
+<table id="tree">
+	<thead>
+		<tr> <th>Key</th> <th>Title</th> <th class="hidden-xs hidden-sm">Details</th></tr>
+	</thead>
+	<tbody>
+		<tr> <td /> <td /> <td class="hidden-xs hidden-sm" /> </tr>
+	</tbody>
+</table>
+```
+
+TODO: describe how to customize status nodes, e.g. use colspan to render 
+accross columns, etc.
 
 
 # Recipes
@@ -153,3 +202,12 @@ $("#tree").fancytree({
 	...
 ```
 
+
+##### [Howto] Add columns
+
+TODO: describe `tree.columnIndex`, `tree.rowFragment` etc.
+
+
+##### [Howto] Implement paging
+
+TODO: describe `addPagingNode()` etc.
