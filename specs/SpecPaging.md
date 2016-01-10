@@ -110,7 +110,7 @@ First of all: **do we need this feature?**<br>
 Displaying a flat list of 10.000+ nodes is questionable usability and may not 
 necessarily be a thing that a tree control is optimized for, since hierarchy 
 could be used instead.<br>
-Also existing grid controls may already handle this better.
+Existing grid controls may already handle this better.
 
 Also:
 
@@ -134,4 +134,42 @@ None yet, but open to disussion or reference implementations.
 
 ## Current Specification
 
-None yet, but open to disussion or reference implementations.
+'Paging' nodes are status nodes of type 'paging' and can serve as a placeholder 
+for missing data.
+Typically we add some additional information that we can use later to load the 
+missing nodes.
+
+```js
+[
+  {title: "Item 1", key: "node1"},
+  {title: "Folder 2", folder: true, expanded: true, key: "node2"},
+  {title: "Lazy error", key: "node3", lazy: true},
+  {title: "Lazy empty", key: "node4", lazy: true},
+  {title: "Lazy paging", key: "node5", lazy: true},
+  {title: "More...", statusNodeType: "paging", icon: false, url: "get_children?parent=4321&start=5&count=10"}
+]
+```
+
+It is also possible to create paging nodes using the API, for example in the 
+`loadChildren` event:
+
+```js
+  data.node.addPagingNode({
+    title: "More...",
+    url: "get_children?parent=4321&start=5&count=10"
+  });
+```
+
+*Paging nodes* generate special events instead of plain `activate`. 
+A common implementation would issue a load request and replace the 
+'More...' entry with the result:
+
+```js
+$("#tree").fancytree({
+  ...
+  clickPaging: function(event, data) {
+    data.node.replaceWith({url: data.node.data.url}).done(function(){
+      // The paging node was replaced with the next bunch of entries.
+    });
+  }
+```
