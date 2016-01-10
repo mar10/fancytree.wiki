@@ -63,7 +63,7 @@ $("#tree").fancytree({
       docOpen: "glyphicon glyphicon-file",
       folder: "glyphicon glyphicon-folder-close",
       folderOpen: "glyphicon glyphicon-folder-open",
-      loading: "glyphicon glyphicon-refresh"
+      loading: "glyphicon glyphicon-refresh glyphicon-spin"
     }
   },
   ...
@@ -104,7 +104,7 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
     docOpen: "glyphicon glyphicon-file",
     folder: "glyphicon glyphicon-folder-close",
     folderOpen: "glyphicon glyphicon-folder-open",
-    loading: "glyphicon glyphicon-refresh"
+    loading: "glyphicon glyphicon-refresh glyphicon-spin"
   }
 ```
 
