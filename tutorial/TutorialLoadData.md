@@ -200,7 +200,7 @@ $("#tree").fancytree({
 });
 ```
 
-Promises are also a general way to pass results that are asynchronuosly created.
+Promises are also a general way to pass results that are asynchronously created.
 Have a look at <a href='http://api.jquery.com/category/deferred-object/'>the documentation</a>.
 
 **Note:** Also [ECMAScript 6 Promises](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise) are accepted.
