@@ -25,7 +25,9 @@ HTML markup.
   Hide counter badge, when parent is expanded.
 
 - **highlight**, type: {boolean}, default: true<br>
-  Highlight matches by wrapping inside <mark> tags.
+  Highlight matches by wrapping inside <mark> tags.<br>
+  Note that this only works if *filter* is passed as a string, but not when a
+  custom matcher callback is used.
 
 - **mode**, type: {'dimm' | 'hide'}, default: 'dimm'<br>
   Defines if unmatched nodes are grayed out or hidden.
@@ -60,7 +62,7 @@ HTML markup.
 In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.filter.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-1.11.3.min.js" type="text/javascript"></script>
+  <script src="//code.jquery.com/jquery-1.12.0.min.js" type="text/javascript"></script>
   <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js" type="text/javascript"></script>
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet" type="text/css">
   <script src="js/jquery.fancytree.js" type="text/javascript"></script>
@@ -110,4 +112,18 @@ $("#tree").fancytree("getTree").filterBranches(function(node) {
 
 # Recipes
 
-##### [Howto] ...
+##### [Howto] Highlight matches for custom filters
+
+Automatic highlighting only works for string arguments.
+If a custom matcher callback is used, Fancytree cannot figure out what part 
+caused a match, but we can set 'node.titleWithHighlight' explicitly to a string 
+that contains `<mark>` tags:
+
+```js
+tree.filterNodes(function(node) {
+  if( rex.test(node.title) ) {
+    node.titleWithHighlight = "<mark>" + node.title + "</mark>";
+    return true;
+  }
+}
+});

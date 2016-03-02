@@ -66,6 +66,13 @@ depending on node types or attributes:
 ### [Howto] Customize icons using `options.icon` and `node.icon`
 
 If `opts.icon` is a callback function, it will be called like `icon(event, data)`.
+For example
+```js
+icon: function(event, data) {
+  if( data.node.isFolder() ) { return "myCustomClass"; }
+},
+```
+
 If the returned value is a boolean or string, this value will be used.<br>
 Otherwise, if `node.icon` is a boolean or string, this value will be used.<br>
 Otherwise, if `tree.options.icon` is a boolean or string, this value will be used.<br>
