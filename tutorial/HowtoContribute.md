@@ -19,13 +19,13 @@ If you like to contribute, you can do this in many ways:
 
 ### Report Issues
 
-- Note: the issue tracker is for bugs and feature requests. Please use 
-  [the Q&A forum](https://groups.google.com/forum/#!forum/fancytree) or 
+- The issue tracker is for bugs and feature requests.<br>
+  Please use [the Q&A forum](https://groups.google.com/forum/#!forum/fancytree) or
   [Stackoverflow](http://stackoverflow.com/questions/tagged/fancytree) 
   if you have questions.
 - Please make sure that there is not already an existing issue for this problem/request.  
   Use the search function to find out.  
-  If you have additional information, add a comment.
+  If you have additional information, add a comment there.
 - If it's a **bug report**:  
   *Please help us to help you.*
   - Carefully describe the required steps to reproduce the failure.
@@ -67,7 +67,7 @@ If you like to contribute, you can do this in many ways:
   1. Push to the branch (`git push origin my-new-feature`).
   1. Create a new Pull Request.
 - The **style guide** is basically <http://contribute.jquery.org/style-guide/js/>  
-  Try to stick to the current code style.
+  Stick to the current code style.
 - **Test** the code. Add unit tests when possible.
 - Does your change break any demos? Should new demos be added?  
   What about the documentation: should it be updated?

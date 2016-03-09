@@ -37,7 +37,7 @@ instead of gif sprites, for example `skin-awesome` or `skin-bootstrap`:
   <link href="../src/skin-bootstrap/ui.fancytree.css" rel="stylesheet" type="text/css">
   <link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css">
 
-  <script src="//code.jquery.com/jquery-1.12.0.min.js" type="text/javascript"></script>
+  <script src="//code.jquery.com/jquery-1.12.1.min.js" type="text/javascript"></script>
   <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js" type="text/javascript"></script>
   <script src="js/jquery.fancytree.js" type="text/javascript"></script>
   <script src="js/jquery.fancytree.glyph.js" type="text/javascript"></script>
@@ -75,7 +75,7 @@ The bootstrap theme also plays well with the `ext-wide` extension.
 
 ### Example glyph mappings:
 
-##### Bootstap
+##### Bootstap 3
 
 Include the glyph css, use the `skin-bootstrap` theme, and define the icon mapping:
 

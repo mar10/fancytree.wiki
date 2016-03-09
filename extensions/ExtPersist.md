@@ -84,7 +84,7 @@ In addition to jQuery, jQueryUI and Fancytree, include
 ) and `jquery.fancytree.persist.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-1.12.0.min.js" type="text/javascript"></script>
+  <script src="//code.jquery.com/jquery-1.12.1.min.js" type="text/javascript"></script>
   <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js" type="text/javascript"></script>
   <script src="//cdnjs.cloudflare.com/ajax/libs/js-cookie/2.0.1/js.cookie.min.js"></script>
 

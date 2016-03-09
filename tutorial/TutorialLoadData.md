@@ -107,10 +107,8 @@ See also '[Howto] Handle custom data formats' below.
 
 #### Read data from HTML markup
 
-Note that this will be parsed and converted to the internal data format,
-so it is not the most efficient way to pass data.
-If Javascript is not available however, the UL markup will still be visible
-to the user.
+*Note that the markup will be parsed and converted to the internal data format,
+so this is a rather inefficient way to pass data.*
 
 ```js
 $("#tree").fancytree();
@@ -152,7 +150,7 @@ will create `node.data.foo = "bar"`, `node.data.like = 42`.
 Note that special attributes will change the node status instead:
 one node will be selected, the other expanded.
 
-A special syntax allows to set `node.data.href` and `node.data.target` while
+A special syntax allows to set `node.data.href` and `node.data.target`
 using a HTML markup that is functional even when JavaScript is not available:
 ```html
 <div id="tree">
@@ -210,7 +208,7 @@ Have a look at <a href='http://api.jquery.com/category/deferred-object/'>the doc
 
 `source` may be callback that returns one of the above data formats.
 ```js
-  source: function(){
+  source: function(event, data){
     return [{title: "node1", ...}, ...];
   }
 ```
@@ -231,7 +229,7 @@ $("#tree").fancytree({
     {title: "Child 1", key: "1", lazy: true},
     {title: "Folder 2", key: "2", folder: true, lazy: true}
   ],
-  // Called when a lazy node is expanded for the first time
+  // Called when a lazy node is expanded for the first time:
   lazyLoad: function(event, data){
       var node = data.node;
       // Load child nodes via ajax GET /getTreeData?mode=children&parent=1234
@@ -245,11 +243,11 @@ $("#tree").fancytree({
 });
 ```
 
-The data format for lazy loading is similar to that of the source option.
+The data format for lazy loading is similar to that of the `source` option.
 
 If `node.lazy` is true and `node.children` is `null` or undefined, the `lazyLoad`
 event is triggered, when this node is expanded.
-Note that a handler can return an empty array (`[]`) in order to mark the node
+Note that a handler can return an empty array (`[]`) to mark the node
 as 'no children available'. It then becomes a standard end-node which is no
 longer expandable.
 
@@ -274,13 +272,15 @@ The `postProcess` callback allows to modify node data before it is added to the
 tree.
 `data.response` contains a reference to original data as returned by the ajax request.
 It may be modified in-place:
+
 ```js
 postProcess: function(event, data) {
   // assuming the ajax response contains a list of child nodes:
   data.response[0].title += " - hello from postProcess";
 }
 ```
-It is also possible to create a new response object that will be used instead.
+
+It is also possible to create a new response object that will be used instead:
 ```js
 postProcess: function(event, data) {
   data.result = [{title: "Node created by postProcess"}];
@@ -288,22 +288,26 @@ postProcess: function(event, data) {
 ```
 
 A typical usecase would be to handle ajax return formats that wrap the node data
-in order to pass additional fault information.
-Example response:
-```
+in order to pass additional success/fault information:
+
+```json
 { "status": "ok",
   "result": [ (... list of child nodes...) ] 
   }
 ```
-Example response in case of error:
+
+Example response in case of an error:
+
 ```json
-{"status": "error",
- "faultMsg": "Bad luck :-/",
- "faultCode": 17,
- "faultDetails": "Sonething went wrong."
- }
+{ "status": "error",
+  "faultMsg": "Bad luck :-/",
+  "faultCode": 17,
+  "faultDetails": "Sonething went wrong."
+  }
 ```
+
 could be handled like this:
+
 ```js
 postProcess: function(event, data) {
   var orgResponse = data.response;
