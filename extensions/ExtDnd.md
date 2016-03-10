@@ -47,6 +47,7 @@ $("#tree").fancytree({
     
     // Events that make tree nodes accept draggables
     dragEnter: null,      // Callback(targetNode, data)
+    dragExpand: null,     // Callback(targetNode, data), return false to prevent autoExpand
     dragOver: null,       // Callback(targetNode, data)
     dragDrop: null,       // Callback(targetNode, data)
     dragLeave: null       // Callback(targetNode, data)
@@ -114,6 +115,9 @@ $("#tree").fancytree({
 //    return ["before", "after"];
       // Accept everything:
       return true;
+    },
+    dragExpand: function(node, data) {
+      // return false to prevent auto-expanding parents on hover
     },
     dragOver: function(node, data) {
     },

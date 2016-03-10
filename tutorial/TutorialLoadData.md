@@ -302,7 +302,7 @@ Example response in case of an error:
 { "status": "error",
   "faultMsg": "Bad luck :-/",
   "faultCode": 17,
-  "faultDetails": "Sonething went wrong."
+  "faultDetails": "Something went wrong."
   }
 ```
 
