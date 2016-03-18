@@ -57,13 +57,14 @@ $("#tree").fancytree({
       expanderClosed: "glyphicon glyphicon-plus-sign",
       expanderLazy: "glyphicon glyphicon-plus-sign",
       expanderOpen: "glyphicon glyphicon-minus-sign",
+      loading: "glyphicon glyphicon-refresh glyphicon-spin",
+      nodata: "glyphicon glyphicon-info-sign",
       // Default node icons.
       // (Use tree.options.icon callback to define custom icons based on node data)
       doc: "glyphicon glyphicon-file",
       docOpen: "glyphicon glyphicon-file",
       folder: "glyphicon glyphicon-folder-close",
-      folderOpen: "glyphicon glyphicon-folder-open",
-      loading: "glyphicon glyphicon-refresh glyphicon-spin"
+      folderOpen: "glyphicon glyphicon-folder-open"
     }
   },
   ...
@@ -129,13 +130,14 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
     expanderClosed: "fa fa-caret-right",
     expanderLazy: "fa fa-angle-right",
     expanderOpen: "fa fa-caret-down",
+    nodata: "fa fa-meh-o",
+    loading: "fa fa-spinner fa-pulse",
     // Default node icons.
     // (Use tree.options.icon callback to define custom icons based on node data)
     doc: "fa fa-file-o",
     docOpen: "fa fa-file-o",
     folder: "fa fa-folder-o",
-    folderOpen: "fa fa-folder-open-o",
-    loading: "fa fa-spinner fa-pulse"
+    folderOpen: "fa fa-folder-open-o"
   }
 ```
 
@@ -160,14 +162,15 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
     expanderClosed: "icon-caret-right",
     expanderLazy: "icon-angle-right",
     expanderOpen: "icon-caret-down",
+    loading: "icon-refresh icon-spin",
+    nodata: "icon-meh",
     noExpander: "",
     // Default node icons.
     // (Use tree.options.icon callback to define custom icons based on node data)
     doc: "icon-file-alt",
     docOpen: "icon-file-alt",
     folder: "icon-folder-close-alt",
-    folderOpen: "icon-folder-open-alt",
-    loading: "icon-refresh icon-spin"
+    folderOpen: "icon-folder-open-alt"
   }
 ```
 
