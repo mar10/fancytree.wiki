@@ -6,28 +6,30 @@ A node may be active, selected, focused, and/or hovered.
 These states are independent, so one node can have all, some, or none of these 
 states at the same time:
 
-  * hovered
-    Only one (or no) node can be active at any given time.  
-    A nodes becomes hovered, when the mouse pointer rests over it.
-  * focused
-    Only one (or no) node can be focused at any given time.  
-    A nodes becomes focused, when the user presses TAB to enter the tree, or
+  * hovered<br>
+    Only one (or no) node can be hovered at any given time.<br>
+    A node becomes hovered, when the mouse pointer rests over it.
+  * focused<br>
+    Only one (or no) node can be focused at any given time.<br>
+    A node becomes focused, when the user presses TAB to enter the tree, or
     by pressing UP / DOWN keys.  
-    Note: if the `autoActivate` option is set, a node will automatically 
-    activated, when it receives the focus. (Use Ctrl-UP / Ctrl-DOWN keys to 
+    Note: if the `autoActivate` option is set, a node will be automatically 
+    activated, when it receives focus. (Use Ctrl-UP / Ctrl-DOWN keys to 
     focus only.)  
-  * active  
-    Only one (or no) node can be active at any given time.  
-    A nodes becomes active by a mouse click or keyboard navigation, pressing 
+  * active<br>
+    Only one (or no) node can be active at any given time.<br>
+    A node becomes active by a mouse click, keyboard navigation, or pressing 
     SPACE on a focused node (or using UP, DOWN, when the `autoActivate` option 
-    is set).     
+    is set).<br>
     A typical use case would be to use the tree for navigation, 
     i.e. to display details of the *active* node in a separate pane.
-  * selected
-    Only one (or no) node can be selected at any given time.  
-    However in selectMode 2 or 3, multiple nodes may be selected inside one tree.  
+  * selected<br>
+    None, one, or multiple nodes can be selected at any given time.<br>
+    If the `checkbox` option is active, this will reflect the select-state.<br>
+    However in selectMode 1 ('single select'), only one node is selectable, so 
+    the behavior is comparable to radio-buttons.<br>
     A use case would be to allow the user to *select* several elements out 
-    of a set of hierarchical options.
+    of a set of hierarchical items.
 
 (Other statuses include 'expanded', 'lazy', 'disabled', ...)
 
