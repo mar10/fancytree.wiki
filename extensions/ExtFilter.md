@@ -29,8 +29,13 @@ HTML markup.
   Note that this only works if *filter* is passed as a string, but not when a
   custom matcher callback is used.
 
-- **mode**, type: {'dimm' | 'hide'}, default: 'dimm'<br>
+- **mode**, type: {string: 'dimm' | 'hide'}, default: 'dimm'<br>
   Defines if unmatched nodes are grayed out or hidden.
+
+- **nodata**, type: {boolean, string, object, function}, default: true<br>
+  Display a status node if the filtered tree would be empty.<br>
+  A string will be used as title, but als a NodeData object or a callback is
+  accepted.
 
 
 #### Events
