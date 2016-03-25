@@ -46,6 +46,8 @@ HTML markup.
 - `{integer} tree.filterBranches(filter, opts)`<br>
   Dimm or hide unmatched branches. Matching nodes are displayed *together with all descendants*.<br>
   `filter: {function | string}`<br>
+  **NOTE:** another way to achieve this behavior is to use `tree.filterNodes()` and
+  return `"branch"` in response of the matcher-callback<br>
   `opts {object}`, default: `{autoExpand: false}`.<br>
   &nbsp;&nbsp;autoExpand: Temporarily expand matching node parents, while filter is active.
 
@@ -88,10 +90,12 @@ automatically expand matching nodes:
 $("#tree").fancytree("getTree").filterNodes("foo", {autoExpand: true, leavesOnly: true});
 ```
 
-For more complex searches, we can pass a compare function instead of a string:
+For more complex searches, we can pass a compare function instead of a string.
+The matcher callback should return a truthy value in order to display a node.
 
 ```js
 var rex = new RegExp("foo", "i");
+
 $("#tree").fancytree("getTree").filterNodes(function(node) {
   return rex.test(node.title);
 });
@@ -106,6 +110,25 @@ We can match whole branches too, i.e. matching nodes include all descendants:
 ```js
 $("#tree").fancytree("getTree").filterBranches(function(node) {
   return node.key === "abc";
+});
+```
+
+The matcher callback can return the special values `"skip"` and `"branch"`.
+This allows to mix branch-mode and simple-mode:
+
+```js
+var rex = new RegExp("foo", "i");
+
+$("#tree").fancytree("getTree").filterNodes(function(node) {
+  var match = rex.test(node.title);
+
+  if( match && node.isFolder() ) {
+    return "branch";  // match the whole 'Foo' branch, if it's a folder
+  } else if( node.data.ignoreMe ) {
+    return "skip";  // don't match anythin inside this branch
+  } else {
+    return match;  // otherwise match the nodes only
+  }
 });
 ```
 
