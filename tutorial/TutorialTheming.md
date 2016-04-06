@@ -134,11 +134,18 @@ span.fancytree-node.custom1 > span.fancytree-title {
 }
 ```
 
-This can also be done using the API:
+This can also be done using the API.
+
+**Note:** While it is possible to add CSS classes to elements directly, this is
+not recommended, because those classes would be removed when the node is rendered
+the next time.<br>
+Instead, classes should be listed in the `node.extraClasses` property to make
+them sticky. A convenient way to do achieve this, is using special API methods:
 
 ```js
-node.extraClasses = "custom1";
-node.renderTitle();
+node.addClass("custom1");
+node.removeClass("custom2");
+node.toggleClass("warning", node.data.isCritical);
 ```
 
 
