@@ -34,7 +34,7 @@ HTML markup.
 
 - **nodata**, type: {boolean, string, object, function}, default: true<br>
   Display a status node if the filtered tree would be empty.<br>
-  A string will be used as title, but als a NodeData object or a callback is
+  A string will be used as title, but also a NodeData object or a callback is
   accepted.
 
 
