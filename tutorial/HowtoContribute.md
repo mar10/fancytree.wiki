@@ -1,17 +1,17 @@
-*Contributing Guidelines.*
+*Contribution Guidelines.*
 
 If you like to contribute, you can do this in many ways:
 
 - Use Fancytree and send feedback.
-- Create issues for bugs or features requests (see 'Report Issues').<br>
-  **Note**: the issue tracker is for bugs and feature requests. Please use 
-  [the Q&A forum](https://groups.google.com/forum/#!forum/fancytree) or 
-  [Stackoverflow](http://stackoverflow.com/questions/tagged/fancytree) 
-  if you have questions.
+- Have a cool project that uses Fancytree? Post a link in [the Q&A forum][Forum].
+- Have created a nice theme? [Let us know][Forum].
+- Create issues for bugs or features requests (see 'Report Issues' below).<br>
+  **Note**: the issue tracker is for bugs and feature requests.<br>
+  Please use [the Q&A forum][Forum] or [Stackoverflow] if you have questions.
 - Have a look at [the RFCs in the Wiki](https://github.com/mar10/fancytree/wiki/SpecIndex) 
-  and provide feedback.
-- Fix bugs or propose features (see 'Contribute Source Code').
-- Improve this Wiki.
+  and provide feedback.<br>
+  Improve this Wiki -  it is editable!
+- Fix bugs or propose features (see 'Contribute Source Code' below).
 - Consider a donation 
   in $ (USD): [![Make a PayPal donation in $ (USD)](https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RA6G29AZRUD44)
   or € (Euro): [![Make a PayPal donation in Euro](https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=AUMUQVFL6TT32) 
@@ -57,7 +57,7 @@ If you like to contribute, you can do this in many ways:
 
 ### Contribute Source Code
 
-##### Create 
+##### Create a Pull Request
 
 - For small fixes, sending a simple patch may do, but
   [The proposed procedure](http://git-scm.com/book/en/Distributed-Git-Contributing-to-a-Project#Public-Small-Project) is
@@ -92,3 +92,15 @@ $ npm install
 $ grunt test
 $ grunt dev
 ```
+
+
+##### Contribute Custom Extensions
+
+In general, new features should be added to Fancytree using the extension framework.
+
+Please have a look at the [[guideline on writing Fancytree extensions|ExtensionWriting]].
+
+
+[Forum]: https://groups.google.com/forum/#!forum/fancytree
+[Project]: https://github.com/mar10/fancytree
+[Stackoverflow]: http://stackoverflow.com/questions/tagged/fancytree

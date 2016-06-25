@@ -396,7 +396,7 @@ diverse. But we can implement the desired behavior using callbacks.
 [See the example](http://wwwendt.de/tech/fancytree/demo/#sample-multi-dnd.html)
 
 
-#### [Howto] Fix jumping container when on mous click
+#### [Howto] Fix jumping container on mouse click
 
 The combination of tabindex="0" and using jQuery UI draggable, causes large 
 containers to scroll to the top of the page (see issue #577).

@@ -1,85 +1,144 @@
-*About Fancytree extensions.*
+*About available Fancytree extensions.*
 
-Part of Fancytrees functionality is factored out into separate modules, called 
-'extensions' (see the [[tutorial|Home]] for a list).
+Part of Fancytree's functionality is factored out into separate modules, called 
+'extensions'.
 
-This page is about
+This page lists available standard and 3rd-party Fancytree extensions.<br>
+See also
 
-1. Using existing Fancytree extensions, and
-2. Writing your own Fancytree extensions
-
-
-### Using Fancytree Extensions
-
-1. Include extension module (*after* jQuery, jQueryUI, and the core fancytree 
-   libraries).  
-   Optionally include associated style sheets. 
-2. Enable the extension in the trees `extensions` option.
-3. Optionally define options and event handlers for that extension
-
-This example uses two extensions ('table' and 'filter'):
-
-```html
-<!DOCTYPE>
-<html>
-<head>
-    <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
-    <title>Fancytree - Example</title>
-
-    <script src="https://code.jquery.com/jquery-1.12.1.min.js" type="text/javascript"></script>
-    <script src="https://code.jquery.com/ui/1.11.4/jquery-ui.min.js" type="text/javascript"></script>
-    <link href="../src/skin-themeroller/ui.fancytree.css" rel="stylesheet" type="text/css">
-
-    <script src="../src/jquery.fancytree.js" type="text/javascript"></script>
-    <script src="../src/jquery.fancytree.filter.js" type="text/javascript"></script>
-    <script src="../src/jquery.fancytree.table.js" type="text/javascript"></script>
-
-    <script type="text/javascript">
-    $(function(){
-        $("#treetable").fancytree({
-            // Define additional extensions:
-            extensions: ["filter", "table"],
-            // Define filter-extension options:
-            filter: {
-                mode: "dimm"
-            },
-            // Define table-extension options:
-            table: {
-                indentation: 24,
-                nodeColumnIdx: 1
-            },
-            // This is a core option
-            source: {
-                url: "/getTreeData"
-            },
-            // A core event:
-            activate: function(event, data) {
-            },
-            // This event is part of the table extension:
-            renderColumns: function(event, data) {
-                var node = data.node,
-                    $tdList = $(node.tr).find(">td");
-                $tdList.eq(1).text(node.key);
-            },
-            [...]
-        });
-    });
-    </script>
-</head>
-<body class="example">
-    <div id="tree"></div>
-    [...]
-</body>
-</html>
-```
-
-See also the [demo page](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html).
+* [[Using Fancytree extensions|TutorialExtensions]]
+* [[Writing your own Fancytree extensions|ExtensionWriting]]
 
 
-### Writing your own Fancytree extensions
+### Standard Fancytree Extensions
 
-See the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) 
-for an introduction.
+1. **Childcounter Extension**<br>
+  Add counter badge to parent nodes.<br>
+  **Status**: *beta*,
+  **Details**: *n.a.*,
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html),<br>
+  **Deployment**: *jquery.fancytree.childcounter.js and part of jquery.fancytree-all.js*<br>
+  (This is mainly provided as a demo. see also the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) 
+  for an introduction to writing extension modules.)
+  
+1. **Clones Extension**<br>
+  *Introduces `node.refKey`, which may occur multiple times in one tree (as 
+  opposed to `key`, which must be unique).
+  New methods `node.isClone()`, `node.getCloneList()` and `tree.getNodesByRef()`.*<br>
+  **Status**: *beta*,
+  **Details**: [[ExtClones]],
+  **Status**: *beta*,
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html),<br>
+  **Deployment**: *jquery.fancytree.clones.js and part of jquery.fancytree-all.js*
+
+1. **Column View Extension**<br>
+  *Render tree like a Mac Finder column view.*<br>
+  **Status**: *experimental, not fit for production*,
+  **Details**: *n.a.*,
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html),<br>
+  **Deployment**: *jquery.fancytree.columnview.js and part of jquery.fancytree-all.js*
+
+1. **Drag'n'Drop Extension**<br>
+  *Add Drag-and-Drop support.*<br>
+  **Status**: *production*,
+  **Details**: [[ExtDnd]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd.html),<br>
+  **Deployment**: *jquery.fancytree.dnd.js and part of jquery.fancytree-all.js*
+
+1. **Edit Extension**<br>
+  *Inline editing for node titles.*<br>
+  **Status**: *production*,
+  **Details**: [[ExtEdit]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html),<br>
+  **Deployment**: *jquery.fancytree.edit.js and part of jquery.fancytree-all.js*
+
+1. **Filter Extension**<br>
+  *Dimm or hide unmatched nodes or sub-trees.*<br>
+  **Status**: *production*,
+  **Details**: [[ExtFilter]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html),<br>
+  **Deployment**: *jquery.fancytree.filter.js and part of jquery.fancytree-all.js*
+
+1. **Glyph Extension**<br>
+  *Add classes to the node's `<span>` tags, so scalable vector icons like
+  [Bootstrap Glyphicons](http://getbootstrap.com/components/)
+  or [Font Awesome](http://fortawesome.github.io/Font-Awesome/) can be used.*<br>
+  **Status**: *beta*,
+  **Details**: *n.a.*,
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-bootstrap.html),<br>
+  **Deployment**: *jquery.fancytree.glyph.js and part of jquery.fancytree-all.js*
+
+1. **Gridnav Extension**<br>
+  *Add keyboard navigation to ext-table to support embedded `<input>` or 
+  `<select>` controls.*<br>
+  **Status**: *beta*,
+  **Details**: [[ExtTable]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-multi-ext.html),<br>
+  **Deployment**: *jquery.fancytree.NAME.js and part of jquery.fancytree-all.js*
+
+1. <strike>**Menu Extension**<br>
+  *Attach context menu to nodes.*<br>
+  **Note:** This extension may be removed from the distribution in the future!
+  Consider using a standard menu plugin and bind it to the nodes instead.
+  For example: https://github.com/mar10/jquery-ui-contextmenu<br>
+  **Status**: *deprecated*,
+  **Details**: *n.a.*,
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-menu.html),<br>
+  **Deployment**: *jquery.fancytree.menu.js*</strike>
+
+1. **Persistence Extension**<br>
+  *Store and restore tree status in localStorage or cookies (active node, selection, expansion).*<br>
+  **Status**: *production*,
+  **Details**: [[ExtPersist]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html),<br>
+  **Deployment**: *jquery.fancytree.persist.js and part of jquery.fancytree-all.js*
+
+1. **Table Tree Extension**<br>
+  *Render tree as a table (aka. Tree Grid).*<br>
+  **Status**: *production*,
+  **Details**: [[ExtTable]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html),<br>
+  **Deployment**: *jquery.fancytree.table.js and part of jquery.fancytree-all.js*
+
+1. **ThemeRoller Extension**<br>
+  *Allow theming using [jQuery UI ThemeRoller](http://jqueryui.com/themeroller/)*<br>
+  **Status**: *alpha*,
+  **Details**: *n.a.*,
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-themeroller.html),<br>
+  **Deployment**: *jquery.fancytree.themeroller.js and part of jquery.fancytree-all.js*
+
+1. **Wide Extension**<br>
+  *Stretch the selection bar to 100% of the container width.*<br>
+  **Status**: *beta*,
+  **Details**: [[ExtWide]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-wide.html),<br>
+  **Deployment**: *jquery.fancytree.wide.js and part of jquery.fancytree-all.js*
 
 
-[Fancytree]: https://github.com/mar10/fancytree
+### 3rd-party Fancytree Extensions
+
+**Note:** these extensions are maintained by the respective authors only.<br>
+Please direct feedback to the provided links.
+
+See also the [[into on writing your own Fancytree extensions|ExtensionWriting]]
+
+> @contributors: feel free to edit and link to your work!
+
+1. **bsbuttons**<br>
+  *Generate bootstrap buttons for nodes.*<br>
+  **Status**: *???*,<br>
+  **Author**: [Louis-Sébastien Gac Artigas](https://github.com/LouisGac),<br>
+  **Details**: [https://github.com/LouisGac/fancytree-bootstrap-extensions],
+
+1. **bspopover**<br>
+  *Generate bootstrap popovers for nodes.*<br>
+  **Status**: *???*,<br>
+  **Author**: [Louis-Sébastien Gac Artigas](https://github.com/LouisGac),<br>
+  **Details**: [https://github.com/LouisGac/fancytree-bootstrap-extensions],
+
+1. **bstooltip**<br>
+  *Generate bootstrap tooltips for nodes.*<br>
+  **Status**: *???*,<br>
+  **Author**: [Louis-Sébastien Gac Artigas](https://github.com/LouisGac),<br>
+  **Details**: [https://github.com/LouisGac/fancytree-bootstrap-extensions],
+
