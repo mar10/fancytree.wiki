@@ -120,7 +120,7 @@ See also
 **Note:** these extensions are maintained by the respective authors only.<br>
 Please direct feedback to the provided links.
 
-See also the [[into on writing your own Fancytree extensions|ExtensionWriting]]
+See also the [[intro on writing your own Fancytree extensions|ExtensionWriting]]
 
 > @contributors: feel free to edit and link to your work!
 
@@ -128,17 +128,16 @@ See also the [[into on writing your own Fancytree extensions|ExtensionWriting]]
   *Generate bootstrap buttons for nodes.*<br>
   **Status**: *???*,<br>
   **Author**: [Louis-Sébastien Gac Artigas](https://github.com/LouisGac),<br>
-  **Details**: [https://github.com/LouisGac/fancytree-bootstrap-extensions],
+  **Details**: https://github.com/LouisGac/fancytree-bootstrap-extensions
 
 1. **bspopover**<br>
   *Generate bootstrap popovers for nodes.*<br>
   **Status**: *???*,<br>
   **Author**: [Louis-Sébastien Gac Artigas](https://github.com/LouisGac),<br>
-  **Details**: [https://github.com/LouisGac/fancytree-bootstrap-extensions],
+  **Details**: https://github.com/LouisGac/fancytree-bootstrap-extensions
 
 1. **bstooltip**<br>
   *Generate bootstrap tooltips for nodes.*<br>
   **Status**: *???*,<br>
   **Author**: [Louis-Sébastien Gac Artigas](https://github.com/LouisGac),<br>
-  **Details**: [https://github.com/LouisGac/fancytree-bootstrap-extensions],
-
+  **Details**: https://github.com/LouisGac/fancytree-bootstrap-extensions

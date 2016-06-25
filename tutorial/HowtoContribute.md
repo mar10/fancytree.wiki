@@ -1,16 +1,19 @@
 *Contribution Guidelines.*
 
-If you like to contribute, you can do this in many ways:
+> First off, thanks for taking the time to contribute!<br>
+This is very much appreciated :+1:
 
-- Use Fancytree and send feedback.
-- Have a cool project that uses Fancytree? Post a link in [the Q&A forum][Forum].
-- Have created a nice theme? [Let us know][Forum].
-- Create issues for bugs or features requests (see 'Report Issues' below).<br>
-  **Note**: the issue tracker is for bugs and feature requests.<br>
+There are many ways you can help:
+
+- Use Fancytree and send feedback:<br>
+  Know a cool project that uses Fancytree? Post a link in [the Q&A forum][Forum].<br>
+  Created a nice theme? [Let us know][Forum].
+- Create issues for bugs or feature requests (see 'Report Issues' below).<br>
+  **Note**: the [issue tracker][Issues] is for bugs and feature requests.<br>
   Please use [the Q&A forum][Forum] or [Stackoverflow] if you have questions.
+- Improve this Wiki - it is editable!
 - Have a look at [the RFCs in the Wiki](https://github.com/mar10/fancytree/wiki/SpecIndex) 
-  and provide feedback.<br>
-  Improve this Wiki -  it is editable!
+  and provide feedback.
 - Fix bugs or propose features (see 'Contribute Source Code' below).
 - Consider a donation 
   in $ (USD): [![Make a PayPal donation in $ (USD)](https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RA6G29AZRUD44)
@@ -19,12 +22,12 @@ If you like to contribute, you can do this in many ways:
 
 ### Report Issues
 
-- The issue tracker is for bugs and feature requests.<br>
+- [The issue tracker][Issues] is for bugs and feature requests.<br>
   Please use [the Q&A forum](https://groups.google.com/forum/#!forum/fancytree) or
   [Stackoverflow](http://stackoverflow.com/questions/tagged/fancytree) 
   if you have questions.
 - Please make sure that there is not already an existing issue for this problem/request.  
-  Use the search function to find out.  
+  Use the [search function][Issues] to find out.  
   If you have additional information, add a comment there.
 - If it's a **bug report**:  
   *Please help us to help you.*
@@ -96,11 +99,12 @@ $ grunt dev
 
 ##### Contribute Custom Extensions
 
-In general, new features should be added to Fancytree using the extension framework.
+In general, new major features are added to Fancytree using the extension framework.
 
 Please have a look at the [[guideline on writing Fancytree extensions|ExtensionWriting]].
 
 
 [Forum]: https://groups.google.com/forum/#!forum/fancytree
+[Issues]: https://github.com/mar10/fancytree/issues
 [Project]: https://github.com/mar10/fancytree
 [Stackoverflow]: http://stackoverflow.com/questions/tagged/fancytree

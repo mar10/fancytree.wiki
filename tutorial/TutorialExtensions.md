@@ -15,8 +15,10 @@ See also
 1. Include extension module (*after* jQuery, jQueryUI, and the core fancytree 
    libraries).  
    Optionally include associated style sheets. 
-2. Enable the extension in the trees `extensions` option.
-3. Optionally define options and event handlers for that extension
+2. Enable the extension in the tree's `extensions` option.
+3. Optionally define options and event handlers.<br>
+   Extensions expose additional options in an property of the same name, e.g.
+   the `table` extension is configured by the options entry `.table`.
 
 This example uses two extensions ('table' and 'filter'):
 
