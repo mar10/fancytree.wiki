@@ -6,7 +6,8 @@ This is very much appreciated :+1:
 There are many ways you can help:
 
 - Use Fancytree and send feedback:<br>
-  Know a cool project that uses Fancytree? Post a link in [the Q&A forum][Forum].<br>
+  Know a cool project that uses Fancytree? Post a link in [the Q&A forum][Forum]
+  and / or add it to the [[Gallery]]<br>
   Created a nice theme? [Let us know][Forum].
 - Create issues for bugs or feature requests (see 'Report Issues' below).<br>
   **Note**: the [issue tracker][Issues] is for bugs and feature requests.<br>
