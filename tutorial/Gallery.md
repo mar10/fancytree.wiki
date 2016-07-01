@@ -12,7 +12,7 @@ NOTE: icon max width/height should be 200px.
   <tr>
     <td>
       <a href="http://blogory.org/">
-        <img src="http://blogory.org/image/index" width="200px" height="188px">
+        <img src="http://blogory.org/image/index" width="200px" height="100px">
       </a>
     </td>
     <td>
