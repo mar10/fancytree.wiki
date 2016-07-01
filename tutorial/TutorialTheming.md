@@ -187,4 +187,7 @@ It is recommended to use the <a href="http://lesscss.org">Less CSS pre-processor
 create a new theme folder, and add custom `ui.fancytree.less` file that includes 
 <a href="https://github.com/mar10/fancytree/blob/master/src/skin-common.less">skin-common.less</a>
 
+(Of course it is also posible to edit the CSS files directly, but that may be harder to maintain if 
+the standard themses are updated.)
+
 See here for an example: <a href="https://github.com/mar10/fancytree/tree/master/src/skin-custom-1">/src/skin-custom-1</a>
