@@ -58,7 +58,7 @@ $("#tree").fancytree({
     beforeEdit: $.noop,  // Return false to prevent edit mode
     edit: $.noop,        // Editor was opened (available as data.input)
     beforeClose: $.noop, // Return false to prevent cancel/save (data.input is available)
-    save: $.noop         // Save data.input.val() or return false to keep editor open
+    save: $.noop,         // Save data.input.val() or return false to keep editor open
     close: $.noop,       // Editor was removed
   },
   [...]
