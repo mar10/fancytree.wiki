@@ -52,8 +52,7 @@ $("#tree").fancytree({
   edit: {
     // Available options with their default:
     adjustWidthOfs: 4,   // null: don't adjust input size to content
-    inputCss: {minWidth: "3em"},
-    triggerCancel: ["esc", "tab", "click"],
+    inputCss: { minWidth: "3em" },
     triggerStart: ["f2", "dblclick", "shift+click", "mac+enter"],
     beforeEdit: $.noop,  // Return false to prevent edit mode
     edit: $.noop,        // Editor was opened (available as data.input)
@@ -84,13 +83,16 @@ $("#tree").fancytree({
     beforeClose: function(event, data){
       // Editing is about to end (either cancel or save).
       // Additional information is available:
-      // - `data.orgTitle`: The previous node title text.
+      // - `data.dirty`:    true if text was modified by user.
       // - `data.input`:    The input element (jQuery object).
       //                    `data.input.val()` returns the new node title.
+      // - `data.isNew`:    true if this node was newly created using `editCreateNode()`.
+      // - `data.orgTitle`: The previous node title text.
+      // - `data.originalEvent`:
+      //                    Contains the originating event (i.e. blur, mousdown, keydown).
       // - `data.save`:     false if saving is not required, i.e. user pressed  
       //                    cancel or text is unchanged.
-      // - `data.dirty`:    true if text was modified by user.
-      // - `data.isNew`:    true if this node was newly created using `editCreateNode()`.
+      //                    This value may be changed to override default behavior.
       // Return false to prevent this (keep the editor open), for example when 
       // validations fail.
     },
@@ -126,8 +128,45 @@ node.editCreateNode("after", {
 
 # Recipes
 
+##### [Howto] Control closing/saving/discarding
+
+By default, editing ends, when we get <kbd>ESC</kbd>, <kbd>ENTER</kbd>, 
+blur, or outer mousedown events.<br>
+<kbd>ESC</kbd> will discard.
+
+Apps may want to stop editing depending on the current input, mouse button, or 
+even mouse pointer position. Also the decision whether to save or discard may
+depend on various conditions.<br>
+We can evaluate the source event in the `beforeClose` callback to override the
+default behavior, for example:
+
+```js
+$("#tree").fancytree({
+  extensions: ["edit"],
+  ...
+  edit: {
+    beforeClose: function(event, data) {
+      if( data.originalEvent.type === "mousedown" ) {
+        // We could prevent the mouse click from generating a blur event
+        // (which would then again close the editor) and return `false` to keep
+        // the editor open:
+//      data.originalEvent.preventDefault();
+//      return false;
+        // Or go on with closing the editor, but discard any changes:
+        data.save = false;
+      }
+    },
+    ...
+  },
+  ...
+});
+```
+
+
 ##### [Howto] Send changes to server (optimistic approach)
+
 Here is an example for a robust handling of node renaming with user feeback.
+
 ```js
 $("#tree").fancytree({
   extensions: ["edit"],
