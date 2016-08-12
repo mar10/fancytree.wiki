@@ -32,6 +32,14 @@ Yet there are still open questions, so this feature is open for discussion and t
 
 ## Diskussion
 ### Resources
+
+Related issues
+
+  * https://github.com/mar10/fancytree/issues/581
+  * https://github.com/mar10/fancytree/issues/336
+  * https://github.com/mar10/fancytree/issues/153
+  * https://github.com/mar10/fancytree/issues/35
+
 ### Problems
 The feature is basically working, but currently there are some main issues and open questions:
 
@@ -154,4 +162,3 @@ using the API:
 ```js
 $("#tree").fancytree("getRootNode").fixSelection3FromEndNodes();
 ```
-
