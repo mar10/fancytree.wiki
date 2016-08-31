@@ -37,7 +37,7 @@ Blogory.org/python is the world's largest Python directory.  Soon it will be the
       </a>
     </td>
     <td>
-<h4><a href="https://github.com/jlaustill/Filemanager-2.0>Filemanager-2.0">Filemanager-2.0</a></h4>
+<h4><a href="https://github.com/jlaustill/Filemanager-2.0">Filemanager-2.0</a></h4>
 <p>
   <b>Author:</b> Joshua Austill
 </p><p>
