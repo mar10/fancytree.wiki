@@ -28,3 +28,24 @@ Blogory.org/python is the world's largest Python directory.  Soon it will be the
     </td>
   </tr>
 </table>
+
+<table>
+  <tr>
+    <td>
+      <a href="https://github.com/jlaustill/Filemanager-2.0">
+        <img src="http://lh3.googleusercontent.com/9ux-OSi6mEHxCCWzEdEjU4RDTwX1zToM6nDHfol7Kgns9VUOMkSa28IYd45wrGUsTOM=w300" width="200px" height="100px">
+      </a>
+    </td>
+    <td>
+<h4><a href="https://github.com/jlaustill/Filemanager-2.0>Filemanager-2.0">Filemanager-2.0</a></h4>
+<p>
+  <b>Author:</b> Joshua Austill
+</p><p>
+FM2 is an open-source file manager released under MIT license. It is an alternative to elfinder or CKFinder.  I am rewriting the original filemanager to work in a web 2.0 fashion against an api.  I'm using fancytree for the tree view, and bootstrap for the grid/list views.   
+</p>
+<p>You can see how I use FancyTree by checking out the custom binding I wrote for it.
+<a href="https://github.com/jlaustill/Filemanager-2.0/blob/master/app/fancytree.binding.js">here</a>.</p>
+
+    </td>
+  </tr>
+</table>
