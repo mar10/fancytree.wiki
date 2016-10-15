@@ -35,7 +35,8 @@ HTML markup.
 - **nodata**, type: {boolean, string, object, function}, default: true<br>
   Display a status node if the filtered tree would be empty.<br>
   A string will be used as title, but also a NodeData object or a callback is
-  accepted.
+  accepted.<br>
+  This option is ignored if *mode* is 'dimm'.
 
 
 #### Events

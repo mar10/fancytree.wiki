@@ -40,13 +40,18 @@ Options of the *ext-gridnav* extension:
 - **renderColumns**
   Render table columns for this node's &lt;tr>.
   Note that the columns defined by `nodeColumnIdx` and  `checkboxColumnIdx` 
-  are already handled by default.
+  have already been handled by default, when this event is triggered.<br>
+  Note also that static markup (for example `<input>` elements) could also be 
+  created in the `createNode` event, thus preventing replacing the content every 
+  time a node is redrawn.<br>
   See examples below.
 
 - **renderStatusColumns**
-  Custom rendering for status nodes (i.e. 'errors', 'loading...', etc.)
+  Custom rendering callback for status nodes (i.e. 'errors', 'loading...', etc.).<br>
   If this option is set to *true* instead of a callback, `renderColumns` is 
-  called, even for status nodes.
+  called, even for status nodes.<br>
+  If this option is set to *false*, which is the default, standard rendering is
+  performed.<br>
   @since v2.15
 
 
@@ -61,15 +66,15 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.table
 and optionally `jquery.fancytree.gridnav.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-1.12.1.min.js" type="text/javascript"></script>
-  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js" type="text/javascript"></script>
-  <link href="skin-win8/ui.fancytree.css" rel="stylesheet" type="text/css">
-  <script src="js/jquery.fancytree.js" type="text/javascript"></script>
-  <script src="js/jquery.fancytree.gridnav.js" type="text/javascript"></script>
-  <script src="js/jquery.fancytree.table.js" type="text/javascript"></script>
+  <script src="//code.jquery.com/jquery-1.12.1.min.js"></script>
+  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
+  <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
+  <script src="js/jquery.fancytree.js"></script>
+  <script src="js/jquery.fancytree.gridnav.js"></script>
+  <script src="js/jquery.fancytree.table.js"></script>
 ```
 
-we also define an empty table with its headers:
+We also define an empty table with its headers:
 
 ```html
 <table id="tree">
@@ -81,7 +86,7 @@ we also define an empty table with its headers:
 	<col width="30px"></col>
 	</colgroup>
 	<thead>
-		<tr> <th> </th> <th>#</th> <th></th> <th>Key</th> <th>Like</th> </tr>
+		<tr> <th> </th> <th>#</th> <th>Name</th> <th>Custom Data</th> <th>Important</th> </tr>
 	</thead>
 	<tbody>
 	</tbody>
@@ -89,7 +94,9 @@ we also define an empty table with its headers:
 ```
 
 The tree table extension takes care of rendering the node into one of the columns.
-Other columns have to be renderd in the `renderColumns` event:
+Other columns have to be rendered in the `renderColumns` event.
+
+Example:
 
 ```js
 $("#tree").fancytree({
@@ -98,64 +105,147 @@ $("#tree").fancytree({
 	source: SOURCE,
 	extensions: ["table", "gridnav"],
 	table: {
-		checkboxColumnIdx: null, // render the checkboxes into the this column index (default: nodeColumnIdx)
+		checkboxColumnIdx: 0,    // render the checkboxes into the this column index (default: nodeColumnIdx)
 		indentation: 16,         // indent every node level by 16px
-		nodeColumnIdx: 0         // render node expander, icon, and title to this column (default: #0)
+		nodeColumnIdx: 2         // render node expander, icon, and title to this column (default: #0)
 	},
 	gridnav: {
 		autofocusInput:   false, // Focus first embedded input if node gets activated
 		handleCursorKeys: true   // Allow UP/DOWN in inputs to move to prev/next node
 	},
 
-//	renderStatusColumns: false,	 // true: generate renderColumns events for status nodes
+//	renderStatusColumns: false,	 // false: default renderer
+								 // true: generate renderColumns events, even for status nodes
+                                 // function: specific callback for status nodes
+
 	renderColumns: function(event, data) {
 		var node = data.node,
 			$tdList = $(node.tr).find(">td");
 
-		// (index #0 is rendered by fancytree by adding the checkbox)
-
-		// 
-		$tdList.eq(1)
-			.text(node.getIndexHier())
-			.addClass("alignRight");
-
-		// (index #2 is rendered by fancytree)
-		// Make the title cell span the remaining columns, if it is a folder:
+		// Make the title cell span the remaining columns, if it's a folder:
 		if( node.isFolder() ) {
 			$tdList.eq(2)
 				.prop("colspan", 3)
 				.nextAll().remove();
 			return;
 		}
+		// (Column #0 is rendered by fancytree by adding the checkbox)
+
+		// Column #1 should contain the index as plain text, e.g. '2.7.1'
+		$tdList.eq(1)
+			.text(node.getIndexHier())
+			.addClass("alignRight");
+
+		// (Column #2 is rendered by fancytree)
+
 		// ...otherwise render remaining columns
 
 		$tdList.eq(3).text(node.data.myCustomData);
-		$tdList.eq(4).html("<input type='checkbox' value='" + node.key + "'>");
+		$tdList.eq(4).html("<input name="important" type='checkbox' value='" + node.key + "'>");
 	}
 });
 ```
 
-**TIP:** Columns can be styled using CSS rules like this:
+If cell content does not depend on *changing* node data or status, it may be more 
+efficient to create this markup on node creation, and let `renderColumns`
+handle the variant rendering only:
+
+```js
+	// Called when node markup is created for the first time:
+	createNode: function(event, data) {
+		var node = data.node,
+			$tdList = $(node.tr).find(">td");
+
+		// Span the remaining columns if it's a folder.
+		// We can do this in createNode instead of renderColumns, because
+		// the `isFolder` status is unlikely to change later
+		if( node.isFolder() ) {
+			$tdList.eq(2)
+				.prop("colspan", 6)
+				.nextAll().remove();
+		}
+		$tdList.eq(4).html("<input type='text'>");
+	},
+	// Called every time node status is changed, or `node.render()` is called:
+	renderColumns: function(event, data) {
+		var node = data.node,
+			$tdList = $(node.tr).find(">td");
+
+		// ...
+
+		$tdList.eq(3).text(node.data.myCustomData);
+		$tdList.eq(4).find("input").val(node.data.userName);
+	}
+```
+
+An even more performant approach is to define a row template, by providing a 
+single `<tr>` element in the `<tbody>`.
+Here we can define invariant markup, classes, and other attributes to initialize
+every node:
+
+```html
+<table id="tree">
+	<colgroup>
+		...
+	</colgroup>
+		<thead>
+			<tr> <th></th> <th>#</th> <th></th> <th>Ed1</th> <th>Rb1</th> <th>Cb</th></tr>
+		</thead>
+		<tbody>
+			<!-- Define a row template for invariant markup and attributes: -->
+			<tr>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td><input name="input1" type="input"></td>
+				<td><input name="cb1" type="checkbox"></td>
+				<td>
+					<select name="sel1">
+						<option value="a">A</option>
+						<option value="b">B</option>
+					</select>
+				</td>
+			</tr>
+		</tbody>
+</table>
+```
+
+Now we only need to update non-static parts:
+
+```js
+	renderColumns: function(event, data) {
+		var node = data.node,
+			$tdList = $(node.tr).find(">td");
+
+		$tdList.eq(1).text(node.getIndexHier());
+		$tdList.eq(4).find("input").val(node.data.userName);
+	}
+```
+
+**TIP:** Specific columns can be styled using CSS rules like this:
+
 ```css
-#tree >thead th:nth-child(1),
-#tree >tbody td:nth-child(1) {
-	text-align: right;
+#tree >thead th:nth-child(4),
+#tree >tbody td:nth-child(4) {
+	text-align: center;
 }
 ```
 
 Sometimes we need to add class names or attributes to cells of every row, for 
 example to add responsive support with bootstrap.
 This may be done in the `renderColumns` callback:
+
 ```js
 renderColumns: function(event, data) {
 	...
 	$tdList.eq(2)
-		.text(node.data.description)
+		.text(node.data.details)
 		.addClass("hidden-xs hidden-sm");
 }
 ```
-However a more performant approach is to define this as part of a row template
-in the HTML markup:
+
+However a more performant approach is to define this as part of a row template:
+
 ```html
 <table id="tree">
 	<thead>
@@ -203,11 +293,23 @@ $("#tree").fancytree({
 ```
 
 
-##### [Howto] Add columns
+##### [Howto] Add columns dynamically
 
-TODO: describe `tree.columnIndex`, `tree.rowFragment` etc.
+If the table layout was modified, for example by adding or removing a column,
+we also need to update the template that Fancytree uses to render rows, e.g.:
+
+```js
+// tree.rowFragment contains the row template
+$(tree.rowFragment).find("tr").append("<td>");
+tree.render(true, true);
+```
 
 
 ##### [Howto] Implement paging
 
 TODO: describe `addPagingNode()` etc.
+
+
+##### [Howto] Make column and row headers fixed
+
+TODO.
