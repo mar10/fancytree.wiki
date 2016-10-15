@@ -299,9 +299,14 @@ If the table layout was modified, for example by adding or removing a column,
 we also need to update the template that Fancytree uses to render rows, e.g.:
 
 ```js
-// tree.rowFragment contains the row template
-$(tree.rowFragment).find("tr").append("<td>");
-tree.render(true, true);
+// For example append a header column
+$("#tree thead tr").append("<th>New</th>");
+
+// Update the row template accordingly (available as tree.rowFragment)
+$(">tr", tree.rowFragment).append("<td>");
+
+// Redraw all
+tree.render(true);
 ```
 
 
