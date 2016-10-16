@@ -5,14 +5,14 @@
 > Feel free to add your favorite projects here.
 
 <!--
-NOTE: icon max width/height should be 200px.
+NOTE: icon maximum width/height should be 200px. Adjust the smaller dimension to keep the aspect ratio.
 -->
 
 <table>
   <tr>
     <td>
       <a href="http://blogory.org/">
-        <img src="http://blogory.org/image/index" width="200px" height="100px">
+        <img src="http://blogory.org/image/index" max-width="200px" max-height="200px">
       </a>
     </td>
     <td>
@@ -27,13 +27,11 @@ Blogory.org/python is the world's largest Python directory.  Soon it will be the
 
     </td>
   </tr>
-</table>
 
-<table>
   <tr>
     <td>
       <a href="https://github.com/jlaustill/Filemanager-2.0">
-        <img src="http://lh3.googleusercontent.com/9ux-OSi6mEHxCCWzEdEjU4RDTwX1zToM6nDHfol7Kgns9VUOMkSa28IYd45wrGUsTOM=w300" width="200px" height="100px">
+        <img src="http://lh3.googleusercontent.com/9ux-OSi6mEHxCCWzEdEjU4RDTwX1zToM6nDHfol7Kgns9VUOMkSa28IYd45wrGUsTOM=w300" max-width="200px" max-height="200px">
       </a>
     </td>
     <td>
