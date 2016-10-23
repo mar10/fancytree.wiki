@@ -14,10 +14,11 @@ Yet there are still open questions, so this feature is open for discussion and t
 
 ## Diskussion
 ### Resources
+- https://www.w3.org/TR/wai-aria-practices-1.1/#TreeView
+- http://www.w3.org/TR/wai-aria-practices/
 - Good analysis on different approaches:  
   http://accessibleculture.org/articles/2013/02/not-so-simple-aria-tree-views-and-screen-readers/
 - Sample implementation: http://longmatthewh.github.io/a11yTree/, https://github.com/longmatthewh/jquery-a11ytree
-- http://www.w3.org/TR/wai-aria-practices/
 - Overview slides: http://de.slideshare.net/tedgies/world-usability-day-2012-aria
 - News: http://www.paciellogroup.com/blog/archive/
 - Discussion: https://groups.google.com/forum/#!topic/dynatree/bUvVMEWQltk
