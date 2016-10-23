@@ -16,13 +16,16 @@ Yet there are still open questions, so this feature is open for discussion and t
 ### Resources
 - https://www.w3.org/TR/wai-aria-practices-1.1/#TreeView
 - http://www.w3.org/TR/wai-aria-practices/
+- Discussion on gitter: https://gitter.im/w3c/a11ySlackers
+
+Older 
+
 - Good analysis on different approaches:  
   http://accessibleculture.org/articles/2013/02/not-so-simple-aria-tree-views-and-screen-readers/
 - Sample implementation: http://longmatthewh.github.io/a11yTree/, https://github.com/longmatthewh/jquery-a11ytree
 - Overview slides: http://de.slideshare.net/tedgies/world-usability-day-2012-aria
 - News: http://www.paciellogroup.com/blog/archive/
 - Discussion: https://groups.google.com/forum/#!topic/dynatree/bUvVMEWQltk
-- Discussion on gitter: https://gitter.im/w3c/a11ySlackers
 - Sample: http://access.aol.com/aegis/#goto_tree
 - html5 support: http://www.html5accessibility.com
 - http://test.cita.uiuc.edu/aria/tree/tree1.php
