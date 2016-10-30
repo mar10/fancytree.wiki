@@ -32,6 +32,122 @@ Older
 - http://jqueryui.com/menu/
 - https://github.com/WilcoFiers/treevue
 
+### Research
+
+##### Parciello
+
+http://files.paciellogroup.com/training/WWW2012/samples/Samples/aria/tree/index.html
+
+- Uses `role="application"`
+- Adds `role="treeitem"`, `aria-level="2"`, `aria-expanded="false"`,
+  `tabindex="-1"`, `aria-selected="false"` **to the node's `<span>`**
+- Uses `aria-level="2"`
+- Uses `role="presentation"` for `<li>`, expander image
+- Sets `tabindex="-1"` on all nodes, except for active node (where it's "0")
+
+```html
+<div role="application">
+  <ul id="documentsTree" aria-labelledby="documentsTreeLbl" role="tree" aria-multiselectable="true">
+    <li role="presentation">
+      <img role="presentation" class="twisty" src="http://files.paciellogroup.com/training/WWW2012/samples/tpglib/JS/Controls/Tree/images/expanded_first.png" alt="expand Invoices branch">
+      <span role="treeitem" aria-level="1" aria-expanded="true" tabindex="-1" aria-selected="false">
+        <span>Invoices</span>
+      </span>
+      <ul role="group" aria-hidden="false">
+        <li role="presentation">
+          <img role="presentation" class="twisty" src="../../../tpglib/JS/Controls/Tree/images/collapsed_mid.png" alt="collapse January branch">
+          <span role="treeitem" aria-level="2" aria-expanded="false" tabindex="-1" aria-selected="false">
+            <span>January</span>
+          </span>
+          <ul class="collapsedGroup" role="group">
+            <li class="leafMid" role="presentation">
+              <span role="treeitem" aria-level="3" tabindex="-1" aria-selected="false">
+                <span>Invoice A</span>
+              </span>
+            </li>
+            <li role="presentation">
+              <span class="treeItem leafLabel" role="treeitem" aria-level="3" tabindex="-1" aria-selected="false">
+                <span>Invoice B</span>
+              </span>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+```
+
+##### Open Ajax Alliance
+
+http://oaa-accessibility.org/example/41/
+
+- Uses `role="application"`
+- Adds `role="treeitem"`, `aria-level="2"`, `aria-expanded="false"`,
+  `tabindex="-1"` **to the `<li>`**
+- Does not use `aria-selected="false"`
+- Does not use `aria-level`
+- Does not use `role="presentation"`
+- Sets `tabindex="-1"` on all nodes, except for active node (where it's "0")
+
+```html
+<div id="application" role="application">
+
+<h2 id="label_1">Foods</h2>
+<ul id="tree1" class="tree root-level" role="tree" aria-labelledby="label_1">
+   <li id="fruits" class="tree-parent" role="treeitem" tabindex="0" aria-expanded="true">
+      <span>Fruits</span>
+      <ul id="fruit-grp" role="group">
+         <li id="oranges" role="treeitem" tabindex="-1">Oranges</li>
+         <li id="pinapples" role="treeitem" tabindex="-1">Pineapples</li>
+         <li id="apples" class="tree-parent" role="treeitem" tabindex="-1" aria-expanded="false"><span>Apples</span>
+            <ul id="apple-grp" role="group">
+               <li id="macintosh" role="treeitem" tabindex="-1">Macintosh</li>
+               <li id="granny_smith" class="tree-parent" role="treeitem" tabindex="-1" aria-expanded="false"><span>Granny Smith</span>
+                  <ul id="granny-grp" role="group">
+                     <li id="Washington" role="treeitem" tabindex="-1">Washington State</li>
+                     <li id="Michigan" role="treeitem" tabindex="-1">Michigan</li>
+                     <li id="New_York" role="treeitem" tabindex="-1">New York</li>
+                  </ul>
+               </li>
+               <li id="fuji" role="treeitem" tabindex="-1">Fuji</li>
+            </ul>
+         </li>
+         <li id="bananas" role="treeitem" tabindex="-1">Bananas</li>    
+         <li id="pears" role="treeitem" tabindex="-1">Pears</li>    
+      </ul>
+   </li>
+   <li id="vegetables" class="tree-parent" role="treeitem" tabindex="-1" aria-expanded="true"><span>Vegetables</span>
+      <ul id="veg-grp" role="group">
+         <li id="broccoli" role="treeitem" tabindex="-1">Broccoli</li>
+         <li id="carrots" role="treeitem" tabindex="-1">Carrots</li>
+         <li id="lettuce" class="tree-parent" role="treeitem" tabindex="-1" aria-expanded="false"><span>Lettuce</span>
+         <ul id="lettuce-grp" role="group">
+               <li id="romaine" role="treeitem" tabindex="-1">Romaine</li>
+               <li id="iceberg" role="treeitem" tabindex="-1">Iceberg</li>
+               <li id="butterhead" role="treeitem" tabindex="-1">Butterhead</li>
+         </ul>
+         </li>
+         <li id="spinach" role="treeitem" tabindex="-1">Spinach</li>    
+         <li id="squash" class="tree-parent" role="treeitem" tabindex="-1" aria-expanded="true"><span>Squash</span>
+            <ul id="squash-grp" role="group">
+               <li id="acorn" role="treeitem" tabindex="-1">Acorn</li>
+               <li id="ambercup" role="treeitem" tabindex="-1">Ambercup</li>
+               <li id="autumn_cup" role="treeitem" tabindex="-1">Autumn Cup</li>
+               <li id="hubbard" role="treeitem" tabindex="-1">Hubbard</li>
+               <li id="kobacha" role="treeitem" tabindex="-1">Kabocha</li>
+               <li id="butternut" role="treeitem" tabindex="-1">Butternut</li>
+               <li id="spaghetti" role="treeitem" tabindex="-1">Spaghetti</li>
+               <li id="sweet_dumpling" role="treeitem" tabindex="-1">Sweet Dumpling</li>
+               <li id="turban" role="treeitem" tabindex="-1">Turban</li>
+            </ul>
+         </li>
+      </ul>
+   </li>
+</ul>
+
+</div>```
+
 ### Problems
 - Testing with ChromeVox and VoiceOver:  
   The reader does not work as expected (by me)
