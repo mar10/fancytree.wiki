@@ -34,6 +34,27 @@ Older
 
 ### Research
 
+##### Cancer Control (based on Dynatree)
+
+https://popmodels.cancercontrol.cancer.gov/gsr/search/
+
+- Uses `<a>` elemen for title
+- Assigns `role="checkbox"` to title
+
+```html
+<div id="tree">
+  <ul class="dynatree-container" aria-labelledby="attribute-header" role="tree">
+      <li id="dynatree-id-target" class="" role="treeitem" aria-expanded="false" aria-labelledby="target">
+        <span class="dynatree-node dynatree-has-children dynatree-exp-c dynatree-ico-c dynatree-active">
+          <span class="dynatree-expander"></span>
+          <span class="dynatree-checkbox"></span>
+          <a href="#" class="dynatree-title" 
+            title="Target/: Type and content of data to be simulated" 
+            role="checkbox" aria-checked="false" 
+            id="target">Target</a>
+        </span>
+```
+
 ##### Parciello
 
 http://files.paciellogroup.com/training/WWW2012/samples/Samples/aria/tree/index.html
