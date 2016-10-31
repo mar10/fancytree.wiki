@@ -34,13 +34,13 @@ It is also important to use a Fancytree theme that is optimized for glyph icons
 instead of gif sprites, for example `skin-awesome` or `skin-bootstrap`:
 
 ```html
-  <link href="../src/skin-bootstrap/ui.fancytree.css" rel="stylesheet" type="text/css">
+  <link href="../src/skin-bootstrap/ui.fancytree.css" rel="stylesheet">
   <link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css">
 
-  <script src="//code.jquery.com/jquery-1.12.1.min.js" type="text/javascript"></script>
-  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js" type="text/javascript"></script>
-  <script src="js/jquery.fancytree.js" type="text/javascript"></script>
-  <script src="js/jquery.fancytree.glyph.js" type="text/javascript"></script>
+  <script src="//code.jquery.com/jquery-1.12.1.min.js"></script>
+  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
+  <script src="js/jquery.fancytree.js"></script>
+  <script src="js/jquery.fancytree.glyph.js"></script>
 ```
 
 ```js
@@ -82,8 +82,8 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
 
 ```html
   <link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css">
-  <script src="//netdna.bootstrapcdn.com/bootstrap/3.1.0/js/bootstrap.min.js" type="text/javascript"></script>
-  <link href="../src/skin-bootstrap/ui.fancytree.css" rel="stylesheet" type="text/css">
+  <script src="//netdna.bootstrapcdn.com/bootstrap/3.1.0/js/bootstrap.min.js"></script>
+  <link href="../src/skin-bootstrap/ui.fancytree.css" rel="stylesheet">
 ```
 
 [Icon overview](http://getbootstrap.com/components)
@@ -115,7 +115,7 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
 
 ```html
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" >
-  <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet" type="text/css">
+  <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
 ```
 [Icon overview](http://fortawesome.github.io/Font-Awesome/icons)
 
@@ -147,7 +147,7 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
 
 ```html
   <link href="//netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome.css" rel="stylesheet">
-  <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet" type="text/css">
+  <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
 ```
 [Icon overview](http://fortawesome.github.io/Font-Awesome/3.2.1/icons)
 

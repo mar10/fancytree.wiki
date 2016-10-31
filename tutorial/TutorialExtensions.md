@@ -29,13 +29,13 @@ This example uses two extensions ('table' and 'filter'):
     <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
     <title>Fancytree - Example</title>
 
-    <script src="https://code.jquery.com/jquery-1.12.1.min.js" type="text/javascript"></script>
-    <script src="https://code.jquery.com/ui/1.11.4/jquery-ui.min.js" type="text/javascript"></script>
-    <link href="../src/skin-themeroller/ui.fancytree.css" rel="stylesheet" type="text/css">
+    <script src="https://code.jquery.com/jquery-1.12.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
+    <link href="../src/skin-themeroller/ui.fancytree.css" rel="stylesheet">
 
-    <script src="../src/jquery.fancytree.js" type="text/javascript"></script>
-    <script src="../src/jquery.fancytree.filter.js" type="text/javascript"></script>
-    <script src="../src/jquery.fancytree.table.js" type="text/javascript"></script>
+    <script src="../src/jquery.fancytree.js"></script>
+    <script src="../src/jquery.fancytree.filter.js"></script>
+    <script src="../src/jquery.fancytree.table.js"></script>
 
     <script type="text/javascript">
     $(function(){
