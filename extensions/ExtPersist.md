@@ -11,8 +11,11 @@ Store and restore tree status using local/session storage or cookies:
   * Store key list of expanded and selected nodes as cookie.
   * Restore tree state from cookies when page is reloaded.
 
+Persistence stores node keys, so the source data should contain reproducible
+`node.key` values.
 
-**Some notes about selection persistence**<br>
+**Some notes about selection persistence**
+
 We currently store only the key of selected *top* nodes using 
 `tree.getSelectedNodes(true)` and call `fixSelection3AfterClick()` for those
 nodes when they are restored.
@@ -23,7 +26,7 @@ In this case, a node will be selected in the reloaded tree, even if the Ajax
 response contains `selected: false`.<br>
 However, if the user *deselects* a previously selected node, this fact is not 
 stored in the cookie: the deselected keys are simply removed from the list, and
- cannot be distinguisehd from nodes that where initially deselected.
+cannot be distinguisehd from nodes that where initially deselected.
 Persistence for selection will work best, if the Ajax data does not contain 
 preselected nodes.
 
@@ -74,6 +77,9 @@ preselected nodes.
   Reset persistence data.<br>
   {string} [types='active expanded focus selected'] 
 
+- `{object} tree.getPersistData()`<br>
+  Return persistence information from cookies.
+
 
 ### Example
 
@@ -84,13 +90,13 @@ In addition to jQuery, jQueryUI and Fancytree, include
 ) and `jquery.fancytree.persist.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-1.12.1.min.js" type="text/javascript"></script>
-  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js" type="text/javascript"></script>
+  <script src="//code.jquery.com/jquery-1.12.1.min.js"></script>
+  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
   <script src="//cdnjs.cloudflare.com/ajax/libs/js-cookie/2.0.1/js.cookie.min.js"></script>
 
-  <link href="skin-win8/ui.fancytree.css" rel="stylesheet" type="text/css">
-  <script src="js/jquery.fancytree.js" type="text/javascript"></script>
-  <script src="js/jquery.fancytree.persist.js" type="text/javascript"></script>
+  <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
+  <script src="js/jquery.fancytree.js"></script>
+  <script src="js/jquery.fancytree.persist.js"></script>
 ```
 
 Enable `persist` extension and pass options:
