@@ -12,14 +12,13 @@ large tables.
 
 #### Options
 
-- **foo**, type: {boolean}, default: true<br>
+- **fixCols**, type: {integer|bool}, default: true<br>
   Re-apply last filter if lazy data is loaded.
-
 
 
 #### Events
 
-- **restore**<br>
+- **scrolled**<br>
   Fired after tree status is restored.
 
 
@@ -37,20 +36,22 @@ large tables.
 
 ### Example
 
-In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.filter.js`:
+In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.fixed.js`:
 
 ```html
   <script src="//code.jquery.com/jquery-1.12.1.min.js"></script>
   <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
   <script src="js/jquery.fancytree.js"></script>
-  <script src="js/jquery.fancytree.filter.js"></script>
+  <script src="js/jquery.fancytree.fixed.js"></script>
+  <script src="js/jquery.fancytree.gridnav.js"></script>
+  <script src="js/jquery.fancytree.table.js"></script>
 ```
 
 ```js
 $("#tree").fancytree({
-  extensions: ["filter"],
-  filter: {
+  extensions: ["table", "fixed"],
+  fixed: {
     autoApply: true, // Re-apply last filter if lazy data is loaded
     counter: true, // Show a badge with number of matching child nodes near parent icons
     hideExpandedCounter: true, // Hide counter badge, when parent is expanded

@@ -36,7 +36,7 @@ See also
   **Status**: *experimental, not fit for production*,
   **Details**: *n.a.*,
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html),<br>
-  **Deployment**: *jquery.fancytree.columnview.js and part of jquery.fancytree-all.js*
+  **Deployment**: *jquery.fancytree.columnview.js (**not** part of jquery.fancytree-all.js)*
 
 1. **Drag'n'Drop Extension**<br>
   *Add Drag-and-Drop support.*<br>
@@ -58,6 +58,13 @@ See also
   **Details**: [[ExtFilter]],
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html),<br>
   **Deployment**: *jquery.fancytree.filter.js and part of jquery.fancytree-all.js*
+
+1. **Fixed Extension**<br>
+  *Add fixed header rows and columns to ext-table.*<br>
+  **Status**: *experimental*,
+  **Details**: [[ExtFixed]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-fixed.html),<br>
+  **Deployment**: *jquery.fancytree.fixed.js* (**not** part of jquery.fancytree-all.js)*
 
 1. **Glyph Extension**<br>
   *Add classes to the node's `<span>` tags, so scalable vector icons like
@@ -94,7 +101,7 @@ See also
   **Deployment**: *jquery.fancytree.persist.js and part of jquery.fancytree-all.js*
 
 1. **Table Tree Extension**<br>
-  *Render tree as a table (aka. Tree Grid).*<br>
+  *Render tree as a table (aka Tree Grid).*<br>
   **Status**: *production*,
   **Details**: [[ExtTable]],
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html),<br>
@@ -102,8 +109,8 @@ See also
 
 1. **ThemeRoller Extension**<br>
   *Allow theming using [jQuery UI ThemeRoller](http://jqueryui.com/themeroller/)*<br>
-  **Status**: *alpha*,
-  **Details**: *n.a.*,
+  **Status**: *beta*,
+  **Details**: [[ExtThemeroller]],
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-themeroller.html),<br>
   **Deployment**: *jquery.fancytree.themeroller.js and part of jquery.fancytree-all.js*
 
