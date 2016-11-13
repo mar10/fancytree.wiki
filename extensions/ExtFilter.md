@@ -30,7 +30,7 @@ HTML markup.
 - **hideExpandedCounter**, type: {boolean}, default: true<br>
   Hide counter badge, when parent is expanded.
 
-- **hideExpanders**, type: {boolean}, default: true<br>
+- **hideExpanders**, type: {boolean}, default: false<br>
   Hide hideExpanders expanders if all child nodes are hidden by filter.
 
 - **highlight**, type: {boolean}, default: true<br>
