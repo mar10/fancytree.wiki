@@ -8,9 +8,11 @@
   - [[ext-dnd|ExtDnd]]
   - [[ext-edit|ExtEdit]]
   - [[ext-filter|ExtFilter]]
+  - [[ext-fixed|ExtFixed]]
   - [[ext-glyph|ExtGlyph]]
   - [[ext-persist|ExtPersist]]
   - [[ext-table|ExtTable]]
+  - [[ext-theming|ExtTheming]]
   - [[ext-wide|ExtWide]]
 * [[RFCs|SpecIndex]]
 * [API Reference ^](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)

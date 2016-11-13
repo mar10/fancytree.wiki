@@ -36,7 +36,7 @@ See also
   **Status**: *experimental, not fit for production*,
   **Details**: *n.a.*,
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html),<br>
-  **Deployment**: *jquery.fancytree.columnview.js (**not** part of jquery.fancytree-all.js)*
+  **Deployment**: *jquery.fancytree.columnview.js (**not** part of jquery.fancytree-all.js)
 
 1. **Drag'n'Drop Extension**<br>
   *Add Drag-and-Drop support.*<br>
@@ -64,7 +64,7 @@ See also
   **Status**: *experimental*,
   **Details**: [[ExtFixed]],
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-fixed.html),<br>
-  **Deployment**: *jquery.fancytree.fixed.js* (**not** part of jquery.fancytree-all.js)*
+  **Deployment**: *jquery.fancytree.fixed.js* (**not** part of jquery.fancytree-all.js)
 
 1. **Glyph Extension**<br>
   *Add classes to the node's `<span>` tags, so scalable vector icons like

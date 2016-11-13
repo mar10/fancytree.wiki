@@ -4,7 +4,8 @@
   * Examples: [see here](http://wwwendt.de/tech/fancytree/demo/sample-ext-themeroller.html)
 
 
-Add `ui-state-*` classes to nodes, so jQuery UI ThemeRoller style sheets can be applied.
+Add `ui-state-*` classes to nodes, so jQuery UI ThemeRoller style sheets can be
+applied.
 
 
 #### Options
@@ -90,5 +91,5 @@ $("#tree").fancytree({
     selectedClass: "ui-state-active"  // use same color as active node
   },
   ...
-  },
+},
 ```

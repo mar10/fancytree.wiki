@@ -1,6 +1,6 @@
 *About Fancytree filter extension.*
 
-  * Status: beta
+  * Status: production
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html)
 
 
@@ -12,8 +12,14 @@ HTML markup.
 
 #### Options
 
+**Note:** Some of these options can be overriden in the `options` argument of
+`filterNodes()` / `filterBranches()`.
+
 - **autoApply**, type: {boolean}, default: true<br>
   Re-apply last filter if lazy data is loaded.
+
+- **autoExpand**, type: {boolean}, default: true<br>
+  Temporarily expand matching node parents while filter is active.
 
 - **counter**, type: {boolean}, default: true<br>
   Show a badge with number of matching child nodes near parent icons.
@@ -24,15 +30,21 @@ HTML markup.
 - **hideExpandedCounter**, type: {boolean}, default: true<br>
   Hide counter badge, when parent is expanded.
 
+- **hideExpanders**, type: {boolean}, default: true<br>
+  Hide hideExpanders expanders if all child nodes are hidden by filter.
+
 - **highlight**, type: {boolean}, default: true<br>
   Highlight matches by wrapping inside <mark> tags.<br>
   Note that this only works if *filter* is passed as a string, but not when a
   custom matcher callback is used.
 
+- **leavesOnly**, type: {boolean}, default: false<br>
+  Match end nodes only.
+
 - **mode**, type: {string: 'dimm' | 'hide'}, default: 'dimm'<br>
   Defines if unmatched nodes are grayed out or hidden.
 
-- **nodata**, type: {boolean, string, object, function}, default: true<br>
+- **nodata**, type: {boolean|string|object|function}, default: true<br>
   Display a status node if the filtered tree would be empty.<br>
   A string will be used as title, but also a NodeData object or a callback is
   accepted.<br>
@@ -51,18 +63,15 @@ HTML markup.
 
 - `{integer} tree.filterBranches(filter, opts)`<br>
   Dimm or hide unmatched branches. Matching nodes are displayed *together with all descendants*.<br>
-  `filter: {function | string}`<br>
-  **NOTE:** another way to achieve this behavior is to use `tree.filterNodes()` and
+  **Note:** another way to achieve this behavior is to use `tree.filterNodes()` and
   return `"branch"` in response of the matcher-callback<br>
-  `opts {object}`, default: `{autoExpand: false}`.<br>
-  &nbsp;&nbsp;autoExpand: Temporarily expand matching node parents, while filter is active.
+  `filter: {function | string}`<br>
+  `opts {object}`, default: *Use global filter options*.
 
 - `{integer} tree.filterNodes(filter, opts)`<br>
   Dimm or hide unmatched nodes.<br>
   `filter: {function | string}`<br>
-  `opts {object}`, default: `{autoExpand: false, leavesOnly: false}`.<br>
-  &nbsp;&nbsp;autoExpand: Temporarily expand matching node parents, while filter is active.<br>
-  &nbsp;&nbsp;leavesOnly: Defines if only end nodes should be considered for matching.
+  `opts {object}`, default: *Use global filter options*.
 
 
 ### Example
@@ -80,10 +89,8 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.filte
 ```js
 $("#tree").fancytree({
   extensions: ["filter"],
-  filter: {
-    autoApply: true, // Re-apply last filter if lazy data is loaded
-    counter: true, // Show a badge with number of matching child nodes near parent icons
-    hideExpandedCounter: true, // Hide counter badge, when parent is expanded
+  filter: {  // override default settings
+    counter: false, // No counter badges
     mode: "hide"  // "dimm": Grayout unmatched nodes, "hide": remove unmatched nodes
   },
   ...
@@ -91,8 +98,7 @@ $("#tree").fancytree({
 // Case insensitive search for titles containing 'foo':
 $("#tree").fancytree("getTree").filterNodes("foo");
 
-// Pass additional options in order to restrict search to end nodes or 
-automatically expand matching nodes:
+// Pass additional options in order to override the default behavior:
 $("#tree").fancytree("getTree").filterNodes("foo", {autoExpand: true, leavesOnly: true});
 ```
 

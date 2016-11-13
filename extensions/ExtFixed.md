@@ -27,7 +27,7 @@ large tables.
 - `{integer} tree.filterBranches(filter, opts)`<br>
   Dimm or hide unmatched branches. Matching nodes are displayed *together with all descendants*.<br>
   `filter: {function | string}`<br>
-  **NOTE:** another way to achieve this behavior is to use `tree.filterNodes()` and
+  **Note:** another way to achieve this behavior is to use `tree.filterNodes()` and
   return `"branch"` in response of the matcher-callback<br>
   `opts {object}`, default: `{autoExpand: false}`.<br>
   &nbsp;&nbsp;autoExpand: Temporarily expand matching node parents, while filter is active.
