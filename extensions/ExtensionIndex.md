@@ -25,7 +25,7 @@ See also
   *Introduces `node.refKey`, which may occur multiple times in one tree (as 
   opposed to `key`, which must be unique).
   New methods `node.isClone()`, `node.getCloneList()` and `tree.getNodesByRef()`.*<br>
-  **Status**: *beta*,
+  **Status**: *production*,
   **Details**: [[ExtClones]],
   **Status**: *beta*,
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html),<br>
@@ -78,7 +78,7 @@ See also
 1. **Gridnav Extension**<br>
   *Add keyboard navigation to ext-table to support embedded `<input>` or 
   `<select>` controls.*<br>
-  **Status**: *beta*,
+  **Status**: *production*,
   **Details**: [[ExtTable]],
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-multi-ext.html),<br>
   **Deployment**: *jquery.fancytree.NAME.js and part of jquery.fancytree-all.js*
