@@ -59,13 +59,14 @@ See also
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html),<br>
   **Deployment**: *jquery.fancytree.filter.js and part of jquery.fancytree-all.js*
 
+<!--
 1. **Fixed Extension**<br>
   *Add fixed header rows and columns to ext-table.*<br>
   **Status**: *experimental*,
   **Details**: [[ExtFixed]],
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-fixed.html),<br>
   **Deployment**: *jquery.fancytree.fixed.js* (**not** part of jquery.fancytree-all.js)
-
+-->
 1. **Glyph Extension**<br>
   *Add classes to the node's `<span>` tags, so scalable vector icons like
   [Bootstrap Glyphicons](http://getbootstrap.com/components/)
