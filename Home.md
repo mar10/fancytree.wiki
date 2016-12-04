@@ -45,8 +45,10 @@ There are several ways to get the latest Fancytree release:
   1. If you use [npm Registry](https://www.npmjs.org/package/jquery.fancytree), 
      a simple <kbd>$ npm install jquery.fancytree</kbd> will download the latest 
      stable release.
-  1. Include a CDN link to [jsdelivr](http://www.jsdelivr.com/#!jquery.fancytree) 
-     or [cdnjs](https://cdnjs.com/libraries/jquery.fancytree) on your page.
+  1. Include a CDN link to [jsdelivr](http://www.jsdelivr.com/#!jquery.fancytree), 
+     [cdnjs](https://cdnjs.com/libraries/jquery.fancytree), or
+     [UNPKG](https://unpkg.com/jquery.fancytree@latest/dist/)
+     on your page.
   1. Open a release from the [release list](https://github.com/mar10/fancytree/releases)
      and download the complete source tree with documentation, tests, etc. by clicking
      <kbd>Source code (zip)</kbd>.
