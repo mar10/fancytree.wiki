@@ -36,14 +36,21 @@ See also
   **Status**: *experimental, not fit for production*,
   **Details**: *n.a.*,
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html),<br>
-  **Deployment**: *jquery.fancytree.columnview.js (**not** part of jquery.fancytree-all.js)
+  **Deployment**: *jquery.fancytree.columnview.js (**not** part of jquery.fancytree-all.js)*
 
-1. **Drag'n'Drop Extension**<br>
+1. **Drag'n'Drop Extension**, (jQuery UI based)<br>
   *Add Drag-and-Drop support.*<br>
   **Status**: *production*,
   **Details**: [[ExtDnd]],
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd.html),<br>
   **Deployment**: *jquery.fancytree.dnd.js and part of jquery.fancytree-all.js*
+
+1. **Drag'n'Drop Extension (html5)**, (native HTML5 based)<br>
+  *Add Drag-and-Drop support.*<br>
+  **Status**: *experimental*,
+  **Details**: [[ExtDnd5]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd5.html),<br>
+  **Deployment**: *jquery.fancytree.dnd5.js (**not** part of jquery.fancytree-all.js)*
 
 1. **Edit Extension**<br>
   *Inline editing for node titles.*<br>
@@ -59,14 +66,13 @@ See also
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html),<br>
   **Deployment**: *jquery.fancytree.filter.js and part of jquery.fancytree-all.js*
 
-<!--
 1. **Fixed Extension**<br>
   *Add fixed header rows and columns to ext-table.*<br>
   **Status**: *experimental*,
   **Details**: [[ExtFixed]],
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-fixed.html),<br>
   **Deployment**: *jquery.fancytree.fixed.js* (**not** part of jquery.fancytree-all.js)
--->
+
 1. **Glyph Extension**<br>
   *Add classes to the node's `<span>` tags, so scalable vector icons like
   [Bootstrap Glyphicons](http://getbootstrap.com/components/)

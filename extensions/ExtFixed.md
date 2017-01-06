@@ -4,7 +4,7 @@
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-fixed.html)
 
 
-Allow to define top rows and left columns tha remain visible while scrolling 
+Allow to define top rows and left columns that remain visible while scrolling 
 large tables.
 
 **Note:** This plugin requires the `ext-table` extension.
@@ -13,7 +13,6 @@ large tables.
 #### Options
 
 - **fixCols**, type: {integer|bool}, default: true<br>
-  Re-apply last filter if lazy data is loaded.
 
 
 #### Events

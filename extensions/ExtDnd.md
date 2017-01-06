@@ -1,13 +1,17 @@
-*About Fancytree drag-and-drop extension.*
+*About Fancytree drag-and-drop extension (jQuery UI based).*
 
-  * Status: beta
+  * Status: production
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd.html)
+
+
+> **Note:** There is also a HTML5-based version available (still experimental).
+See [[ExtDnd5]] for details.
 
 
 Add Drag-and-Drop support:
 
   * Drag nodes inside one tree, i.e. re-order.
-  * Drag nodes between trees.
+  * Drag nodes between different trees on the same page.
   * Drop standard [jQuery UI draggables](http://jqueryui.com/draggable/) on tree nodes.
   * Drop tree nodes on standard [jQuery UI droppables](http://jqueryui.com/droppable/).
 
@@ -117,7 +121,7 @@ $("#tree").fancytree({
       return true;
     },
     dragExpand: function(node, data) {
-      // return false to prevent auto-expanding parents on hover
+      // return false to prevent auto-expanding data.node on hover
     },
     dragOver: function(node, data) {
     },
@@ -174,6 +178,7 @@ The container should also be sized by a custom rule, for example:
 ```css
 ul.fancytree-container {
     height: 200px;
+    overflow-y: auto;
 }
 ```
 
