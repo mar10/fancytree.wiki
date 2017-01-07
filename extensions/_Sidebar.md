@@ -6,6 +6,7 @@
   - [[Writing|ExtensionWriting]]
   - [[ext-clones|ExtClones]]
   - [[ext-dnd|ExtDnd]]
+  - [[ext-dnd5|ExtDnd5]]
   - [[ext-edit|ExtEdit]]
   - [[ext-filter|ExtFilter]]
   - [[ext-fixed|ExtFixed]]

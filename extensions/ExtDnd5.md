@@ -6,18 +6,20 @@
 
 Add Drag-and-Drop support:
 
-  * Compatible with the [HTML Drag and Drop API][1]
+  * Compatible with the [HTML Drag and Drop API][1].
   * Drag nodes inside one tree, i.e. re-order, move, or copy.
   * Drag nodes between different trees (even on different iframes, windows or pages).
   * Any element that has the `draggable="true"`attribute set may be dropped over
     a Fancytree node.
-  * Drop a Fancytree node on any element that implements the [HTML Drag and Drop API][1]
+  * Drop a Fancytree node on any element that implements the [HTML Drag and Drop API][1].
+  * Requires IE 10 or later.
 
-**Note:** There is also another extension available that adds drag-and-drop
-support using the [jQuery UI draggable](http://jqueryui.com/draggable/) and 
+**Note:** There is also another extension (`[[ext-dnd|ExtDnd]]`) available that 
+implements drag-and-drop support using the 
+[jQuery UI draggable](http://jqueryui.com/draggable/) and
 [jQuery UI droppable](http://jqueryui.com/droppable/) API.
 
-### Example
+### Usage
 
 In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.dnd5.js`:
 
@@ -29,7 +31,7 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.dnd5.
   <script src="js/jquery.fancytree.dnd5.js"></script>
 ```
 
-Enable `dnd` extension and pass options:
+Enable `dnd5` extension and pass options:
 
 ```js
 $("#tree").fancytree({
@@ -51,7 +53,7 @@ $("#tree").fancytree({
     // Events (drop support)
     dragEnter: null,       // Callback(targetNode, data), return true, to enable dnd drop
     dragOver: $.noop,      // Callback(targetNode, data)
-    dragExpand: $.noop,    // Callback(targetNode, data), return false to prevent autoExpand
+    dragExpand: $.noop,    // Callback(targetNode, data)
     dragDrop: $.noop,      // Callback(targetNode, data)
     dragLeave: $.noop      // Callback(targetNode, data)
   },
@@ -59,19 +61,20 @@ $("#tree").fancytree({
 });
 ```
 
-All callback methods are passed a `data` object:
+All callback methods are passed a [`data` object](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/global.html#EventData):
+
 ```js
 {
-    node: ...,
-    tree: ...,
-    options: ...,
-    originalEvent: ...,
-    otherNode: ..., 
-    hitMode: ...,               // 'over', 'after', 'before'
-    dataTransfer: dataTransfer, // access drag data, drag iamge, and drop-effect
-    dropEffect: (string),       // set by dragend and drop ('move', 'copy', or 'link')
-    isCancelled: (boolean),     // set by dragend and drop
-    
+  node: {FancytreeNode},        // The node that the event refers to (also passed as first argument)
+  tree: {Fancytree},            // The tree that the event refers to
+  options: {object},            // Plugin options accessible as `options.dnd5`
+  originalEvent: {Event},       // The original jQuery Event that caused this callback
+  widget: {object},             // The jQuery UI tree widget
+  otherNode: {FancytreeNode},   // If applicable: the other node, e.g. drop source, ...
+  dataTransfer: {DataTransfer}, // Access drag data, drag iamge, and drop-effect
+  dropEffect: {string},         // Set by dragend and drop ('move', 'copy', or 'link')
+  hitMode: {string},            // 'over', 'after', 'before'
+  isCancelled: {boolean},       // Set by dragend and drop
 }
 ```
 
@@ -89,24 +92,50 @@ $("#tree").fancytree({
     preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
     preventVoidMoves: true, // Prevent dropping nodes 'before self', etc.
 
+    // --- Drag Support --------------------------------------------------------
+
     dragStart: function(node, data) {
-      // This function MUST be defined to enable dragging for the tree.
-      // Return false to cancel dragging of node.
+      // Called when user starts dragging `node`.
+      // This method MUST be defined to enable dragging for tree nodes.
+      //
+      // We can
+      //   Add or modify the drag data using `data.dataTransfer.setData()`
+      //   Return false to cancel dragging of `node`.
+
+      // For example:
 //    if( data.originalEvent.shiftKey ) ...          
 //    if( node.isFolder() ) { return false; }
       return true;
     },
+    dragDrag: function(node, data) {
+      // Called every few microseconds while `node` is dragged.
+      // Implementation of this callback is optional and rarely required.
+    },
+    dragEnd: function(node, data) {
+      // Called when the drag operation has terminated.
+      // Check `data.isCancelled` to see if a drop ocurred.
+      // Implementation of this callback is optional and rarely required.
+    },
+
+    // --- Drop Support --------------------------------------------------------
+
     dragEnter: function(node, data) {
-      /* data.otherNode may be null for non-fancytree droppables.
-       * Return false to disallow dropping on node. In this case
-       * dragOver and dragLeave are not called.
-       * Return 'over', 'before, or 'after' to force a hitMode.
-       * Return ['before', 'after'] to restrict available hitModes.
-       * Any other return value will calc the hitMode from the cursor position.
-       */
+      // Called when s.th. is dragged over `node`.
+      // `data.otherNode` may be null for non-fancytree droppables.
+      //
+      // We may
+      //   Set `data.dataTransfer.effectAllowed` and `.dropEffect`
+      //   Call `data.dataTransfer.setDragImage()`
+      //
+      // Return
+      //   - false to prevent dropping (dragOver and dragLeave are not called)
+      //   - a list (e.g. ["before", "after"]) to restrict available hitModes
+      //   - "over", "before, or "after" to force a hitMode
+      //   - Any other return value will calc the hitMode from the cursor position.
+
       // Example:
-      // Prevent dropping a parent below another parent (only sort
-      // nodes under the same parent):
+      // Prevent dropping a parent below another parent (only sort nodes under 
+      // the same parent):
 //    if(node.parent !== data.otherNode.parent){
 //      return false;
 //    }
@@ -117,24 +146,54 @@ $("#tree").fancytree({
       // Accept everything:
       return true;
     },
-    dragExpand: function(node, data) {
-      // return false to prevent auto-expanding data.node on hover
-    },
     dragOver: function(node, data) {
+      // Called every while s.th. is dragged over `node`.
+      // `data.hitMode` contains the calculated insertion point, based on cursor
+      // position and the response of `dragEnter`.
+      //
+      // We may
+      //   Override `data.hitMode`
+      //   Set `data.dataTransfer.effectAllowed` and `.dropEffect`
+      //   Call `data.dataTransfer.setDragImage()`
+    },
+    dragExpand: function(node, data) {
+      // Called when a dragging cursor lingers over a parent node.
+      // (Optional) Return false to prevent auto-expanding `node`.
     },
     dragLeave: function(node, data) {
-    },
-    dragStop: function(node, data) {
+      // Called when s.th. is no longer dragged over `node`.
+      // Implementation of this callback is optional and rarely required.
     },
     dragDrop: function(node, data) {
       // This function MUST be defined to enable dropping of items on the tree.
-      // data.hitMode is 'before', 'after', or 'over'.
-      // We could for example move the source to the new target:
+      //
+      // The source data is provided in several formats:
+      //   `data.otherNode` (null if it's not a FancytreeNode from the same page)
+      //   `data.otherNodeData` (Json object; null if it's not a FancytreeNode)
+      //   `data.dataTransfer.getData()`
+      //
+      // We may access some meta data to decide what to do:
+      //   `data.hitMode` ("before", "after", or "over").
+      //   `data.dataTransfer.dropEffect`,`.effectAllowed`
+      //   `data.originalEvent.shiftKey`, ...
+      //
+      // Example:
+      // Move or copy the source to the new target:
       data.otherNode.moveTo(node, data.hitMode);
+      // Example:
+      // Expand target node when a child was created:
+      node.setExpanded();
     }
   }
 });
 ```
+
+#### Status Classes
+
+By default, some classes are added to the nodes, to enable visual feedback:
+
+  * TODO
+
 
 # Recipes
 
