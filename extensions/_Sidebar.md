@@ -13,7 +13,7 @@
   - [[ext-glyph|ExtGlyph]]
   - [[ext-persist|ExtPersist]]
   - [[ext-table|ExtTable]]
-  - [[ext-theming|ExtTheming]]
+  - [[ext-themeroller|ExtThemeroller]]
   - [[ext-wide|ExtWide]]
 * [[RFCs|SpecIndex]]
 * [API Reference ^](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/)
