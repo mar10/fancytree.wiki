@@ -162,5 +162,5 @@ tree.filterNodes(function(node) {
   }
 }
 });
-
+```
 Another example [found here](https://github.com/mar10/fancytree/issues/551#issuecomment-238780834).
