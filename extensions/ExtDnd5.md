@@ -46,7 +46,7 @@ $("#tree").fancytree({
     preventVoidMoves: true,      // Prevent dropping nodes 'before self', etc.
     scroll: true,                // Enable auto-scrolling while dragging
     scrollSensitivity: 20,       // Active top/bottom margin in pixel
-    scrollSpeed: 20,             // Pixel per event
+    scrollSpeed: 5,              // Pixel per event
     // Events (drag support)
     dragStart: null,       // Callback(sourceNode, data), return true, to enable dnd drag
     dragDrag: $.noop,      // Callback(sourceNode, data)
@@ -179,9 +179,27 @@ $("#tree").fancytree({
       //   `data.originalEvent.shiftKey`, ...
       //
       // Example:
-      // Move or copy the source to the new target:
-      data.otherNode.moveTo(node, data.hitMode);
-      // Example:
+
+      var transfer = data.dataTransfer;
+
+      node.debug("drop", data);
+
+      if( data.otherNode ) {
+        // Drop another Fancytree node from same frame
+        // (maybe from another tree however)
+        var sameTree = (data.otherNode.tree === data.tree);
+
+        data.otherNode.moveTo(node, data.hitMode);
+      } else if( data.otherNodeData ) {
+        // Drop Fancytree node from different frame or window, so we only have
+        // JSON representation available
+        node.addChild(data.otherNodeData, data.hitMode);
+      } else {
+        // Drop a non-node
+        node.addNode({
+          title: transfer.getData("text")
+        }, data.hitMode);
+      }
       // Expand target node when a child was created:
       node.setExpanded();
     }
