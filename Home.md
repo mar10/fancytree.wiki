@@ -49,6 +49,8 @@ There are several ways to get the latest Fancytree release:
      [cdnjs](https://cdnjs.com/libraries/jquery.fancytree), or
      [UNPKG](https://unpkg.com/jquery.fancytree@latest/dist/)
      on your page.
+  1. With a little configuration, Fancytreecan also be 
+     [included using AMD / require.js](https://github.com/mar10/fancytree/issues/603#issuecomment-279638693).
   1. Open a release from the [release list](https://github.com/mar10/fancytree/releases)
      and download the complete source tree with documentation, tests, etc. by clicking
      <kbd>Source code (zip)</kbd>.
@@ -98,8 +100,8 @@ The most simple way to create a tree is like that:
 <head>
   [...]
   <!-- Include jQuery and jQuery UI -->
-  <script src="//code.jquery.com/jquery-1.12.1.min.js"></script>
-  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
+  <script src="//code.jquery.com/jquery-3.1.1.min.js"></script>
+  <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
   <!-- Include Fancytree skin and library -->
   <link href="fancytree/skin-win8/ui.fancytree.min.css" rel="stylesheet">
   <script src="fancytree/jquery.fancytree-all.min.js"></script>
