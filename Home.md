@@ -5,7 +5,7 @@
   * Lazy loading and very efficient and performant handling of large data sets
   * Keyboard navigation
   * (Hierarchical) selection and checkboxes
-  * Table view (gridview)
+  * Table view (treegrid)
   * Drag and drop
   * Persistence of expansion, selection and active state
   * Inline editing

@@ -1,6 +1,6 @@
 *About Fancytree drag-and-drop extension (HTML5 based).*
 
-  * Status: experimental
+  * Status: beta
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd5.html)
 
 
@@ -39,14 +39,17 @@ $("#tree").fancytree({
   extensions: ["dnd5"],
   dnd5: {
     // Available options with their default:
-    autoExpandMS: 1500,  // Expand nodes after n milliseconds of hovering.
-    preventForeignNodes: false,  // Prevent dropping nodes from different Fancytrees
-    preventNonNodes: false,      // Prevent dropping items other than Fancytree nodes
-    preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
-    preventVoidMoves: true,      // Prevent dropping nodes 'before self', etc.
-    scroll: true,                // Enable auto-scrolling while dragging
-    scrollSensitivity: 20,       // Active top/bottom margin in pixel
-    scrollSpeed: 5,              // Pixel per event
+    autoExpandMS: 1500,      // Expand nodes after n milliseconds of hovering.
+    dropMarkerOffsetX: -24,  // absolute position offset for .fancytree-drop-marker
+                             // relatively to ..fancytree-title (icon/img near a node accepting drop)
+    dropMarkerInsertOffsetX: -16, // additional offset for drop-marker with hitMode = "before"/"after"
+    preventForeignNodes: false,   // Prevent dropping nodes from different Fancytrees
+    preventNonNodes: false,       // Prevent dropping items other than Fancytree nodes
+    preventRecursiveMoves: true,  // Prevent dropping nodes on own descendants
+    preventVoidMoves: true,       // Prevent dropping nodes 'before self', etc.
+    scroll: true,                 // Enable auto-scrolling while dragging
+    scrollSensitivity: 20,        // Active top/bottom margin in pixel
+    scrollSpeed: 5,               // Pixel per event
     // Events (drag support)
     dragStart: null,       // Callback(sourceNode, data), return true, to enable dnd drag
     dragDrag: $.noop,      // Callback(sourceNode, data)

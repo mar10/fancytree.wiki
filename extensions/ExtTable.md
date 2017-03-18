@@ -122,7 +122,7 @@ $("#tree").fancytree({
 		var node = data.node,
 			$tdList = $(node.tr).find(">td");
 
-		// Make the title cell span the remaining columns, if it's a folder:
+		// Make the title cell span the remaining columns if it's a folder:
 		if( node.isFolder() ) {
 			$tdList.eq(2)
 				.prop("colspan", 3)

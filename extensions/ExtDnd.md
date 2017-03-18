@@ -38,6 +38,9 @@ $("#tree").fancytree({
     autoExpandMS: 1000,   // Expand nodes after n milliseconds of hovering
     draggable: null,      // Additional options passed to jQuery UI draggable
     droppable: null,      // Additional options passed to jQuery UI droppable
+    dropMarkerOffsetX: -24,  // absolute position offset for .fancytree-drop-marker
+                             // relatively to ..fancytree-title (icon/img near a node accepting drop)
+    dropMarkerInsertOffsetX: -16, // additional offset for drop-marker with hitMode = "before"/"after"
     focusOnClick: false,  // Focus, although draggable cancels mousedown event (#270)
     preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
     preventVoidMoves: true,      // Prevent dropping nodes 'before self', etc.
