@@ -3,6 +3,7 @@
 * [[Overview|Home]]
 * [[Extensions|ExtensionIndex]]
 * [[RFCs|SpecIndex]]
+  - [[SpecAmd]] `*`
   - [[SpecAria]] `*`
   - [[SpecExtensions]] `*`
   - [[SpecFilter]] `*`
