@@ -180,22 +180,22 @@ There are several ways to define the actual node structure:
     ```
 
   3. Define a `<ul>/<li>` markup structure inside the tree's `<div>` tag.
-    ```js
-    $("#tree").fancytree();
-    ```
-    ```html
-    <div id="tree">
-      <ul id="treeData" style="display: none;">
-        <li id="1">Node 1
-        <li id="2" class="folder">Folder 2
-          <ul>
-            <li id="3">Node 2.1
-            <li id="4">Node 2.2
-          </ul>
-      </ul>
-    </div>
-      ...
-    ```
+     ```js
+     $("#tree").fancytree();
+     ```
+     ```html
+     <div id="tree">
+       <ul id="treeData" style="display: none;">
+         <li id="1">Node 1
+         <li id="2" class="folder">Folder 2
+           <ul>
+             <li id="3">Node 2.1
+             <li id="4">Node 2.2
+           </ul>
+       </ul>
+     </div>
+       ...
+     ```
 
 For more information see also [[TutorialLoadData]] and the
 [online demo](http://wwwendt.de/tech/fancytree/demo/sample-source.html).
