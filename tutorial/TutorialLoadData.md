@@ -361,6 +361,8 @@ Assume this data format:
 }
 ```
 
+We can now convert this data in the `postProcess` event:
+
 ```js
 function convertData(childList) {
     var parent,
