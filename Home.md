@@ -98,8 +98,8 @@ The most simple way to create a tree is like that:
 <head>
   [...]
   <!-- Include jQuery and jQuery UI -->
-  <script src="//code.jquery.com/jquery-1.12.1.min.js"></script>
-  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
+  <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
   <!-- Include Fancytree skin and library -->
   <link href="fancytree/skin-win8/ui.fancytree.min.css" rel="stylesheet">
   <script src="fancytree/jquery.fancytree-all.min.js"></script>
