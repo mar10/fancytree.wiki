@@ -2,13 +2,15 @@
 
 ### Main Features
 
-  * Lazy loading and very efficient and performant handling of large data sets
+  * Lazy loading and efficient and performant handling of large data sets
   * Keyboard navigation
+  * WAI-ARIA compliant
+  * Table view support (aka tree grid)
   * (Hierarchical) selection and checkboxes
-  * Table view (treegrid)
-  * Drag and drop
-  * Persistence of expansion, selection and active state
+  * Drag and drop (html5 or jQuery UI based)
   * Inline editing
+  * Searching and filtering
+  * Persistence of expansion, selection, and active state
   * Themable (comes with WinXP, Win7, Win8, OS X Lion, and Glyph samples)
   * The tree behaves like a single form control, i.e. it is 'tabbable' 
     ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
@@ -199,6 +201,51 @@ There are several ways to define the actual node structure:
 
 For more information see also [[TutorialLoadData]] and the
 [online demo](http://wwwendt.de/tech/fancytree/demo/sample-source.html).
+
+
+### Dynamic Options
+
+Some node options can be defined in a flexible way using a dynamic pattern.
+
+Consider for example the `checkbox` option, which may be true, false, or
+"radio". If ommitted, it will default to false.
+
+Globally enabling checkboxes for all nodes can be configured like so:
+
+```js
+  $("#tree").fancytree({
+    checkbox: true,
+    source: {url: "/mySource"},
+    ...
+```
+
+This global setting may be overridden per node by the concrete source data, 
+if a property of the same name is present:
+
+```json
+[{"title": "Node 1"},
+ {"title": "Node 2", "checkbox": false},
+ {"title": "Node 3", "checkbox": "radio"}
+ ]
+```
+
+If the global setting is a callback, it will be called for every node, thus
+allowing to dynamically define option values:
+
+```js
+  $("#tree").fancytree({
+    checkbox: function(event, data) {
+      return data.node.isFolder() ? false : true;
+    },
+    tooltip: function(event, data) {
+      return data.node.title + " (" + data.node.key + ")";
+    },
+    ...
+```
+
+Currently the following options are evaluated as dynamic options:  
+`checkbox`, `icon`, `tooltip`, `unselectable`, `unselectableIgnore`,
+`unselectableStatus`.
 
 
 ### Event Handling

@@ -199,7 +199,7 @@ clarify things.
 <tr><td><pre>
   node.addChildren({
     title: "n.a.", 
-    hideCheckbox: true, 
+    checkbox: false, 
     icon: false, 
     selected: true, 
     nodeStatus: "empty", 

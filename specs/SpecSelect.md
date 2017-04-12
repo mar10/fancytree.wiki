@@ -24,10 +24,10 @@ Yet there are still open questions, so this feature is open for discussion and t
       No, one, or more nodes may be selected at any time.
     - **3: multi-hier**  
       No, one, or more nodes may be selected at any time.  
-      In this mode only the selection status of **end nodes** (i.e. leaves) is relevant!.  
+      In this mode only the selection status of **end nodes** (i.e. leaves) is relevant.  
       (De)selecting a parent node will (de)select *all* children.  
-      If some (but not all) descendants of a node are selected, this node is displayed as 'partly
-      selected'
+      If some (but not all) descendants of a node are selected, this node is displayed
+      as 'partly selected'.
 
 
 ## Diskussion
@@ -133,8 +133,11 @@ select event handlers.
 Selection behavior is controlled by several options:
 
 - Tree options `.selectMode`, `.checkbox`
-- Node options `.selected`, `.partsel`, `.unselectable`, `.unselectableStatus`,
-  `.hideCheckbox`
+  `.unselectable`, `.unselectableIgnore`, `.unselectableStatus`,
+- Node options 
+  `checkbox`
+  `.selected`, `.partsel`,
+  `.unselectable`, `.unselectableIgnore`, `.unselectableStatus`,
 - Node methods `.setSelected()`, `.isSelected()`
 - Tree methods `.getSelectedNodes()`, `.fixSelection3AfterClick()`, 
   `.fixSelection3FromEndNodes()`
@@ -144,9 +147,12 @@ A node is considered *selected* if, and only if `node.selected === true`.<br>
 The preferred way to access this property is by `node.setSelected(bool)`
 and `node.isSelected()`.
 
-TODO: hideCheckbox => checkbox: false | "radio"?
+NOTE: partsel is alway true if selected is true. 
+      It should only be considered for unselected nodes.
+TODO: hideCheckbox => checkbox: false | true | "radio"
 TODO: option `radiogroup` 
 TODO: #715: local configuration of tri-state behavior
+TODO: unselectableIgnore implies unselectable
 
 ### 'unselectable' nodes
 
