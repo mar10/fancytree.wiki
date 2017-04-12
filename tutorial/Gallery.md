@@ -23,11 +23,10 @@ NOTE: icon maximum width/height should be 200px. Adjust the smaller dimension to
 Blogory.org/python is the world's largest Python directory.  Soon it will be the world's largest iPhone Directory.  Blogory is a curated directory (ontology) of links, youtube videos, blog postings and categories. It is organized as a tree, and uses FancyTree to manage and display the tree. 
 </p>
 <p>You can read more about how I use FancyTree 
-<a href="http://blogory.org/fancytree-use-on-blogory-design-notes">here</a>.</p>
-
-    </td>
-  </tr>
-
+<a href="http://blogory.org/fancytree-use-on-blogory-design-notes">here</a>.
+</p>
+</td>
+</tr>
   <tr>
     <td>
       <a href="https://github.com/jlaustill/Filemanager-2.0">
@@ -44,6 +43,6 @@ FM2 is an open-source file manager released under MIT license. It is an alternat
 <p>You can see how I use FancyTree by checking out the custom binding I wrote for it.
 <a href="https://github.com/jlaustill/Filemanager-2.0/blob/master/app/fancytree.binding.js">here</a>.</p>
 
-    </td>
-  </tr>
+</td>
+</tr>
 </table>
