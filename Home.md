@@ -207,6 +207,8 @@ For more information see also [[TutorialLoadData]] and the
 
 Some node options can be defined in a flexible way using a dynamic pattern.
 
+**Note:** most of this is only available with v2.23
+
 Consider for example the `checkbox` option, which may be true, false, or
 "radio". If ommitted, it will default to false.
 
