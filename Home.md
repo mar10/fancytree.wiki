@@ -30,12 +30,18 @@ going on.
 Requirements:
 
   * jQuery 1.7+ (1.11+ recommended)
-  * jQuery UI 1.8.6+ (1.11+ recommended)<br>
+  * The distribution contains `jquery.fancytree-all-deps.min.js`, which already
+    includes the minimal required subset of jQuery UI dependencies.
+    So the only external depency is jQuery.<br>
+    Optionally, if your project is already including jQuery UI anyway, use
+    `jquery.fancytree-all.min.js` instead (requires jQuery UI 1.8.6+, 
+    1.11+ recommended)<br>
     If a [custom download](https://jqueryui.com/download/) is used, 
-    at least the follwing components should be included:<br>
-    'UI Core',<br>
-    'Effects': 'Effects Core', 'Blind Effect'<br>
-    The dnd extension also requires 'Interactions': 'Draggable', 'Droppable'
+    at least the follwing components must be included:<br>
+    widget.js, position.js, keycode.js, scroll-parent.js, unique-id.js, 
+    effect.js, effects/effect-blind.js<br>
+    The dnd extension (but not the dnd5 extension) also requires 
+    'Interactions': 'Draggable', 'Droppable'.
 
 
 There are several ways to get the latest Fancytree release:
@@ -50,7 +56,9 @@ There are several ways to get the latest Fancytree release:
      [UNPKG](https://unpkg.com/jquery.fancytree@latest/dist/)
      on your page.
   1. With a little configuration, Fancytreecan also be 
-     [included using AMD / require.js](https://github.com/mar10/fancytree/issues/603#issuecomment-279638693).
+     [included using AMD / require.js](https://github.com/mar10/fancytree/issues/603#issuecomment-279638693).<br>
+     It is recommended to use `jquery.fancytree-all-deps.min.js`, so the distinct
+     jQuery UI dependencies don't need to be listed as external requirement.
   1. Open a release from the [release list](https://github.com/mar10/fancytree/releases)
      and download the complete source tree with documentation, tests, etc. by clicking
      <kbd>Source code (zip)</kbd>.
@@ -74,8 +82,11 @@ fancytree/
    ├─ jquery.fancytree-all.js              Library with most extensions (uncompressed)
    ├─ jquery.fancytree-all.min.js          Library with most extensions, minified 
    │                                         and with AMD support. This is what you 
-   │                                         would use for production 
+   │                                         would use for production IF you want
+   │                                         to include jQuery UI separately.
    │                                         (maybe removing unwanted extensions)
+   ├─ jquery.fancytree-all-deps.min.js     This library additionally includes the
+   │                                         required parts of jQuery UI.
    ├─ skin-common.less                     Shared CSS, used by stock themes
    ├─ src/                                 This folder contains all single extensions
    ├─ skin-NAME/                           CSS styles for the stock theme NAME
