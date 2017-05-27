@@ -112,12 +112,11 @@ The most simple way to create a tree is like that:
 ```html
 <head>
   [...]
-  <!-- Include jQuery and jQuery UI -->
+  <!-- Include jQuery -->
   <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
-  <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
   <!-- Include Fancytree skin and library -->
   <link href="fancytree/skin-win8/ui.fancytree.min.css" rel="stylesheet">
-  <script src="fancytree/jquery.fancytree-all.min.js"></script>
+  <script src="fancytree/jquery.fancytree-all-deps.min.js"></script>
   <!-- Initialize the tree when page is loaded -->
   <script type="text/javascript">
     $(function(){
