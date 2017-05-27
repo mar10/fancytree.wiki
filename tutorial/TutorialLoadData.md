@@ -43,8 +43,10 @@ $("#tree").fancytree({
 };
 ```
 
-The following attributes are available as 'node.*PROPERTY*':
-`expanded`, `extraClasses`, `folder`, `hideCheckbox`, `key`, `lazy`, `selected`, `title`, `tooltip`, `unselectable`.
+The following attributes are available as 'node.*PROPERTY*':  
+`checkbox`, `expanded`, `extraClasses`, `folder`, `icon`, `key`, `lazy`,
+`refKey`, `selected`, `statusNodeType`, `title`, `tooltip`,
+`unselectable`, `unselectableIgnore`, `unselectableStatus`.
 
 All other fields are considered *custom* and will be added to the nodes `data`
 object as 'node.data.*PROPERTY*' (e.g. 'node.data.myOwnAttr').
@@ -330,9 +332,38 @@ This example converts a flat list of tasks into the nested structure that
 Fancytree expects.
 Every task has an `id` property and an optional `parent` property to define 
 hierarchical relationship. Child order is defined by a `position` property and
-may differ from appearance in the flat list. (This example is taken from
-the [Google Tasks API](https://developers.google.com/google-apps/tasks/v1/reference/tasks),
-see also [issue 431](https://github.com/mar10/fancytree/issues/431).)
+may differ from appearance in the flat list.
+
+This example is taken from the [Google Tasks API](https://developers.google.com/google-apps/tasks/v1/reference/tasks), see also [issue 431](https://github.com/mar10/fancytree/issues/431).  
+Assume this data format:
+
+```json
+{
+  "kind": "tasks#tasks",
+  "items": [{
+    "kind": "tasks#task",
+    "id": "MTYwNzEzNjc2OTEyMDI1MzcwNzM6ODUwNjk4NTgzOjExMTkyODk2MjA",
+    "title": "Task 01",
+    "position": "00000000002147483647",
+    "status": "needsAction"
+  }, {
+    "kind": "tasks#task",
+    "id": "MTYwNzEzNjc2OTEyMDI1MzcwNzM6ODUwNjk4NTgzOjg4ODk2MDI0MQ",
+    "title": "Children of Task 01",
+    "parent": "MTYwNzEzNjc2OTEyMDI1MzcwNzM6ODUwNjk4NTgzOjExMTkyODk2MjA",
+    "position": "00000000002147483647",
+    "status": "needsAction"
+  }, {
+    "kind": "tasks#task",
+    "id": "MTYwNzEzNjc2OTEyMDI1MzcwNzM6ODUwNjk4NTgzOjEwNzM4NjYzMw",
+    "title": "Task 02",
+    "position": "00000000003500526173",
+    "status": "completed"
+  } ]
+}
+```
+
+We can now convert this data in the `postProcess` event:
 
 ```js
 function convertData(childList) {
@@ -366,7 +397,7 @@ function convertData(childList) {
         }
         return c;  // Keep top-level nodes
     });
-    // Pass 3: sort chldren by 'position'
+    // Pass 3: sort children by 'position'
     $.each(childList, function(i, c){
         if( c.children && c.children.length > 1 ) {
             c.children.sort(function(a, b){

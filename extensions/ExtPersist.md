@@ -46,6 +46,9 @@ preselected nodes.
 - **expandLazy**, type: {boolean}, default: false<br>
   *true*: recursively expand and load lazy nodes.
 
+- **expandOpts**, type: {object}, default: {noAnimation: false, noEvents: false}<br>
+  Optional `opts` argument passed to setExpanded(true, opts).
+
 - **fireActivate**, type: {boolean}, default: true<br>
   *false*: suppress `activate` event after active node was restored.
 
@@ -67,10 +70,13 @@ preselected nodes.
 
 #### Events
 
+- **beforeRestore**<br>
+  Fired before tree status is restored. Return `false` to prevent default processing.
+
 - **restore**<br>
   Fired after tree status is restored.
 
-
+  
 #### Methods
 
 - `{void} tree.clearCookies(types)`<br>
@@ -90,8 +96,8 @@ In addition to jQuery, jQueryUI and Fancytree, include
 ) and `jquery.fancytree.persist.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-1.12.1.min.js"></script>
-  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
+  <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
   <script src="//cdnjs.cloudflare.com/ajax/libs/js-cookie/2.0.1/js.cookie.min.js"></script>
 
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
@@ -117,6 +123,7 @@ $("#tree").fancytree({
       secure: false
     },
     expandLazy: false, // true: recursively expand and load lazy nodes
+    expandOpts: undefined, // optional `opts` argument passed to setExpanded()
     overrideSource: true,  // true: cookie takes precedence over `source` data attributes.
     store: "auto",     // 'cookie': use cookie, 'local': use localStore, 'session': use sessionStore
     types: "active expanded focus selected"  // which status types to store
@@ -183,7 +190,7 @@ $("#tree").fancytree({
     url: "getTreeNodes",
     data: {rootKey: "root"}
   }, 
-  lazyLoad: function(event, data){
+  lazyLoad: {
     url: "getTreeNodes",
     data: {rootKey: data.node.key}
   }, 

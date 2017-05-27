@@ -31,6 +31,9 @@ the *ext-wide* plugin.
   Width of margin between two icons, or right icon and title. Used to calculate 
   the title indentation.
   
+- **labelSpacing**, type: {string}, optional, default: "3px"<br>
+  Left padding of label title.
+  
 - **levelOfs**, type: {string}, optional, default: *guess from css* (typically "16px")<br>
   Indentation per level. Used to calculate the title indentation.
 
@@ -50,9 +53,9 @@ the *ext-wide* plugin.
 In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.wide.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-1.12.1.min.js"></script>
-  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
-  <link href="skin-win7/ui.fancytree.css" rel="stylesheet">
+  <script src="//code.jquery.com/jquery-3.1.1.min.js"></script>
+  <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+  <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
   <script src="js/jquery.fancytree.js"></script>
   <script src="js/jquery.fancytree.wide.js"></script>
 ```
@@ -61,6 +64,10 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.wide.
 $("#tree").fancytree({
   extensions: ["wide"],
   wide: {
+    iconWidth: null,     // Adjust this if @fancy-icon-width != "16px"
+    iconSpacing: null,   // Adjust this if @fancy-icon-spacing != "3px"
+    labelSpacing: null,  // Adjust this if padding between icon and label != "3px"
+    levelOfs: null       // Adjust this if ul padding != "16px"
   },
   ...
 });

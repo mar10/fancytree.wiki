@@ -66,8 +66,8 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.table
 and optionally `jquery.fancytree.gridnav.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-1.12.1.min.js"></script>
-  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
+  <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
   <script src="js/jquery.fancytree.js"></script>
   <script src="js/jquery.fancytree.gridnav.js"></script>
@@ -122,7 +122,7 @@ $("#tree").fancytree({
 		var node = data.node,
 			$tdList = $(node.tr).find(">td");
 
-		// Make the title cell span the remaining columns, if it's a folder:
+		// Make the title cell span the remaining columns if it's a folder:
 		if( node.isFolder() ) {
 			$tdList.eq(2)
 				.prop("colspan", 3)

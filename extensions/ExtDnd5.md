@@ -1,6 +1,6 @@
 *About Fancytree drag-and-drop extension (HTML5 based).*
 
-  * Status: experimental
+  * Status: beta
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd5.html)
 
 
@@ -25,8 +25,8 @@ implements drag-and-drop support using the
 In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.dnd5.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-1.12.1.min.js"></script>
-  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
+  <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
   <script src="js/jquery.fancytree.js"></script>
   <script src="js/jquery.fancytree.dnd5.js"></script>
@@ -39,14 +39,17 @@ $("#tree").fancytree({
   extensions: ["dnd5"],
   dnd5: {
     // Available options with their default:
-    autoExpandMS: 1500,  // Expand nodes after n milliseconds of hovering.
-    preventForeignNodes: false,  // Prevent dropping nodes from different Fancytrees
-    preventNonNodes: false,      // Prevent dropping items other than Fancytree nodes
-    preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
-    preventVoidMoves: true,      // Prevent dropping nodes 'before self', etc.
-    scroll: true,                // Enable auto-scrolling while dragging
-    scrollSensitivity: 20,       // Active top/bottom margin in pixel
-    scrollSpeed: 20,             // Pixel per event
+    autoExpandMS: 1500,      // Expand nodes after n milliseconds of hovering.
+    dropMarkerOffsetX: -24,  // absolute position offset for .fancytree-drop-marker
+                             // relatively to ..fancytree-title (icon/img near a node accepting drop)
+    dropMarkerInsertOffsetX: -16, // additional offset for drop-marker with hitMode = "before"/"after"
+    preventForeignNodes: false,   // Prevent dropping nodes from different Fancytrees
+    preventNonNodes: false,       // Prevent dropping items other than Fancytree nodes
+    preventRecursiveMoves: true,  // Prevent dropping nodes on own descendants
+    preventVoidMoves: true,       // Prevent dropping nodes 'before self', etc.
+    scroll: true,                 // Enable auto-scrolling while dragging
+    scrollSensitivity: 20,        // Active top/bottom margin in pixel
+    scrollSpeed: 5,               // Pixel per event
     // Events (drag support)
     dragStart: null,       // Callback(sourceNode, data), return true, to enable dnd drag
     dragDrag: $.noop,      // Callback(sourceNode, data)
@@ -179,9 +182,27 @@ $("#tree").fancytree({
       //   `data.originalEvent.shiftKey`, ...
       //
       // Example:
-      // Move or copy the source to the new target:
-      data.otherNode.moveTo(node, data.hitMode);
-      // Example:
+
+      var transfer = data.dataTransfer;
+
+      node.debug("drop", data);
+
+      if( data.otherNode ) {
+        // Drop another Fancytree node from same frame
+        // (maybe from another tree however)
+        var sameTree = (data.otherNode.tree === data.tree);
+
+        data.otherNode.moveTo(node, data.hitMode);
+      } else if( data.otherNodeData ) {
+        // Drop Fancytree node from different frame or window, so we only have
+        // JSON representation available
+        node.addChild(data.otherNodeData, data.hitMode);
+      } else {
+        // Drop a non-node
+        node.addNode({
+          title: transfer.getData("text")
+        }, data.hitMode);
+      }
       // Expand target node when a child was created:
       node.setExpanded();
     }

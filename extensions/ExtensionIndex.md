@@ -47,10 +47,10 @@ See also
 
 1. **Drag'n'Drop Extension (html5)**, (native HTML5 based)<br>
   *Add Drag-and-Drop support.*<br>
-  **Status**: *experimental*,
+  **Status**: *beta*,
   **Details**: [[ExtDnd5]],
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd5.html),<br>
-  **Deployment**: *jquery.fancytree.dnd5.js (**not** part of jquery.fancytree-all.js)*
+  **Deployment**: *jquery.fancytree.dnd5.js and part of jquery.fancytree-all.js*
 
 1. **Edit Extension**<br>
   *Inline editing for node titles.*<br>

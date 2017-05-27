@@ -21,8 +21,8 @@ Add Drag-and-Drop support:
 In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.dnd.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-1.12.1.min.js"></script>
-  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
+  <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
   <script src="js/jquery.fancytree.js"></script>
   <script src="js/jquery.fancytree.dnd.js"></script>
@@ -38,6 +38,9 @@ $("#tree").fancytree({
     autoExpandMS: 1000,   // Expand nodes after n milliseconds of hovering
     draggable: null,      // Additional options passed to jQuery UI draggable
     droppable: null,      // Additional options passed to jQuery UI droppable
+    dropMarkerOffsetX: -24,  // absolute position offset for .fancytree-drop-marker
+                             // relatively to ..fancytree-title (icon/img near a node accepting drop)
+    dropMarkerInsertOffsetX: -16, // additional offset for drop-marker with hitMode = "before"/"after"
     focusOnClick: false,  // Focus, although draggable cancels mousedown event (#270)
     preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
     preventVoidMoves: true,      // Prevent dropping nodes 'before self', etc.
