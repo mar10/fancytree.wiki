@@ -87,8 +87,8 @@ fancytree/
    │                                         would use for production IF you want
    │                                         to include jQuery UI separately.
    │                                         (maybe removing unwanted extensions)
-   ├─ jquery.fancytree-all-deps.min.js     Additionally includes the minimum requirements
-   │                                         from jQuery UI
+   ├─ jquery.fancytree-all-deps.min.js     This library additionally includes the
+   │                                         required parts of jQuery UI.
    ├─ skin-common.less                     Shared CSS, used by stock themes
    ├─ src/                                 This folder contains all single extensions
    ├─ skin-NAME/                           CSS styles for the stock theme NAME
@@ -282,7 +282,7 @@ allowing to dynamically define option values:
     ...
 ```
 
-Currently the following options are evaluated as dynamic options:  
+Currently the following options are evaluated as dynamic options:
 `checkbox`, `icon`, `tooltip`, `unselectable`, `unselectableIgnore`,
 `unselectableStatus`.
 
