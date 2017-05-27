@@ -31,13 +31,18 @@ going on.
 
 Requirements:
 
-  * jQuery 1.7+ (1.11+ recommended)
-  * jQuery UI 1.8.6+ (1.11+ recommended)<br>
+  * jQuery 1.8.6+ (3.x recommended)
+  * The distribution contains jquery.fancytree-all-deps.min.js, which already 
+    includes the minimal required subset of jQuery UI dependencies.
+    So the only external depency is jQuery.<br>
+    Optionally, if your project is already including jQuery UI anyway, use 
+    jquery.fancytree-all.min.js instead.<br>
     If a [custom download](https://jqueryui.com/download/) is used, 
-    at least the follwing components should be included:<br>
+    at least the follwing components should be selected:<br>
     'UI Core',<br>
     'Effects': 'Effects Core', 'Blind Effect'<br>
-    The dnd extension also requires 'Interactions': 'Draggable', 'Droppable'
+    The `ext-dnd` extension also requires 'Interactions': 'Draggable', 'Droppable',
+    however the `ext-dnd5` extension does not have this dependencies.
 
 
 There are several ways to get the latest Fancytree release:
@@ -51,6 +56,11 @@ There are several ways to get the latest Fancytree release:
      [cdnjs](https://cdnjs.com/libraries/jquery.fancytree), or
      [UNPKG](https://unpkg.com/jquery.fancytree@latest/dist/)
      on your page.
+  1. With a little configuration, Fancytree can also be 
+     [included using AMD / require.js](https://github.com/mar10/fancytree/issues/603#issuecomment-279638693)
+     .<br>
+     It is recommended to use `jquery.fancytree-all-deps.min.js`, so the distinct
+     jQuery UI dependencies don't need to be listed as external requirement.
   1. Open a release from the [release list](https://github.com/mar10/fancytree/releases)
      and download the complete source tree with documentation, tests, etc. by clicking
      <kbd>Source code (zip)</kbd>.
@@ -74,8 +84,11 @@ fancytree/
    ├─ jquery.fancytree-all.js              Library with most extensions (uncompressed)
    ├─ jquery.fancytree-all.min.js          Library with most extensions, minified 
    │                                         and with AMD support. This is what you 
-   │                                         would use for production 
+   │                                         would use for production IF you want
+   │                                         to include jQuery UI separately.
    │                                         (maybe removing unwanted extensions)
+   ├─ jquery.fancytree-all-deps.min.js     Additionally includes the minimum requirements
+   │                                         from jQuery UI
    ├─ skin-common.less                     Shared CSS, used by stock themes
    ├─ src/                                 This folder contains all single extensions
    ├─ skin-NAME/                           CSS styles for the stock theme NAME
@@ -123,63 +136,40 @@ The most simple way to create a tree is like that:
 ```
 
 
-### Configure Options
-
-Additional options are passed to Fancytree during initialization:
-
-```js
-$("#tree").fancytree({
-  source: {
-    url: "ajax-tree-plain.json"
-  },
-  checkbox: true,
-  [...]
-});
-```
-Options can also be set *after* initialization using this syntax:
-```js
-$("#tree").fancytree("option", "checkbox", true);
-```
-
-For more information see also the complete
-[list of available options](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeOptions)
-and the [Option Configurator](http://wwwendt.de/tech/fancytree/demo/sample-configurator.html).
-
-
 ### Define the Tree Data
 
 There are several ways to define the actual node structure:
 
   1. Use the `source` option to pass a data structure, i.e. an array of nested objects:
-    ```js
-      source: [
-        {title: "Node 1", key: "1"},
-        {title: "Folder 2", key: "2", folder: true, children: [
-          {title: "Node 2.1", key: "3"},
-          {title: "Node 2.2", key: "4"}
-        ]}
-      ],
-      ...
-    ```
-    See also the [complete list of data properties](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData).
+      ```js
+        source: [
+          {title: "Node 1", key: "1"},
+          {title: "Folder 2", key: "2", folder: true, children: [
+            {title: "Node 2.1", key: "3"},
+            {title: "Node 2.2", key: "4"}
+          ]}
+        ],
+        ...
+      ```
+      See also the [complete list of data properties](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData).
 
   2. Use the `source` option to load the data via ajax.
-    ```js
-      source: {
-        url: "/getTreeData",
-        cache: false
-      },
-      ...
-    ```
-    The ajax service is expected to return [valid JSON](http://www.json.org/) data:
-    ```json
-    [{"title": "Node 1", "key": "1"},
-     {"title": "Folder 2", "key": "2", "folder": true, "children": [
-        {"title": "Node 2.1", "key": "3"},
-        {"title": "Node 2.2", "key": "4"}
-      ]}
-    ]
-    ```
+      ```js
+        source: {
+          url: "/getTreeData",
+          cache: false
+        },
+        ...
+      ```
+      The ajax service is expected to return [valid JSON](http://www.json.org/) data:
+      ```json
+      [{"title": "Node 1", "key": "1"},
+       {"title": "Folder 2", "key": "2", "folder": true, "children": [
+          {"title": "Node 2.1", "key": "3"},
+          {"title": "Node 2.2", "key": "4"}
+        ]}
+      ]
+      ```
 
   3. Define a `<ul>/<li>` markup structure inside the tree's `<div>` tag.
      ```js
@@ -203,15 +193,62 @@ For more information see also [[TutorialLoadData]] and the
 [online demo](http://wwwendt.de/tech/fancytree/demo/sample-source.html).
 
 
+### Lazy Loading
+
+Fancytree supports loading nodes *on demand*, i.e. only load data when a node is
+expanded for the first time.
+
+In order to enable this, we can mark nodes as `lazy`.
+```js
+  $("#tree").fancytree({
+    // Initial node data that sets 'lazy' flag on some leaf nodes
+    source: [
+      {title: "Child 1", key: "1", lazy: true},
+      {title: "Folder 2", key: "2", folder: true, lazy: true}
+    ],
+    lazyLoad: function(event, data) {
+      var node = data.node;
+      // Issue an ajax request to load child nodes
+      data.result = {
+        url: "/getBranchData",
+        data: {key: node.key}
+      }
+    }
+  });
+```
+
+For more information see [[TutorialLoadData]].
+
+
+### Configure Options
+
+Additional options are passed to Fancytree during initialization:
+
+```js
+$("#tree").fancytree({
+  source: {
+    url: "ajax-tree-plain.json"
+  },
+  checkbox: true,
+  [...]
+});
+```
+Options can also be set *after* initialization using this syntax:
+```js
+$("#tree").fancytree("option", "checkbox", true);
+```
+
+For more information see also the complete
+[list of available options](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeOptions)
+and the [Option Configurator](http://wwwendt.de/tech/fancytree/demo/sample-configurator.html).
+
+
 ### Dynamic Options
 
 Some node options can be defined in a flexible way using a dynamic pattern.
 
-**Note:** most of this is only available with v2.23
-
 Consider for example the `checkbox` option, which may be true, false, or
 "radio". If ommitted, it will default to false.
-
 Globally enabling checkboxes for all nodes can be configured like so:
 
 ```js
@@ -280,7 +317,9 @@ initialized tree. Note that the event name must be converted to lower case and
 prefixed with 'fancytree':
 ```js
   $("#tree").on("fancytreebeforeselect", function(event, data){
-    ...
+    if( data.node.isFolder() ){
+      return false;
+    }
   });
 ```
 
@@ -291,33 +330,6 @@ the complete
 [list of available events](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeEvents),
 and a
 [description of the 'data' object](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#EventData).
-
-
-### Lazy Loading
-
-Fancytree supports loading nodes *on demand*, i.e. only load data when a node is
-expanded for the first time.
-
-In order to enable this, we can mark nodes as `lazy`.
-```js
-  $("#tree").fancytree({
-    // Initial node data that sets 'lazy' flag on some leaf nodes
-    source: [
-      {title: "Child 1", key: "1", lazy: true},
-      {title: "Folder 2", key: "2", folder: true, lazy: true}
-    ],
-    lazyLoad: function(event, data) {
-      var node = data.node;
-      // Issue an ajax request to load child nodes
-      data.result = {
-        url: "/getBranchData",
-        data: {key: node.key}
-      }
-    }
-  });
-```
-
-For more information see [[TutorialLoadData]].
 
 
 ### API Access
@@ -346,7 +358,25 @@ For more information see [[TutorialApi]].
 
 ### Selection and Checkboxes
 
-See the [online demo](http://wwwendt.de/tech/fancytree/demo/sample-select.html).
+Fancytree supports three modes:
+  1. `selectMode: 1`: single selection<br>
+     Only one node is selected at any time.
+  2. `selectMode: 2`: multiple selection (default)<br>
+     Every node may be selected independently.
+  3. `selectMode: 3`: hierarchical selection<br>
+     (De)selecting a node will propagate to all descendants. Mixed states will be
+     displayed as *partially selected* using a tri-state checkbox.
+
+While the *selected* state of a node is indepependant of a checkbox icon, we would
+typically enable checkboxes for the tree using the `checkbox: true` option.
+(The special value `"radio"` turns checkoxes into radio buttons.)
+
+Propagation in select mode 3 can be controlled using `unselectable`, `unselectableStatus`,
+and `unselectableIgnore` options.<br>
+The node option `radiogroup` enables single-select for its child nodes.
+
+See the [online demo](http://wwwendt.de/tech/fancytree/demo/sample-select.html) and
+[details](https://github.com/mar10/fancytree/wiki/SpecSelect).
 
 
 ### Theming

@@ -12,6 +12,14 @@ See also
 
 ### Standard Fancytree Extensions
 
+1. **ARIA tree grid Extension**<br>
+  *Add ARIA compatible keyboard navigation to ext-table to support embedded `<input>` or 
+  `<select>` controls.*<br>
+  **Status**: *beta*,
+  **Details**: [[ExtTable]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-aria-treegrid.html),<br>
+  **Deployment**: *jquery.fancytree.ariagrid.js and part of jquery.fancytree-all.js*
+
 1. **Childcounter Extension**<br>
   Add counter badge to parent nodes.<br>
   **Status**: *beta*,
@@ -27,7 +35,6 @@ See also
   New methods `node.isClone()`, `node.getCloneList()` and `tree.getNodesByRef()`.*<br>
   **Status**: *production*,
   **Details**: [[ExtClones]],
-  **Status**: *beta*,
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html),<br>
   **Deployment**: *jquery.fancytree.clones.js and part of jquery.fancytree-all.js*
 
@@ -85,10 +92,10 @@ See also
 1. **Gridnav Extension**<br>
   *Add keyboard navigation to ext-table to support embedded `<input>` or 
   `<select>` controls.*<br>
-  **Status**: *production*,
+  **Status**: *production* (may be replaced by ARIA tree grid extension),
   **Details**: [[ExtTable]],
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-multi-ext.html),<br>
-  **Deployment**: *jquery.fancytree.NAME.js and part of jquery.fancytree-all.js*
+  **Deployment**: *jquery.fancytree.gridnav.js and part of jquery.fancytree-all.js*
 
 1. <strike>**Menu Extension**<br>
   *Attach context menu to nodes.*<br>

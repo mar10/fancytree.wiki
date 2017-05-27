@@ -30,7 +30,7 @@ Yet there are still open questions, so this feature is open for discussion and t
       as 'partly selected'.
 
 
-## Diskussion
+## Discussion
 ### Resources
 
 Related issues
@@ -149,10 +149,7 @@ and `node.isSelected()`.
 
 NOTE: partsel is alway true if selected is true. 
       It should only be considered for unselected nodes.
-TODO: hideCheckbox => checkbox: false | true | "radio"
-TODO: option `radiogroup` 
 TODO: #715: local configuration of tri-state behavior
-TODO: unselectableIgnore implies unselectable
 
 ### 'unselectable' nodes
 
