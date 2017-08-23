@@ -38,7 +38,7 @@ Requirements:
     Optionally, if your project is already including jQuery UI anyway, use 
     jquery.fancytree-all.min.js instead.<br>
     If a [custom download](https://jqueryui.com/download/) is used, 
-    at least the follwing components should be selected:<br>
+    at least the following components should be selected:<br>
     'UI Core',<br>
     'Effects': 'Effects Core', 'Blind Effect'<br>
     The `ext-dnd` extension also requires 'Interactions': 'Draggable', 'Droppable',
