@@ -12,7 +12,7 @@
   * Searching and filtering
   * Persistence of expansion, selection, and active state
   * Themable (comes with WinXP, Win7, Win8, OS X Lion, and Glyph samples)
-  * The tree behaves like a single form control, i.e. it is 'tabbable' 
+  * The tree behaves like a single form control, i.e. it is 'tabbable'
     ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
   * Rich object oriented API
   * Extensible modular design
@@ -32,13 +32,13 @@ going on.
 Requirements:
 
   * jQuery 1.8.6+ (3.x recommended)
-  * The distribution contains jquery.fancytree-all-deps.min.js, which already 
+  * The distribution contains jquery.fancytree-all-deps.min.js, which already
     includes the minimal required subset of jQuery UI dependencies.
-    So the only external depency is jQuery.<br>
-    Optionally, if your project is already including jQuery UI anyway, use 
+    So the only external dependency is jQuery.<br>
+    Optionally, if your project is already including jQuery UI 1.9+ anyway, use
     jquery.fancytree-all.min.js instead.<br>
-    If a [custom download](https://jqueryui.com/download/) is used, 
-    at least the follwing components should be selected:<br>
+    If a [custom download](https://jqueryui.com/download/) is used,
+    at least the following components should be selected:<br>
     'UI Core',<br>
     'Effects': 'Effects Core', 'Blind Effect'<br>
     The `ext-dnd` extension also requires 'Interactions': 'Draggable', 'Droppable',
@@ -47,30 +47,29 @@ Requirements:
 
 There are several ways to get the latest Fancytree release:
 
-  1. If you use [bower](http://bower.io/), a simple <kbd>$ bower install fancytree</kbd> will
-     download the latest stable release.
-  1. If you use [npm Registry](https://www.npmjs.org/package/jquery.fancytree), 
-     a simple <kbd>$ npm install jquery.fancytree</kbd> will download the latest 
-     stable release.
-  1. Include a CDN link to [jsdelivr](https://cdn.jsdelivr.net/gh/mar10/fancytree/dist/), 
-     [cdnjs](https://cdnjs.com/libraries/jquery.fancytree), or
-     [UNPKG](https://unpkg.com/jquery.fancytree@latest/dist/)
-     on your page.
-  1. With a little configuration, Fancytree can also be 
-     [included using AMD / require.js](https://github.com/mar10/fancytree/issues/603#issuecomment-279638693)
-     .<br>
-     It is recommended to use `jquery.fancytree-all-deps.min.js`, so the distinct
-     jQuery UI dependencies don't need to be listed as external requirement.
-  1. Open a release from the [release list](https://github.com/mar10/fancytree/releases)
-     and download the complete source tree with documentation, tests, etc. by clicking
-     <kbd>Source code (zip)</kbd>.
-     You will find the production library and CSS files in the `dist/` folder.
-  1. You can also  click <kbd>[Download ZIP](https://github.com/mar10/fancytree/archive/master.zip)</kbd>
-     at the [project page](https://github.com/mar10/fancytree/)
-     to get the latest development snapshot.
-     Note that the `dist/` folder still contains the latest *released* version.
-     You have to run `npm install` and `grunt build` to create current minified
-     files in the `build/` folder (see [[here|HowtoContribute]] for details).
+  * If you use [bower](http://bower.io/), a simple <kbd>$ bower install fancytree</kbd> will
+    download the latest stable release.
+  * If you use [npm Registry](https://www.npmjs.org/package/jquery.fancytree), 
+    a simple <kbd>$ npm install jquery.fancytree</kbd> will download the latest 
+    stable release.
+  * Include a CDN link to [jsdelivr](https://cdn.jsdelivr.net/gh/mar10/fancytree/dist/), 
+    [cdnjs](https://cdnjs.com/libraries/jquery.fancytree), or
+    [UNPKG](https://unpkg.com/jquery.fancytree@latest/dist/)
+    on your page.
+  * With a little configuration, Fancytree can also be
+    [included using AMD / require.js](https://github.com/mar10/fancytree/issues/603#issuecomment-279638693).<br>
+    It is recommended to use `jquery.fancytree-all-deps.min.js`, so the distinct
+    jQuery UI dependencies don't need to be listed as external requirement.
+  * Open a release from the [release list](https://github.com/mar10/fancytree/releases)
+    and download the complete source tree with documentation, tests, etc. by clicking
+    <kbd>Source code (zip)</kbd>.
+    You will find the production library and CSS files in the `dist/` folder.
+  * You can also  click <kbd>[Download ZIP](https://github.com/mar10/fancytree/archive/master.zip)</kbd>
+    at the [project page](https://github.com/mar10/fancytree/)
+    to get the latest development snapshot.
+    Note that the `dist/` folder still contains the latest *released* version.
+    You have to run `npm install` and `grunt build` to create current minified
+    files in the `build/` folder (see [[here|HowtoContribute]] for details).
 
 Currently we deliver
 ```
@@ -82,8 +81,8 @@ fancytree/
    ├─ jquery.fancytree.js                  Core library (no extensions)
    ├─ jquery.fancytree.min.js              Same as above, minified
    ├─ jquery.fancytree-all.js              Library with most extensions (uncompressed)
-   ├─ jquery.fancytree-all.min.js          Library with most extensions, minified 
-   │                                         and with AMD support. This is what you 
+   ├─ jquery.fancytree-all.min.js          Library with most extensions, minified
+   │                                         and with AMD support. This is what you
    │                                         would use for production IF you want
    │                                         to include jQuery UI separately.
    │                                         (maybe removing unwanted extensions)
@@ -257,7 +256,7 @@ Globally enabling checkboxes for all nodes can be configured like so:
     ...
 ```
 
-This global setting may be overridden per node by the concrete source data, 
+This global setting may be overridden per node by the concrete source data,
 if a property of the same name is present:
 
 ```json
@@ -391,7 +390,7 @@ Some more info [[here|TutorialTheming]].
 ### Extensions
 
 Fancytree is extensible using _extensions_.
-The standard distribution already contains some extra functionality in this way, 
+The standard distribution already contains some extra functionality in this way,
 such as table-support, inline editing, filtering, etc.
 
 Read more about

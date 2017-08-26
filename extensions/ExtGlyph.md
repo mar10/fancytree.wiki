@@ -10,13 +10,21 @@ Use glyph fonts as instead of icon sprites.
 
 #### Options
 
-- **map**, type: {object}, default: *Font Awesome 3.2 symbols*<br>
+- **map**, type: {object}, default: <code>{}</code><br>
   Map of icon class names for different symbol types.
+  Use this map to override the settings that are defined by the `preset` option.
+
+- **preset**, type: {object}, default: <code>awesome4</code> (since 2.24)<br>
+  Define a default set of icon names.<br>
+  Possible values: "awesome3", "awesome4", "bootstrap3".<br>
+  Don't forget to include a matching css file for the preset.
 
 
 #### Events
 
-(n.a.)
+`ext-glyph` does not define own callbacks, but the `tree.options.icon` option
+is also useful here to define node icons (simply return a the class names,
+e.g. "fa fa-foobar").
 
 
 #### Methods
@@ -34,37 +42,27 @@ It is also important to use a Fancytree theme that is optimized for glyph icons
 instead of gif sprites, for example `skin-awesome` or `skin-bootstrap`:
 
 ```html
+  <!-- Include glyph font definitions, for example matching `preset: "awesome4"` -->
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" >
+  <!-- Include a Fancytree skin that support glyphs -->
   <link href="../src/skin-bootstrap/ui.fancytree.css" rel="stylesheet">
-  <link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css">
 
   <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
-  <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
-  <script src="js/jquery.fancytree.js"></script>
-  <script src="js/jquery.fancytree.glyph.js"></script>
+  <script src="js/jquery.fancytree-all-deps.min.js"></script>
 ```
 
 ```js
 $("#tree").fancytree({
   extensions: ["glyph"],
+  icon: function(event, data){
+    // (Optional dynamic icon definition...)
+  },
   glyph: {
+    preset: "awesome4",
     map: {
-      checkbox: "glyphicon glyphicon-unchecked",
-      checkboxSelected: "glyphicon glyphicon-check",
-      checkboxUnknown: "glyphicon glyphicon-share",
-      dragHelper: "glyphicon glyphicon-play",
-      dropMarker: "glyphicon glyphicon-arrow-right",
-      error: "glyphicon glyphicon-warning-sign",
-      expanderClosed: "glyphicon glyphicon-plus-sign",
-      expanderLazy: "glyphicon glyphicon-plus-sign",
-      expanderOpen: "glyphicon glyphicon-minus-sign",
-      loading: "glyphicon glyphicon-refresh glyphicon-spin",
-      nodata: "glyphicon glyphicon-info-sign",
-      // Default node icons.
-      // (Use tree.options.icon callback to define custom icons based on node data)
-      doc: "glyphicon glyphicon-file",
-      docOpen: "glyphicon glyphicon-file",
-      folder: "glyphicon glyphicon-folder-close",
-      folderOpen: "glyphicon glyphicon-folder-open"
+      // Override distinct default icons here
+      folder: "fa fa-folder",
+      folderOpen: "fa fa-folder-open"
     }
   },
   ...
@@ -74,20 +72,21 @@ $("#tree").fancytree({
 The bootstrap theme also plays well with the `ext-wide` extension.
 
 
-### Example glyph mappings:
+### Glyph Mapping Presets
 
-##### Bootstap 3
+#### "bootstap3" Preset ()
 
 Include the glyph css, use the `skin-bootstrap` theme, and define the icon mapping:
 
 ```html
-  <link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css">
-  <script src="//netdna.bootstrapcdn.com/bootstrap/3.1.0/js/bootstrap.min.js"></script>
+  <link href="//netdna.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+  <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
   <link href="../src/skin-bootstrap/ui.fancytree.css" rel="stylesheet">
 ```
 
-[Icon overview](http://getbootstrap.com/components)
+[Bootstrap 3 Icon overview](http://getbootstrap.com/components)
 
+`preset: "bootstrap3"` defines these default mappings:
 ```js
   map: {
     checkbox: "glyphicon glyphicon-unchecked",
@@ -109,15 +108,15 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
   }
 ```
 
-##### Font Awesome 4.3
+#### "awesome4" Preset (Font Awesome 4.x)
 
 Include the glyph css, use the `skin-bootstrap` theme, and define the icon mapping:
 
 ```html
-  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" >
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" >
   <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
 ```
-[Icon overview](http://fortawesome.github.io/Font-Awesome/icons)
+[Font Awesome 4.x icon overview](http://fortawesome.github.io/Font-Awesome/icons)
 
 ```js
   map: {
@@ -141,7 +140,7 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
   }
 ```
 
-##### Font Awesome 3.2
+#### Font Awesome 3.2
 
 Include the glyph css, use the `skin-bootstrap` theme, and define the icon mapping:
 
@@ -149,7 +148,7 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
   <link href="//netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome.css" rel="stylesheet">
   <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
 ```
-[Icon overview](http://fortawesome.github.io/Font-Awesome/3.2.1/icons)
+[Font Awesome 3.2 icon overview](http://fortawesome.github.io/Font-Awesome/3.2.1/icons)
 
 ```js
   map: {
