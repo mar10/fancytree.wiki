@@ -49,10 +49,11 @@ There are several ways to get the latest Fancytree release:
 
   * If you use [bower](http://bower.io/), a simple <kbd>$ bower install fancytree</kbd> will
     download the latest stable release.
-  * If you use [npm Registry](https://www.npmjs.org/package/jquery.fancytree), 
-    a simple <kbd>$ npm install jquery.fancytree</kbd> will download the latest 
+  * If you use [npm Registry](https://www.npmjs.org/package/jquery.fancytree),
+    a simple <kbd>$ npm install jquery.fancytree</kbd> will download the latest
     stable release.
-  * Include a CDN link to [jsdelivr](https://cdn.jsdelivr.net/gh/mar10/fancytree/dist/), 
+  * Include a CDN link to
+    [![](https://data.jsdelivr.com/v1/package/npm/jquery.fancytree/badge)](https://www.jsdelivr.com/package/npm/jquery.fancytree), 
     [cdnjs](https://cdnjs.com/libraries/jquery.fancytree), or
     [UNPKG](https://unpkg.com/jquery.fancytree@latest/dist/)
     on your page.

@@ -1,5 +1,5 @@
 ## Vision
-Fancytree should be controllable using the keyboard. 
+Fancytree should be controllable using the keyboard.
 When embedded into a web form, it should behave like a control (e.g. a listbox).
 
 ## Status
@@ -12,7 +12,7 @@ Yet there are still open questions, so this feature is open for discussion and t
 
 ## Requirements
 
-The option `keyboard: true` should be used to control if standard keyboard 
+The option `keyboard: true` should be used to control if standard keyboard
 navigation is enabled.  
 
 - Key mapping:
@@ -26,34 +26,32 @@ navigation is enabled.
   - `RIGHT`: If collapsed: expand. Otherwise set focus to first child.
   - `UP`: Set focus to previous sibling (or parent if already on first sibling).
   - `DOWN`: Set focus to next visible node.
-  - `Ctrl-Cursor`: Same as `Cursor`, but only sets the focus, even if 
-    `autoActivate` is on.
+  - `Ctrl-Cursor`: Same as `Cursor`, but only sets the focus, even if `autoActivate` is on.
   - `F2` edit title (requires edit extension)
 
 - Note that we distinguish 'focused', 'active', and 'selected'.
   'Set focus' only sets a dotted border around the node. When `autoActivate`
   is enabled (which is on by default), the node also gets activated.
 - Special case table extension:
-  If the table is only used readonly to get a column-alignment, we can use the 
+  If the table is only used readonly to get a column-alignment, we can use the
   above mapping.  
-  ??? If the grid contains checkboxes or input fields however, it would be desirable 
+  ??? If the grid contains checkboxes or input fields however, it would be desirable
   to navigate between the grid cells with `TAB`, `Shift-TAB`, `UP`, `DOWN`?
 
-The `tabbable: true` option was added to control the behavior when the tree is 
+The `tabbable: true` option was added to control the behavior when the tree is
 part of a web form.
-If we TAB through a form that contains a tree and other controls, the tree 
+If we TAB through a form that contains a tree and other controls, the tree
 should *behave like a listbox*, i.e.
 
 - be entered / exited using TAB, i.e. be part of the tab index chain
 - set focus to the active node when entered using TAB
-- it is possible that the tree control is active, but no node is yet active 
+- it is possible that the tree control is active, but no node is yet active
   (see the listbox in the 'Embed in Forms' demo, at least in Safari).
 - optionally activate first node when entered using TAB and no node was active
 - gray out active node marker when tree control looses focus
 
-If the default implementation for `keyboard: true` also satisfies these 
+If the default implementation for `keyboard: true` also satisfies these
 requirements (and makes all users happy), maybe we can remove the tabbable option.
-
 
 
 #### Must Have
@@ -78,10 +76,10 @@ requirements (and makes all users happy), maybe we can remove the tabbable optio
 ### Resources
 - [[SpecMarkup]]
 - [[SpecAria]]
- 
+
 
 ### Problems
-- 
+-
 
 
 ### Proposal
@@ -100,7 +98,7 @@ Dynatree is the predecessor of Fancytree.
 
 **Known Problems**
 
-Using `<a>` tags may cause problems on IE (i.e. auto-scrolling to the left sometimes, 
+Using `<a>` tags may cause problems on IE (i.e. auto-scrolling to the left sometimes,
 when user click on a node).
 
 
@@ -110,10 +108,10 @@ when user click on a node).
 - container: `<ul tabindex="0">` (when tabbable option is true)
 - keydown is bound to document, because $container might not receive key events,
   because the nodes cannot have the system focus.
-- $(document).bind("keydown" + ns) 
+- $(document).on("keydown" + ns)
   --> maintain global `focusTree` variable
-  --> tree.nodeKeydown(event) 
-- tree.$container.bind("focusin" + ns + " focusout" + ns) 
+  --> tree.nodeKeydown(event)
+- tree.$container.on("focusin" + ns + " focusout" + ns)
   --> tree.treeOnFocusInOut(event);
 - `nodeKeydown(event)`: implement default navigation key mapping (see above)
 - `treeOnFocusInOut(event)`: calls `nodeSetFocus()`
@@ -135,10 +133,10 @@ Backspace and arrow key don't work in input elements (including elements outside
 - nodes are simple `span` tags
 - when `tabbable` option is true, `tabindex="0"` is added to container
 - `keydown` is bound to $container. (NOTE: If `tabbable` option is false $container can't receive key events)
-- $container.bind("keydown" + ns) 
+- $container.on("keydown" + ns)
   --> maintain global `focusTree` variable
-  --> tree.nodeKeydown(event) 
-- tree.$container.bind("focusin" + ns + " focusout" + ns) 
+  --> tree.nodeKeydown(event)
+- tree.$container.on("focusin" + ns + " focusout" + ns)
   --> tree.treeOnFocusInOut(event);
 - `nodeKeydown(event)`: implement default navigation key mapping (see above)
 - `treeOnFocusInOut(event)`: calls `nodeSetFocus()`
@@ -158,10 +156,10 @@ Remove global `focusTree` variable. It seems that the boolean field `focused` is
 - nodes: `<span tabIndex="0"></span>`
 - $container doesn't have `tabIndex` attribute
 - `keydown` is bound to $container.
-- $container.bind("keydown" + ns) 
+- $container.on("keydown" + ns)
   --> maintain global `focusTree` variable
-  --> tree.nodeKeydown(event) 
-- tree.$container.bind("focusin" + ns + " focusout" + ns) 
+  --> tree.nodeKeydown(event)
+- tree.$container.on("focusin" + ns + " focusout" + ns)
   --> tree.treeOnFocusInOut(event);
 - `nodeKeydown(event)`: implement default navigation key mapping (see above)
 - `treeOnFocusInOut(event)`: calls `nodeSetFocus()`

@@ -1,9 +1,9 @@
 *About Fancytree event handlers.*
 
-Functionality can be added (and modified) by defining event handlers (i.e. 
+Functionality can be added (and modified) by defining event handlers (i.e.
 callback functions).
 
-Every event handler is passed a `event` and a `data` argument, that contain 
+Every event handler is passed a `event` and a `data` argument, that contain
 information about the event target.
 
 Example:
@@ -26,7 +26,7 @@ Example:
 ```
 
 Some event handlers may return *false* to prevent default handling.  
-Return values other than `true` or `false` must be passed in the `data.result` 
+Return values other than `true` or `false` must be passed in the `data.result`
 property:
 
 ```js
@@ -39,12 +39,12 @@ property:
   });
 ```
 
-An alternative way to define event handlers is to bind them later to an 
+An alternative way to define event handlers is to bind them later to an
 initialized tree. Note that the event name must be converted to lower case and
 prefixed with 'fancytree':
 
 ```js
-  $("#tree").bind("fancytreebeforeselect", function(event, data){
+  $("#tree").on("fancytreebeforeselect", function(event, data){
     if( data.node.isFolder() ){
       return false;
     }
@@ -58,7 +58,7 @@ For more information see also
   - the complete [list of available events](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeEvents)
   - and a [description of the 'data' object](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#EventData).
 
-To see the event sequence for different operations, open 
+To see the event sequence for different operations, open
 the [online sample](http://wwwendt.de/tech/fancytree/demo/sample-events.html)
 and have a look at the browser console.
 
