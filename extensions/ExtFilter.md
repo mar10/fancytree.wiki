@@ -18,7 +18,7 @@ HTML markup.
 - **autoApply**, type: {boolean}, default: true<br>
   Re-apply last filter if lazy data is loaded.
 
-- **autoExpand**, type: {boolean}, default: true<br>
+- **autoExpand**, type: {boolean}, default: false<br>
   Temporarily expand matching node parents while filter is active.
 
 - **counter**, type: {boolean}, default: true<br>
