@@ -38,7 +38,7 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.glyph
 
 Then add the glyph css, like `bootstrap.min.css`, `font-awesome.min.css`, or similar.
 
-It is also important to use a Fancytree theme that is optimized for glyph icons 
+It is also important to use a Fancytree theme that is optimized for glyph icons
 instead of gif sprites, for example `skin-awesome` or `skin-bootstrap`:
 
 ```html
@@ -87,6 +87,7 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
 [Bootstrap 3 Icon overview](http://getbootstrap.com/components)
 
 `preset: "bootstrap3"` defines these default mappings:
+
 ```js
   map: {
     checkbox: "glyphicon glyphicon-unchecked",
@@ -117,6 +118,8 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
   <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
 ```
 [Font Awesome 4.x icon overview](http://fortawesome.github.io/Font-Awesome/icons)
+
+`preset: "awesome4"` defines these default mappings:
 
 ```js
   map: {
@@ -149,6 +152,8 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
   <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
 ```
 [Font Awesome 3.2 icon overview](http://fortawesome.github.io/Font-Awesome/3.2.1/icons)
+
+`preset: "awesome3"` defines these default mappings:
 
 ```js
   map: {
@@ -196,4 +201,3 @@ Another approach is to override the icon class directly with the node data:
   {"title": "Node 1", "key": "1", "icon": "glyphicon glyphicon-book" },
   ...
 ```
-
