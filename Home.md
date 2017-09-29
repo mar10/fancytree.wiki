@@ -366,7 +366,7 @@ Fancytree supports three modes:
      (De)selecting a node will propagate to all descendants. Mixed states will be
      displayed as *partially selected* using a tri-state checkbox.
 
-While the *selected* state of a node is indepependant of a checkbox icon, we would
+While the *selected* state of a node is independant of a checkbox icon, we would
 typically enable checkboxes for the tree using the `checkbox: true` option.
 (The special value `"radio"` turns checkoxes into radio buttons.)
 
