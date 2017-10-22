@@ -12,7 +12,7 @@
 1. Install jQuery and Fancytree via npm:<br>
    `npm install jquery jquery.fancytree`
 
-2. Install jQuery typings:<br>
+2. Install jQuery and Fancytree typings:<br>
    `npm install --save @types/jquery @types/jquery.fancytree`
 
 3. Include jQuery and Fancytree in scripts array inside .angular-cli.json, e.g.:
