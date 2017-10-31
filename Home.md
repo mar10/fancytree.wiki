@@ -2,10 +2,14 @@
 
 ### Main Features
 
+Some highlights:
+
+  * Rich object oriented API
+  * Extensible modular design with AMD support
   * Lazy loading and efficient and performant handling of large data sets
+  * Full featured table view support (aka tree grid)
   * Keyboard navigation
   * WAI-ARIA compliant
-  * Table view support (aka tree grid)
   * (Hierarchical) selection and checkboxes
   * Drag and drop (html5 or jQuery UI based)
   * Inline editing
@@ -13,9 +17,6 @@
   * Persistence of expansion, selection, and active state
   * Themable (comes with WinXP, Win7, Win8, OS X Lion, and Glyph samples)
   * The tree behaves like a single form control, i.e. it is 'tabbable'
-    ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
-  * Rich object oriented API
-  * Extensible modular design
   * and more... see [[the list of available extensions|ExtensionIndex]]
 
 
@@ -23,80 +24,8 @@
 
 Have a look at the [Example Browser](http://wwwendt.de/tech/fancytree/demo/)
 to play with live demos.
-Click the `View source` link at the bottom of every page to see what's
+Click the <kbd>View source</kbd> link at the bottom of every page to see what's
 going on.
-
-
-### Getting Started
-
-Requirements:
-
-  * jQuery 1.8.6+ (3.x recommended)
-  * The distribution contains jquery.fancytree-all-deps.min.js, which already
-    includes the minimal required subset of jQuery UI dependencies.
-    So the only external dependency is jQuery.<br>
-    Optionally, if your project is already including jQuery UI 1.9+ anyway, use
-    jquery.fancytree-all.min.js instead.<br>
-    If a [custom download](https://jqueryui.com/download/) is used,
-    at least the following components should be selected:<br>
-    'UI Core',<br>
-    'Effects': 'Effects Core', 'Blind Effect'<br>
-    The `ext-dnd` extension also requires 'Interactions': 'Draggable', 'Droppable',
-    however the `ext-dnd5` extension does not have this dependencies.
-
-
-There are several ways to get the latest Fancytree release:
-
-  * If you use [bower](http://bower.io/), a simple <kbd>$ bower install fancytree</kbd> will
-    download the latest stable release.
-  * If you use [npm Registry](https://www.npmjs.org/package/jquery.fancytree),
-    a simple <kbd>$ npm install jquery.fancytree</kbd> will download the latest
-    stable release.
-  * Include a CDN link to
-    [![](https://data.jsdelivr.com/v1/package/npm/jquery.fancytree/badge)](https://www.jsdelivr.com/package/npm/jquery.fancytree), 
-    [cdnjs](https://cdnjs.com/libraries/jquery.fancytree), or
-    [UNPKG](https://unpkg.com/jquery.fancytree@latest/dist/)
-    on your page.
-  * With a little configuration, Fancytree can also be
-    [included using AMD / require.js](https://github.com/mar10/fancytree/issues/603#issuecomment-279638693).<br>
-    It is recommended to use `jquery.fancytree-all-deps.min.js`, so the distinct
-    jQuery UI dependencies don't need to be listed as external requirement.
-  * Open a release from the [release list](https://github.com/mar10/fancytree/releases)
-    and download the complete source tree with documentation, tests, etc. by clicking
-    <kbd>Source code (zip)</kbd>.
-    You will find the production library and CSS files in the `dist/` folder.
-  * You can also  click <kbd>[Download ZIP](https://github.com/mar10/fancytree/archive/master.zip)</kbd>
-    at the [project page](https://github.com/mar10/fancytree/)
-    to get the latest development snapshot.
-    Note that the `dist/` folder still contains the latest *released* version.
-    You have to run `npm install` and `grunt build` to create current minified
-    files in the `build/` folder (see [[here|HowtoContribute]] for details).
-
-Currently we deliver
-```
-fancytree/
-├─ demo/                                 Example browser
-├─ src/                                  Current development code ('nightly build')
-├─ test/                                 Unit tests and triage
-└─ dist/                                 Latest released version:
-   ├─ jquery.fancytree.js                  Core library (no extensions)
-   ├─ jquery.fancytree.min.js              Same as above, minified
-   ├─ jquery.fancytree-all.js              Library with most extensions (uncompressed)
-   ├─ jquery.fancytree-all.min.js          Library with most extensions, minified
-   │                                         and with AMD support. This is what you
-   │                                         would use for production IF you want
-   │                                         to include jQuery UI separately.
-   │                                         (maybe removing unwanted extensions)
-   ├─ jquery.fancytree-all-deps.min.js     This library additionally includes the
-   │                                         required parts of jQuery UI.
-   ├─ skin-common.less                     Shared CSS, used by stock themes
-   ├─ src/                                 This folder contains all single extensions
-   ├─ skin-NAME/                           CSS styles for the stock theme NAME
-   └─ skin-custom-1/                       Starting point for a custom theme
-```
-
-See [[HowtoContribute]] for details on how to install Fancytree for debugging and
-contributing.
 
 
 ### Understand the Core Concepts
@@ -105,34 +34,197 @@ This is *not* required for standard use cases, but you might want to come back
 to read about the [[Main Concepts|Concepts]] later on.
 
 
+### Getting Started
+
+There are several ways to get the latest stable Fancytree release:
+
+  * Use your favorite package manager, e.g.:<br>
+    [npm](https://www.npmjs.com): `$ npm install --save jquery.fancytree`,<br>
+    [yarn](https://yarnpkg.com/): `$ yarn add jquery.fancytree`, or<br>
+    [bower](http://bower.io/): `$ bower install fancytree`<br>
+    will download the latest stable release into your project folder.
+
+  * Include specific versions directly from the cloud using a
+    <abbr title="Content Delivery Network">CDN</abbr> source, e.g.:
+    [jsDelivr](https://www.jsdelivr.com/package/npm/jquery.fancytree),
+    [cdnjs](https://cdnjs.com/libraries/jquery.fancytree), or
+    [UNPKG](https://unpkg.com/jquery.fancytree@latest/dist/).
+
+  * Open a release from the [release list](https://github.com/mar10/fancytree/releases)
+    and download the complete source tree with documentation, tests, etc. by clicking
+    <kbd>Source code (zip)</kbd>.
+    You will find the production library and CSS files in the `dist/` folder.
+
+
+**Access Development Sources**
+
+There are many different options to access the latest *unstable* development snapshot:
+
+  * Checkout from GitHub (recommended if you want to [[contribute|HowtoContribute]]).
+  * Pass a [special URL](https://docs.npmjs.com/cli/install) to npm, e.g.:<br>
+    `$ npm install github:mar10/fancytree`.
+  * Include directly from [rawgit CDN](https://rawgit.com).
+  * Click <kbd>Download ZIP</kbd>
+    at the [project page](https://github.com/mar10/fancytree/).
+
+Note that the `dist/` folder still contains the latest *released* version.
+You have to run `npm install` and `grunt make_dist` locally to create current minified
+files in the `dist/` folder.<br>
+See [[HowtoContribute]] for details on how to install Fancytree for debugging and
+contributing.
+
+### Project Structure
+
+Currently we deliver this directory structure
+(only showing the most important files):
+
+```
+jquery.fancytree/
+├─ demo/                                 Example browser
+├─ src/                                  Current development code ('nightly build')
+├─ test/                                 Unit tests and triage
+└─ dist/                                 Latest released version:
+   ├─ modules/                             All single modules with AMD support
+   |  ├─ jquery.fancytree.js                 The core module. This is also what you get with
+   |  |                                      `require('jquery.fancytree')`
+   |  ├─ jquery.fancytree.EXT.js, ...        Extension modules
+   |  └─ jquery.fancytree.ui-deps.js         Implicitly loaded dependencies
+   ├─ skin-NAME/                           LESS and CSS styles and images for the NAME theme
+   |  ├─ icons.gif, ...                      Icon sprite
+   |  ├─ ui.fancytree.css                    Compiled CSS
+   |  ├─ ui.fancytree.min.css                Minified CSS
+   |  └─ ui.fancytree.less                   LESS definition (includes ../skin-common)
+   ├─ skin-custom-1/                       Starting point for a custom theme
+   ├─ jquery.fancytree.min.js              Core library (no extensions), minified
+   ├─ jquery.fancytree-all[.min].js        Bundle with core and most extensions.
+   │                                         The AMD wrapper references ui-widgets.
+   │                                         Use this in production ONLY IF you plan
+   │                                         to include jQuery UI separately.
+   ├─ jquery.fancytree-all-deps[.min].js   Bundle with core, most extensions, and
+   │                                         required jQuery UI widgets.
+   │                                         This is the recommended source file for
+   |                                         production (unless you use a module loader).
+   └─ skin-common.less                     Shared styles, used by stock themes
+```
+
+
+### Requirements and Dependencies
+
+* Fancytree requires [jQuery](http://jquery.com) 1.9+ (3.x recommended)
+  as an external dependency.<br>
+  **Note:** If a package manager or module loader is used, jQuery is automatically included with
+  the Fancytree core module.<br>
+  **Note:** This does not mean that you actually need to *use* jQuery in your project.
+
+* Fancytree internally also uses a few [jQuery UI](http://jqueryui.com) widgets.<br>
+  However those are transparently part of the distribution
+  (`jquery.fancytree-all-deps.min.js`), or if a module loader is used.<br>
+  **Note:** The jQuery UI themes are *not* required.
+
+* Optionally, if your project is already including jQuery UI (1.9+ , 1.12+ recommended)
+  anyway, use `jquery.fancytree-all.min.js` instead of
+  `jquery.fancytree-all-deps.min.js`.<br>
+  If a [custom download](https://jqueryui.com/download/) is used,
+  at least the following components should be selected:<br>
+  'UI Core',<br>
+  'Effects': 'Effects Core', 'Blind Effect'<br>
+  The `ext-dnd` extension also requires 'Interactions': 'Draggable', 'Droppable',
+  however the `ext-dnd5` extension does not have this dependencies.
+
+
 ### Embed Fancytree on Your Web Page
 
-The most simple way to create a tree is like that:
+A simple example:
 
 ```html
 <head>
   [...]
   <!-- Include jQuery -->
-  <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script src="assets/jquery/dist/jquery.min.js"></script>
   <!-- Include Fancytree skin and library -->
-  <link href="fancytree/skin-win8/ui.fancytree.min.css" rel="stylesheet">
-  <script src="fancytree/jquery.fancytree-all-deps.min.js"></script>
+  <link href="assets/jquery.fancytree/dist/skin-win8/ui.fancytree.min.css" rel="stylesheet">
+  <script src="assets/jquery.fancytree/dist/jquery.fancytree-all-deps.min.js"></script>
   <!-- Initialize the tree when page is loaded -->
   <script type="text/javascript">
     $(function(){
       // Create the tree inside the <div id="tree"> element.
-      $("#tree").fancytree({ ... });
+      $("#tree").fancytree({
+         ...
+      });
     });
   </script>
 </head>
 <body>
   [...]
   <!-- Define where the tree should appear -->
-  <div id="tree">...</div>
+  <div id="tree"></div>
   [...]
 </body>
 </html>
 ```
+
+Or using CDN sources:
+
+```html
+<script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
+<link href="//cdn.jsdelivr.net/npm/jquery.fancytree@2.25.0/dist/skin-win8/ui.fancytree.min.css" rel="stylesheet">
+<script src="//cdn.jsdelivr.net/npm/jquery.fancytree@2.25/dist/jquery.fancytree-all-deps.min.js"></script>
+```
+
+#### Using a Module Loader
+
+**NOTE: Available with v2.25+**
+
+When using a module bundler like [webpack](https://webpack.js.org), we can add Fancytree
+
+```bash
+$ npm install --save jquery.fancytree
+```
+
+and then use `require()` or `import`. Example:
+
+```js
+import 'jquery.fancytree/dist/skin-lion/ui.fancytree.css'
+
+const $ = require('jquery');
+const fancytree = require('jquery.fancytree');
+require('jquery.fancytree/dist/modules/jquery.fancytree.edit');
+require('jquery.fancytree/dist/modules/jquery.fancytree.filter');
+
+console.log(fancytree.version);
+
+$(function(){
+  $('#tree').fancytree({
+    extensions: ['edit', 'filter'],
+    ...
+  });
+  const tree = fancytree.getTree('#tree');
+})
+```
+
+The `require()` calls returns the `$.ui.fancytree` object, which brings some helpful
+static properties and methods like `.version`, `.createTree()`, `.eventToString()`,  
+`.getNode()`,  `.getTree()`, etc.
+([see also the API docs](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree_Static.html)).
+
+If we want to avoid the `$`, we can also do without:
+
+```js
+import 'jquery.fancytree/dist/skin-lion/ui.fancytree.css'
+import {createTree, version} from 'jquery.fancytree'
+require('jquery.fancytree/dist/modules/jquery.fancytree.edit');
+require('jquery.fancytree/dist/modules/jquery.fancytree.filter');
+
+console.log(version);
+
+const tree = createTree('#tree', {
+  ...
+});
+tree.getFirstChild().setExpanded();
+```
+
+See the [integration docs](https://github.com/mar10/fancytree/wiki/TutorialIntegration)
+for configuration tips for Angular, webpack, require.js, etc.
 
 
 ### Define the Tree Data
@@ -152,7 +244,7 @@ There are several ways to define the actual node structure:
       ```
       See also the [complete list of data properties](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData).
 
-  2. Use the `source` option to load the data via ajax.
+  2. Use the `source` option to load the data via Ajax.
       ```js
         source: {
           url: "/getTreeData",
@@ -160,7 +252,7 @@ There are several ways to define the actual node structure:
         },
         ...
       ```
-      The ajax service is expected to return [valid JSON](http://www.json.org/) data:
+      The Ajax service is expected to return [valid JSON](http://www.json.org/) data:
       ```json
       [{"title": "Node 1", "key": "1"},
        {"title": "Folder 2", "key": "2", "folder": true, "children": [

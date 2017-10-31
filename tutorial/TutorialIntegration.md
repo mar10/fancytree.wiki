@@ -2,6 +2,94 @@
 
 # Recipes
 
+### [Howto] Use Webpack
+
+With [webpack](https://webpack.js.org), we can use the module pattern like so:
+
+```js
+import('jquery.fancytree/dist/skin-lion/ui.fancytree.css');
+const $ = require('jquery');
+const fancytree = require('jquery.fancytree');
+
+$(function(){
+  $('#tree').fancytree({
+   ...
+  });
+  const tree = fancytree.getTree('#tree');
+})
+```
+
+or
+
+```js
+import 'jquery.fancytree/dist/skin-lion/ui.fancytree.css'
+import {createTree, version} from 'jquery.fancytree'
+require('jquery.fancytree/dist/modules/jquery.fancytree.edit');
+
+const tree = createTree('#tree', {
+  ...
+});
+```
+
+Fancytree (like any jQuery widget) registers itself with a global `jQuery`/`$`
+namespace.
+
+We use the `ProvidePlugin` and `alias` options so that Fancytree's AMD wrapper will
+register the plugin into the *global* jQuery instance.
+
+<kbd>webpack.config.js</kbd>:
+```js
+/**
+ * Sample Webpack configuration that makes jQuery available and allows to
+ *     require('jquery.fancytree')
+ */
+
+const path = require('path'),
+  webpack = require('webpack'),
+  ExtractTextPlugin = require('extract-text-webpack-plugin'),
+  ManifestRevisionPlugin = require('manifest-revision-webpack-plugin')
+
+module.exports = {
+  entry: {
+    ...
+  },
+  output: {
+    ...
+  },
+  resolve: {
+    ...
+    alias: {
+      // NOTE: Required to load jQuery Plugins into the *global* jQuery instance:
+      'jquery': require.resolve('jquery')
+    }
+  },
+  module: {
+    rules: [
+        { test: /\.js$/i, exclude: /node_modules/, loader: 'babel-loader' },
+        { test: /\.css$/i, use: ['style-loader', 'css-loader'] },
+        { test: /\.less$/i, use: ['style-loader', 'css-loader', 'less-loader'] },
+        { test: /\.(?:png|jpe?g|svg|gif)$/i, use: [ { loader: 'url-loader', options: {
+            limit: 10000  // Inline images smaller than 10kb as data URIs
+          } } ]
+        }
+    ]
+  },
+  plugins: [
+    new webpack.ProvidePlugin({
+      // Make jQuery / $ available in every module:
+      $: 'jquery',
+      jQuery: 'jquery',
+      // NOTE: Required to load jQuery Plugins into the *global* jQuery instance:
+      jquery: 'jquery'
+    }),
+    ...
+  ],
+  ...
+}
+
+```
+
+
 ### [Howto] Run Fancytree with Angular 4
 
 [Contributed by mojo2405](https://github.com/mar10/fancytree/issues/776)
