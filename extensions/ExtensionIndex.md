@@ -1,6 +1,6 @@
 *About available Fancytree extensions.*
 
-Part of Fancytree's functionality is factored out into separate modules, called 
+Part of Fancytree's functionality is factored out into separate modules, called
 'extensions'.
 
 This page lists available standard and 3rd-party Fancytree extensions.<br>
@@ -13,7 +13,7 @@ See also
 ### Standard Fancytree Extensions
 
 1. **ARIA tree grid Extension**<br>
-  *Add ARIA compatible keyboard navigation to ext-table to support embedded `<input>` or 
+  *Add ARIA compatible keyboard navigation to ext-table to support embedded `<input>` or
   `<select>` controls.*<br>
   **Status**: *beta*,
   **Details**: [[ExtTable]],
@@ -26,11 +26,11 @@ See also
   **Details**: *n.a.*,
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html),<br>
   **Deployment**: *jquery.fancytree.childcounter.js and part of jquery.fancytree-all.js*<br>
-  (This is mainly provided as a demo. see also the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) 
+  (This is mainly provided as a demo. see also the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html)
   for an introduction to writing extension modules.)
-  
+
 1. **Clones Extension**<br>
-  *Introduces `node.refKey`, which may occur multiple times in one tree (as 
+  *Introduces `node.refKey`, which may occur multiple times in one tree (as
   opposed to `key`, which must be unique).
   New methods `node.isClone()`, `node.getCloneList()` and `tree.getNodesByRef()`.*<br>
   **Status**: *production*,
@@ -85,12 +85,12 @@ See also
   [Bootstrap Glyphicons](http://getbootstrap.com/components/)
   or [Font Awesome](http://fortawesome.github.io/Font-Awesome/) can be used.*<br>
   **Status**: *beta*,
-  **Details**: *n.a.*,
+  **Details**: [[ExtGlyph]],
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-bootstrap.html),<br>
   **Deployment**: *jquery.fancytree.glyph.js and part of jquery.fancytree-all.js*
 
 1. **Gridnav Extension**<br>
-  *Add keyboard navigation to ext-table to support embedded `<input>` or 
+  *Add keyboard navigation to ext-table to support embedded `<input>` or
   `<select>` controls.*<br>
   **Status**: *production* (may be replaced by ARIA tree grid extension),
   **Details**: [[ExtTable]],

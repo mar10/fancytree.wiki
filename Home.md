@@ -146,34 +146,36 @@ A simple example:
   <script src="assets/jquery.fancytree/dist/jquery.fancytree-all-deps.min.js"></script>
   <!-- Initialize the tree when page is loaded -->
   <script type="text/javascript">
-    $(function(){
+    $(function(){  // on page load
       // Create the tree inside the <div id="tree"> element.
       $("#tree").fancytree({
+        extensions: ["edit", "filter"],
+        source: {...},
          ...
       });
+      // Note: Loading and initialization may be asynchronous, so the nodes may not be accessible yet.
     });
   </script>
 </head>
 <body>
   [...]
-  <!-- Define where the tree should appear -->
+  <!-- Define the targel element for the tree -->
   <div id="tree"></div>
   [...]
 </body>
 </html>
 ```
 
-Or using CDN sources:
+Or include directly from CDN sources:
 
 ```html
 <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
-<link href="//cdn.jsdelivr.net/npm/jquery.fancytree@2.25.0/dist/skin-win8/ui.fancytree.min.css" rel="stylesheet">
+<link href="//cdn.jsdelivr.net/npm/jquery.fancytree@2.25/dist/skin-win8/ui.fancytree.min.css" rel="stylesheet">
 <script src="//cdn.jsdelivr.net/npm/jquery.fancytree@2.25/dist/jquery.fancytree-all-deps.min.js"></script>
 ```
 
-#### Using a Module Loader
 
-**NOTE: Available with v2.25+**
+#### Using a Module Loader (available with v2.25+)
 
 When using a module bundler like [webpack](https://webpack.js.org), we can add Fancytree
 
@@ -187,6 +189,7 @@ and then use `require()` or `import`. Example:
 import 'jquery.fancytree/dist/skin-lion/ui.fancytree.css'
 
 const $ = require('jquery');
+
 const fancytree = require('jquery.fancytree');
 require('jquery.fancytree/dist/modules/jquery.fancytree.edit');
 require('jquery.fancytree/dist/modules/jquery.fancytree.filter');
@@ -196,16 +199,18 @@ console.log(fancytree.version);
 $(function(){
   $('#tree').fancytree({
     extensions: ['edit', 'filter'],
+    source: {...},
     ...
   });
   const tree = fancytree.getTree('#tree');
+  // Note: Loading and initialization may be asynchronous, so the nodes may not be accessible yet.
 })
 ```
 
-The `require()` calls returns the `$.ui.fancytree` object, which brings some helpful
+The `require()` calls return the `$.ui.fancytree` object, which brings some helpful
 static properties and methods like `.version`, `.createTree()`, `.eventToString()`,  
 `.getNode()`,  `.getTree()`, etc.
-([see also the API docs](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree_Static.html)).
+([check the API docs for details](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree_Static.html)).
 
 If we want to avoid the `$`, we can also do without:
 
@@ -218,9 +223,11 @@ require('jquery.fancytree/dist/modules/jquery.fancytree.filter');
 console.log(version);
 
 const tree = createTree('#tree', {
+  extensions: ['edit', 'filter'],
+  source: {...},
   ...
 });
-tree.getFirstChild().setExpanded();
+// Note: Loading and initialization may be asynchronous, so the nodes may not be accessible yet.
 ```
 
 See the [integration docs](https://github.com/mar10/fancytree/wiki/TutorialIntegration)
@@ -233,6 +240,7 @@ There are several ways to define the actual node structure:
 
   1. Use the `source` option to pass a data structure, i.e. an array of nested objects:
       ```js
+      $("#tree").fancytree({
         source: [
           {title: "Node 1", key: "1"},
           {title: "Folder 2", key: "2", folder: true, children: [
@@ -246,6 +254,7 @@ There are several ways to define the actual node structure:
 
   2. Use the `source` option to load the data via Ajax.
       ```js
+      $("#tree").fancytree({
         source: {
           url: "/getTreeData",
           cache: false
@@ -266,6 +275,7 @@ There are several ways to define the actual node structure:
      ```js
      $("#tree").fancytree();
      ```
+     HTML:
      ```html
      <div id="tree">
        <ul id="treeData" style="display: none;">
