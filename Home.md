@@ -186,7 +186,8 @@ $ npm install --save jquery.fancytree
 and then use `require()` or `import`. Example:
 
 ```js
-import 'jquery.fancytree/dist/skin-lion/ui.fancytree.css'
+// Import LESS or CSS:
+import 'jquery.fancytree/dist/skin-lion/ui.fancytree.less'
 
 const $ = require('jquery');
 
@@ -215,12 +216,10 @@ static properties and methods like `.version`, `.createTree()`, `.eventToString(
 If we want to avoid the `$`, we can also do without:
 
 ```js
-import 'jquery.fancytree/dist/skin-lion/ui.fancytree.css';
+import 'jquery.fancytree/dist/skin-lion/ui.fancytree.less';  // CSS or LESS
 import {createTree} from 'jquery.fancytree';
 import 'jquery.fancytree/dist/modules/jquery.fancytree.edit';
 import 'jquery.fancytree/dist/modules/jquery.fancytree.filter';
-
-console.log(version);
 
 const tree = createTree('#tree', {
   extensions: ['edit', 'filter'],

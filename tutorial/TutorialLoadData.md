@@ -240,8 +240,17 @@ postProcess: function(event, data) {
 }
 ```
 
-It is also possible to signal error conditions by setting a special `.error` property.
-See '[Howto] Handle Custom Data Formats' below.
+Error conditions can be signalled by setting a special `.error` property:
+```js
+postProcess: function(event, data) {
+  if( data.result.status !== "ok" ) {
+    data.result = { error: "Didn't work :-/" };
+  } else {
+    data.result = data.result.d;
+  }
+}
+```
+See also '[Howto] Handle Custom Data Formats' below.
 
 Note that `postProcess` is also triggered for lazy loaded nodes.
 

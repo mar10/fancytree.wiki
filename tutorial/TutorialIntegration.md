@@ -7,7 +7,7 @@
 With [webpack](https://webpack.js.org), we can use the module pattern like so:
 
 ```js
-import('jquery.fancytree/dist/skin-lion/ui.fancytree.css');
+import('jquery.fancytree/dist/skin-lion/ui.fancytree.css');  // CSS or LESS
 const $ = require('jquery');
 const fancytree = require('jquery.fancytree');
 
@@ -22,9 +22,9 @@ $(function(){
 or
 
 ```js
-import 'jquery.fancytree/dist/skin-lion/ui.fancytree.css'
+import 'jquery.fancytree/dist/skin-lion/ui.fancytree.less'
 import {createTree, version} from 'jquery.fancytree'
-require('jquery.fancytree/dist/modules/jquery.fancytree.edit');
+import 'jquery.fancytree/dist/modules/jquery.fancytree.edit';
 
 const tree = createTree('#tree', {
   ...
