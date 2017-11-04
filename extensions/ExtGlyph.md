@@ -74,6 +74,83 @@ The bootstrap theme also plays well with the `ext-wide` extension.
 
 ### Glyph Mapping Presets
 
+#### "awesome4" Preset (Font Awesome 4.x)
+
+Include the glyph css, use the `skin-bootstrap` theme, and define the icon mapping:
+
+```html
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" >
+  <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
+```
+[Font Awesome 4.x icon overview](http://fortawesome.github.io/Font-Awesome/icons)
+
+`preset: "awesome4"` defines these default mappings:
+
+```js
+map: {
+  checkbox: "fa fa-square-o",
+  checkboxSelected: "fa fa-check-square-o",
+  checkboxUnknown: "fa fa-square",
+  radio: "fa fa-circle-o",
+  radioSelected: "fa fa-circle",
+  radioUnknown: "fa fa-dot-circle-o",
+  dragHelper: "fa fa-arrow-right",
+  dropMarker: "fa fa-long-arrow-right",
+  error: "fa fa-warning",
+  expanderClosed: "fa fa-caret-right",
+  expanderLazy: "fa fa-angle-right",
+  expanderOpen: "fa fa-caret-down",
+  loading: "fa fa-spinner fa-pulse",
+  nodata: "fa fa-meh-o",
+  noExpander: "",
+  // Default node icons.
+  // (Use tree.options.icon callback to define custom icons based on node data)
+  doc: "fa fa-file-o",
+  docOpen: "fa fa-file-o",
+  folder: "fa fa-folder-o",
+  folderOpen: "fa fa-folder-open-o"
+}
+```
+
+#### Font Awesome 3.2 (outdated)
+
+Include the glyph css, use the `skin-awesome` theme, and define the icon mapping:
+
+```html
+  <link href="//netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome.css" rel="stylesheet">
+  <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
+```
+[Font Awesome 3.2 icon overview](http://fortawesome.github.io/Font-Awesome/3.2.1/icons)
+
+`preset: "awesome3"` defines these default mappings:
+
+```js
+map: {
+  checkbox: "icon-check-empty",
+  checkboxSelected: "icon-check",
+  checkboxUnknown: "icon-check icon-muted",
+  radio: "icon-circle-blank",
+  radioSelected: "icon-circle",
+  radioUnknown: "icon-circle icon-muted",
+  dragHelper: "icon-caret-right",
+  dropMarker: "icon-caret-right",
+  error: "icon-exclamation-sign",
+  expanderClosed: "icon-caret-right",
+  expanderLazy: "icon-angle-right",
+  expanderOpen: "icon-caret-down",
+  loading: "icon-refresh icon-spin",
+  nodata: "icon-meh",
+  noExpander: "",
+  // Default node icons.
+  // (Use tree.options.icon callback to define custom icons based on node data)
+  doc: "icon-file-alt",
+  docOpen: "icon-file-alt",
+  folder: "icon-folder-close-alt",
+  folderOpen: "icon-folder-open-alt"
+}
+```
+
+
 #### "bootstap3" Preset ()
 
 Include the glyph css, use the `skin-bootstrap` theme, and define the icon mapping:
@@ -89,93 +166,29 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
 `preset: "bootstrap3"` defines these default mappings:
 
 ```js
-  map: {
-    checkbox: "glyphicon glyphicon-unchecked",
-    checkboxSelected: "glyphicon glyphicon-check",
-    checkboxUnknown: "glyphicon glyphicon-share",
-    dragHelper: "glyphicon glyphicon-play",
-    dropMarker: "glyphicon glyphicon-arrow-right",
-    error: "glyphicon glyphicon-warning-sign",
-    expanderClosed: "glyphicon glyphicon-plus-sign",
-    expanderLazy: "glyphicon glyphicon-plus-sign",
-    expanderOpen: "glyphicon glyphicon-minus-sign",
-    // Default node icons.
-    // (Use tree.options.icon callback to define custom icons based on node data)
-    doc: "glyphicon glyphicon-file",
-    docOpen: "glyphicon glyphicon-file",
-    folder: "glyphicon glyphicon-folder-close",
-    folderOpen: "glyphicon glyphicon-folder-open",
-    loading: "glyphicon glyphicon-refresh glyphicon-spin"
-  }
-```
-
-#### "awesome4" Preset (Font Awesome 4.x)
-
-Include the glyph css, use the `skin-bootstrap` theme, and define the icon mapping:
-
-```html
-  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" >
-  <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
-```
-[Font Awesome 4.x icon overview](http://fortawesome.github.io/Font-Awesome/icons)
-
-`preset: "awesome4"` defines these default mappings:
-
-```js
-  map: {
-    checkbox: "fa fa-square-o",
-    checkboxSelected: "fa fa-check-square-o",
-    checkboxUnknown: "fa fa-square",
-    dragHelper: "fa fa-arrow-right",
-    dropMarker: "fa fa-long-arrow-right",
-    error: "fa fa-warning",
-    expanderClosed: "fa fa-caret-right",
-    expanderLazy: "fa fa-angle-right",
-    expanderOpen: "fa fa-caret-down",
-    nodata: "fa fa-meh-o",
-    loading: "fa fa-spinner fa-pulse",
-    // Default node icons.
-    // (Use tree.options.icon callback to define custom icons based on node data)
-    doc: "fa fa-file-o",
-    docOpen: "fa fa-file-o",
-    folder: "fa fa-folder-o",
-    folderOpen: "fa fa-folder-open-o"
-  }
-```
-
-#### Font Awesome 3.2
-
-Include the glyph css, use the `skin-bootstrap` theme, and define the icon mapping:
-
-```html
-  <link href="//netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome.css" rel="stylesheet">
-  <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
-```
-[Font Awesome 3.2 icon overview](http://fortawesome.github.io/Font-Awesome/3.2.1/icons)
-
-`preset: "awesome3"` defines these default mappings:
-
-```js
-  map: {
-    checkbox: "icon-check-empty",
-    checkboxSelected: "icon-check",
-    checkboxUnknown: "icon-check icon-muted",
-    dragHelper: "icon-caret-right",
-    dropMarker: "icon-caret-right",
-    error: "icon-exclamation-sign",
-    expanderClosed: "icon-caret-right",
-    expanderLazy: "icon-angle-right",
-    expanderOpen: "icon-caret-down",
-    loading: "icon-refresh icon-spin",
-    nodata: "icon-meh",
-    noExpander: "",
-    // Default node icons.
-    // (Use tree.options.icon callback to define custom icons based on node data)
-    doc: "icon-file-alt",
-    docOpen: "icon-file-alt",
-    folder: "icon-folder-close-alt",
-    folderOpen: "icon-folder-open-alt"
-  }
+map: {
+  checkbox: "glyphicon glyphicon-unchecked",
+  checkboxSelected: "glyphicon glyphicon-check",
+  checkboxUnknown: "glyphicon glyphicon-expand",
+  radio: "glyphicon glyphicon-remove-circle",
+  radioSelected: "glyphicon glyphicon-ok-circle",
+  radioUnknown: "glyphicon glyphicon-ban-circle",
+  dragHelper: "glyphicon glyphicon-play",
+  dropMarker: "glyphicon glyphicon-arrow-right",
+  error: "glyphicon glyphicon-warning-sign",
+  expanderClosed: "glyphicon glyphicon-menu-right",  // glyphicon-plus-sign
+  expanderLazy: "glyphicon glyphicon-menu-right",  // glyphicon-plus-sign
+  expanderOpen: "glyphicon glyphicon-menu-down",  // glyphicon-minus-sign
+  loading: "glyphicon glyphicon-refresh glyphicon-spin",
+  nodata: "glyphicon glyphicon-info-sign",
+  noExpander: "",
+  // Default node icons.
+  // (Use tree.options.icon callback to define custom icons based on node data)
+  doc: "glyphicon glyphicon-file",
+  docOpen: "glyphicon glyphicon-file",
+  folder: "glyphicon glyphicon-folder-close",
+  folderOpen: "glyphicon glyphicon-folder-open"
+}
 ```
 
 

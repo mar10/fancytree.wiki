@@ -3,7 +3,7 @@
 
 There are several ways to define the actual tree data:
 
-  * Format: plain Javascript object, JSON formatted string, or HTML DOM elements
+  * Format: plain JavaScript object, JSON formatted string, or HTML DOM elements
     (`<ul><li>`)
   * Mode: synchronous or asynchronous
   * Trigger: immediate or lazy (on demand)
@@ -26,9 +26,9 @@ The data format for `source` and `lazyLoad` is similar: a - possibly nested -
 list of node objects.
 
 
-### Passing data with the 'source' option
+### Pass Data with the 'source' Option
 
-#### Pass a JavaScript array
+#### Pass a JavaScript Array
 i.e. an array of nested objects
 ```js
 $("#tree").fancytree({
@@ -79,11 +79,11 @@ The additional properties will be added to the *trees* `data` object:
 ```js
 alert(tree.data.foo); // -> 'bar'
 ```
-**Note:** A top-level property named `error` is reserved to signal error 
+**Note:** A top-level property named `error` is reserved to signal error
 conditions.
 
 
-#### Load the data via ajax
+#### Load Data via Ajax
 
 `source` may be set to an [jQuery.ajax()](http://api.jquery.com/jquery.ajax/)
 settings object:
@@ -95,7 +95,7 @@ settings object:
   ...
 ```
 
-The ajax service is expected to return [valid JSON](http://www.json.org/) data:
+The Ajax service is expected to return [valid JSON](http://www.json.org/) data:
 ```json
 [{"title": "Node 1", "key": "1"},
  {"title": "Folder 2", "key": "2", "folder": true, "children": [
@@ -107,7 +107,7 @@ The ajax service is expected to return [valid JSON](http://www.json.org/) data:
 See also '[Howto] Handle custom data formats' below.
 
 
-#### Read data from HTML markup
+#### Read Data from HTML Markup
 
 *Note that the markup will be parsed and converted to the internal data format,
 so this is a rather inefficient way to pass data.*
@@ -173,7 +173,7 @@ The additional properties will be added to the *trees* `data` object:
 `tree.data.foo = "bar"` and `tree.data.like = 42`.
 
 
-#### Use a deferred promise
+#### Use a Deferred Promise
 
 `source` may be a jQuery deferred promise as returned by `$.ajax()` or `$.getJSON()`:
 
@@ -189,7 +189,7 @@ $("#tree").fancytree({
     // Immediately return a deferred and resolve it as soon as data is available:
     var dfd = new $.Deferred();
     data.result = dfd.promise();
-    window.setTimeout(function(){  // Simulate a slow ajax request
+    window.setTimeout(function(){  // Simulate a slow Ajax request
       dfd.resolve([
         { title: "node 1", lazy: true },
         { title: "node 2", select: true }
@@ -206,7 +206,7 @@ Have a look at <a href='http://api.jquery.com/category/deferred-object/'>the doc
 **Note:** Also [ECMAScript 6 Promises](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise) are accepted.
 
 
-#### Using a Callback
+#### Use a Callback
 
 `source` may be callback that returns one of the above data formats.
 ```js
@@ -216,14 +216,45 @@ Have a look at <a href='http://api.jquery.com/category/deferred-object/'>the doc
 ```
 
 
+### Post Processing
+
+The `postProcess` callback allows to check or modify node data before it is added to the
+tree.
+This is especially helpful to convert an incoming Ajax response to the Fancytree format.
+
+`data.response` contains a reference to the original data as returned by the Ajax request.
+It may be modified in-place:
+
+```js
+postProcess: function(event, data) {
+  // assuming the Ajax response contains a list of child nodes:
+  data.response[0].title += " - hello from postProcess";
+}
+```
+
+It is also possible to create a new response object that will be used instead:
+
+```js
+postProcess: function(event, data) {
+  data.result = [{title: "Node created by postProcess"}];
+}
+```
+
+It is also possible to signal error conditions by setting a special `.error` property.
+See '[Howto] Handle Custom Data Formats' below.
+
+Note that `postProcess` is also triggered for lazy loaded nodes.
+
+
 ### Lazy Loading
 
-Single nodes may be marked 'lazy'. These nodes will generate ajax
+Single nodes may be marked 'lazy'. These nodes will generate Ajax
 request when expanded for the first time.
 Lazy loading allows to present hierarchical structures of infinite size in an
 efficient way.
 
 For example:
+
 ```js
 $("#tree").fancytree({
   // Initial node data that sets 'lazy' flag on some leaf nodes
@@ -234,7 +265,7 @@ $("#tree").fancytree({
   // Called when a lazy node is expanded for the first time:
   lazyLoad: function(event, data){
       var node = data.node;
-      // Load child nodes via ajax GET /getTreeData?mode=children&parent=1234
+      // Load child nodes via Ajax GET /getTreeData?mode=children&parent=1234
       data.result = {
         url: "/getTreeData",
         data: {mode: "children", parent: node.key},
@@ -259,42 +290,16 @@ longer expandable.
 ![Fancytree lazy loading](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgRmFuY3l0cmVlIGxhenkgbG9hZGluZwoKVXNlci0-ABUJOiBPcGVuIHdlYiBwYWdlCgAuCS0-PlNlcnZlcjogQWpheCByZXF1ZXN0Cgpub3RlIHJpZ2h0IG9mIAAcCFJlYWQgAGoFcm9vdCBub2Rlcy5cbklmAAULIGhhdmUgY2hpbGRyZW4sXG5zZXQgJ2xhenknIGZsYWcuCgoAbQYtLT4AgRYMSlNPTiByZXNwb25zZQBxEACBPwtSZW5kZXIAgQAGd2l0aCBjb2xsYXBzZWRcbgCBDAoAgXATRXhwYW5kIGEAgiUGbm9kAIFJPwCBXgUAgXgMbm9kZSBoYXMgc3ViAIIWBgCBJVkAgWkLAHwLCg&s=default)
 
 
-
 # Recipes
 
-### [Howto] Handle data that is passed as 'd' property
+### [Howto] Handle Custom Data Formats
 
-See the `enableAspx` option to process ASPX WebMethod JSON object inside "d" property.
-<http://flask.pocoo.org/docs/security/#json-security>
-
-
-### [Howto] Handle custom data formats
-
-The `postProcess` callback allows to modify node data before it is added to the 
-tree.
-`data.response` contains a reference to original data as returned by the ajax request.
-It may be modified in-place:
-
-```js
-postProcess: function(event, data) {
-  // assuming the ajax response contains a list of child nodes:
-  data.response[0].title += " - hello from postProcess";
-}
-```
-
-It is also possible to create a new response object that will be used instead:
-```js
-postProcess: function(event, data) {
-  data.result = [{title: "Node created by postProcess"}];
-}
-```
-
-A typical usecase would be to handle ajax return formats that wrap the node data
+A typical use case would be to handle Ajax return formats that wrap the node data
 in order to pass additional success/fault information:
 
 ```json
 { "status": "ok",
-  "result": [ (... list of child nodes...) ] 
+  "result": [ (... list of child nodes...) ]
   }
 ```
 
@@ -308,7 +313,8 @@ Example response in case of an error:
   }
 ```
 
-could be handled like this:
+The `postProcess` callback (described earlier) allows to modify node data before it is added to the
+tree:
 
 ```js
 postProcess: function(event, data) {
@@ -326,11 +332,21 @@ postProcess: function(event, data) {
 ```
 
 
-### [Howto] Load data from a flat, parent-referencing list
+### [Howto] Handle Data that is Passed as `.d` Property
 
-This example converts a flat list of tasks into the nested structure that 
+This is just a variant of a 'Custom Data Format' and could be handled by
+`postProcess` as described above.<br>
+However this is a common one, since [ASPX WebMethods use this format](https://stackoverflow.com/q/830112/19166).
+
+Therefore Fancytree handles this transparently if the `enableAspx` option
+is set (which is the default).
+
+
+### [Howto] Load Data from a Flat, Parent-Referencing List
+
+This example converts a flat list of tasks into the nested structure that
 Fancytree expects.
-Every task has an `id` property and an optional `parent` property to define 
+Every task has an `id` property and an optional `parent` property to define
 hierarchical relationship. Child order is defined by a `position` property and
 may differ from appearance in the flat list.
 
@@ -369,7 +385,7 @@ We can now convert this data in the `postProcess` event:
 function convertData(childList) {
     var parent,
         nodeMap = {};
-    
+
     if( childList.kind === "tasks#tasks" ) {
         childList = childList.items;
     }
@@ -422,8 +438,8 @@ $("#tree").fancytree({
 ### [Howto] Load XML data
 
 Also XML responses can be parsed and converted in the `postProcess` event.
-See this [Stackoverflow answer](http://stackoverflow.com/a/28442096/19166) 
-and [this demo](https://github.com/mar10/fancytree/blob/master/demo/sample-load-xml.html) 
+See this [Stackoverflow answer](http://stackoverflow.com/a/28442096/19166)
+and [this demo](https://github.com/mar10/fancytree/blob/master/demo/sample-load-xml.html)
 for an example.
 
 
@@ -445,9 +461,9 @@ tree.reload({
 
 ### [Howto] Allow Paging
 
-'Paging' nodes are status nodes of type 'paging' and can serve as a placeholder 
+'Paging' nodes are status nodes of type 'paging' and can serve as a placeholder
 for missing data.
-Typically we add some additional information that we can use later to load the 
+Typically we add some additional information that we can use later to load the
 missing nodes.
 
 ```js
@@ -461,7 +477,7 @@ missing nodes.
 ]
 ```
 
-It is also possible to create paging nodes using the API, for example in the 
+It is also possible to create paging nodes using the API, for example in the
 `loadChildren` event:
 
 ```js
@@ -471,8 +487,8 @@ It is also possible to create paging nodes using the API, for example in the
   });
 ```
 
-*Paging nodes* generate special events instead of plain `activate`. 
-A common implementation would issue a load request and replace the 
+*Paging nodes* generate special events instead of plain `activate`.
+A common implementation would issue a load request and replace the
 'More...' entry with the result:
 
 ```js
@@ -486,12 +502,15 @@ $("#tree").fancytree({
 ```
 
 
-### [Howto] Recursively load lazy data
+### [Howto] Recursively Load Lazy Data
 
 This can be achieved using standard functionality and this simple pattern:
+
 ```js
 loadChildren: function(event, data) {
     data.node.visit(function(subNode){
+        // Load all lazy/unloaded child nodes
+        // (which will trigger `loadChildren` recursively)
         if( subNode.isUndefined() && subNode.isExpanded() ) {
             subNode.load();
         }
@@ -500,10 +519,11 @@ loadChildren: function(event, data) {
 ```
 
 
-### [Howto] Handle lazy loading in selectMode 3
+### [Howto] Handle Lazy Loading in `selectMode: 3`
 
 In selectMode 3 (multi-hier) we can fix the the selection state of child nodes
 after a lazy parent was loaded:
+
 ```js
 $("#tree").fancytree({
   checkbox: true,

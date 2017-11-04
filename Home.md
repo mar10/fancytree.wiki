@@ -215,10 +215,10 @@ static properties and methods like `.version`, `.createTree()`, `.eventToString(
 If we want to avoid the `$`, we can also do without:
 
 ```js
-import 'jquery.fancytree/dist/skin-lion/ui.fancytree.css'
-import {createTree, version} from 'jquery.fancytree'
-require('jquery.fancytree/dist/modules/jquery.fancytree.edit');
-require('jquery.fancytree/dist/modules/jquery.fancytree.filter');
+import 'jquery.fancytree/dist/skin-lion/ui.fancytree.css';
+import {createTree} from 'jquery.fancytree';
+import 'jquery.fancytree/dist/modules/jquery.fancytree.edit';
+import 'jquery.fancytree/dist/modules/jquery.fancytree.filter';
 
 console.log(version);
 
@@ -309,7 +309,7 @@ In order to enable this, we can mark nodes as `lazy`.
     ],
     lazyLoad: function(event, data) {
       var node = data.node;
-      // Issue an ajax request to load child nodes
+      // Issue an Ajax request to load child nodes
       data.result = {
         url: "/getBranchData",
         data: {key: node.key}

@@ -3,7 +3,7 @@ Trees should (optionally) maintain their status between page reloads.
 This feature should be provided by the `jquery.fancytree.persist.js` extension.
 
 ## Status
-The 'jquery.fancytree.persist.js' extension is already available 
+The 'jquery.fancytree.persist.js' extension is already available
 ([demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)).
 
 Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
@@ -38,11 +38,11 @@ The feature is basically working, but currently there are some main issues and o
     --> see `overrideSource``option
 1. **Lazy trees**  
     When a page with a lazy tree is reloaded, expanded nodes may no longer be available.  
-    To retain the active node, it may be necessary reload its parent nodes via ajax first.
+    To retain the active node, it may be necessary reload its parent nodes via Ajax first.
     --> see `expandLazy` option
 1. **Multi-hier selection**  
     This feature must be compatible with `selectMode: 3` (see [[SpecSelect]])
-    --> We currently store only the key of selected *top* nodes using 
+    --> We currently store only the key of selected *top* nodes using
     `tree.getSelectedNodes(true)` and call `fixSelection3AfterClick()` for those
     nodes when they are restored.
 

@@ -28,7 +28,7 @@ These **states are independent**, so one node can have all, some, or none of the
 states at the same time. See [[FAQ]] 'What statuses can a node have?'.
 
 This structure is initialized on startup from a JavaScript data structure, an
-ajax JSON response or a generator function.
+Ajax JSON response or a generator function.
 It is also possible to pass a reference to a `<ul>`/`<li>` element, which then will
 be parsed into the equivalent data model.
 
@@ -46,7 +46,7 @@ Some of the standard functionality is implemented and delivered as extension mod
 for example the table view, drag-and-drop, or persistence using cookies.
 
 Some API functions are potentially **asynchronous**. For example `node.setExpanded()`
-on a lazy node may have to issue an ajax request, wait for its response and then
+on a lazy node may have to issue an Ajax request, wait for its response and then
 start the expand-animation which also takes some time.
 These functions generally return a [`$.promise`](http://api.jquery.com/deferred.promise/),
 so handling deferred responses is easy:
@@ -67,10 +67,10 @@ However this is rarely necessary, since Fancytree offers event handlers like
 `click`, `dblclick`, and `keypress`. Use event delegation otherwise.
 
 A tree may be set up for **lazy loading**:
-For one thing, the tree initialization may be delayed to an asynchronous ajax
+For one thing, the tree initialization may be delayed to an asynchronous Ajax
 request. This will result in a fast page load, and an empty tree displaying a spinner
 icon until the data arrives.
-Additionally single nodes may be marked 'lazy'. These nodes will generate ajax
+Additionally single nodes may be marked 'lazy'. These nodes will generate Ajax
 request when expanded for the first time.
 Lazy loading allows to present hierarchical structures of infinite size in an
 efficient way. But since neither all DOM elements nor even all node data is

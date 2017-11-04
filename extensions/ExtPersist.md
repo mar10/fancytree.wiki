@@ -16,18 +16,18 @@ Persistence stores node keys, so the source data should contain reproducible
 
 **Some notes about selection persistence**
 
-We currently store only the key of selected *top* nodes using 
+We currently store only the key of selected *top* nodes using
 `tree.getSelectedNodes(true)` and call `fixSelection3AfterClick()` for those
 nodes when they are restored.
 
-Also, the `overrideSource` option only considers nodes that have been 
+Also, the `overrideSource` option only considers nodes that have been
 *selected* by the user and thus are persisted in the cookie.
-In this case, a node will be selected in the reloaded tree, even if the Ajax 
+In this case, a node will be selected in the reloaded tree, even if the Ajax
 response contains `selected: false`.<br>
-However, if the user *deselects* a previously selected node, this fact is not 
+However, if the user *deselects* a previously selected node, this fact is not
 stored in the cookie: the deselected keys are simply removed from the list, and
 cannot be distinguisehd from nodes that where initially deselected.
-Persistence for selection will work best, if the Ajax data does not contain 
+Persistence for selection will work best, if the Ajax data does not contain
 preselected nodes.
 
 
@@ -53,13 +53,13 @@ preselected nodes.
   *false*: suppress `activate` event after active node was restored.
 
 - **overrideSource**, type: {boolean}, default: true<br>
-  *true*: persisted information will be used, even if source data is set to 
+  *true*: persisted information will be used, even if source data is set to
   `true` or `false`.<br>
   *false*: persisted information will only be used if source data is `undefined`.
 
 - **store**, type: {string}, default: 'auto'<br>
   Storage type 'local': [localStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API),
-  'session': [sessionStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API), 
+  'session': [sessionStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API),
   'cookie': use [js-cookie](https://github.com/js-cookie/js-cookie) (or [jquery-cookie](https://github.com/carhartl/jquery-cookie) ) plugin.<br>
   'auto': use sessionStorage if available, fallback to cookie.<br>
   Use 'local' (or 'cookie' with expiration settings) to store status over sessions.
@@ -76,12 +76,12 @@ preselected nodes.
 - **restore**<br>
   Fired after tree status is restored.
 
-  
+
 #### Methods
 
 - `{void} tree.clearCookies(types)`<br>
   Reset persistence data.<br>
-  {string} [types='active expanded focus selected'] 
+  {string} [types='active expanded focus selected']
 
 - `{object} tree.getPersistData()`<br>
   Return persistence information from cookies.
@@ -89,8 +89,8 @@ preselected nodes.
 
 ### Example
 
-In addition to jQuery, jQueryUI and Fancytree, include 
-[js-cookie](https://github.com/js-cookie/js-cookie) 
+In addition to jQuery, jQueryUI and Fancytree, include
+[js-cookie](https://github.com/js-cookie/js-cookie)
 (or
 [jquery-cookie](https://github.com/carhartl/jquery-cookie)
 ) and `jquery.fancytree.persist.js`:
@@ -143,7 +143,7 @@ $("#tree").fancytree("getTree").clearCookies("selected");
 
 ### Persistence in a lazy world
 
-If the tree uses lazy loading, things may get complicated. 
+If the tree uses lazy loading, things may get complicated.
 For example it may not be possible to re-activate a node on page reload, if this
 node is not part of the initial tree.  
 In this case we have to load all *parent* nodes before.
@@ -157,7 +157,7 @@ Two options are available:
 ##### 1. Use the `expandLazy` option
 
 **Note** This option is great way for lazy programmers to flood a server with
-ajax requests ;-), so also have a look at the next section.  
+Ajax requests ;-), so also have a look at the next section.  
 **Note** This option requires that all nodes (includng the lazy responses) have
 unique, *reproducible* keys.
 
@@ -189,18 +189,18 @@ $("#tree").fancytree({
   source: {
     url: "getTreeNodes",
     data: {rootKey: "root"}
-  }, 
+  },
   lazyLoad: {
     url: "getTreeNodes",
     data: {rootKey: data.node.key}
-  }, 
+  },
   [...]
 });
 ```
 
 we could let the server handle persistence (*pseudo code, based on Python and CherryPy*).
 
-The server reads the key list of expanded nodes from the cookie and adds these 
+The server reads the key list of expanded nodes from the cookie and adds these
 child nodes to the response:
 ```py
 def get_child_data_list(node_key, expanded_key_list):
@@ -210,7 +210,7 @@ def get_child_data_list(node_key, expanded_key_list):
     # Convert nodes to an array of Fancytree data dicts
     result_list = []
     for node in child_node_list:
-        data = {"title": node.name, 
+        data = {"title": node.name,
                 "key": node.guid,
                 "lazy": True}
         # If a node is listed in the cookie as expanded, also load its children
@@ -219,7 +219,7 @@ def get_child_data_list(node_key, expanded_key_list):
             data["expanded"] = True
             data["children"] = get_child_data_list(node.guid, expanded_key_list)
         result_list.append(data)
-            
+
     return result_list
 
 @cherrypy.exposed

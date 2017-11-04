@@ -15,8 +15,8 @@ Add Drag-and-Drop support:
     including text editors or desktop.
   * Requires IE 11 or later.
 
-**Note:** There is also another extension ([[ext-dnd|ExtDnd]]) available that 
-implements drag-and-drop support using the 
+**Note:** There is also another extension ([[ext-dnd|ExtDnd]]) available that
+implements drag-and-drop support using the
 [jQuery UI draggable](http://jqueryui.com/draggable/) and
 [jQuery UI droppable](http://jqueryui.com/droppable/) API.
 
@@ -88,9 +88,9 @@ All callback methods are passed a [`data` object](http://www.wwwendt.de/tech/fan
 ```js
 $("#tree").fancytree({
   extensions: ["dnd5"],
-  
+
   // .. other options...
-  
+
   dnd5: {
     autoExpandMS: 1500,
     preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
@@ -138,7 +138,7 @@ $("#tree").fancytree({
       //   - Any other return value will calc the hitMode from the cursor position.
 
       // Example:
-      // Prevent dropping a parent below another parent (only sort nodes under 
+      // Prevent dropping a parent below another parent (only sort nodes under
       // the same parent):
 //    if(node.parent !== data.otherNode.parent){
 //      return false;
@@ -244,7 +244,7 @@ scrollSpeed: 7,
 scrollSensitivity: 10,
 ```
 
-The container may also be set to a fixed sized by a custom rule, to enable 
+The container may also be set to a fixed sized by a custom rule, to enable
 scrolling inside the tree-container only:
 
 ```css
@@ -257,11 +257,11 @@ ul.fancytree-container {
 
 #### [Howto] Drop on a lazy node
 
-Dropping a node onto a lazy folder may not work as expected: The item that is 
-dragged will appear in that folder but it stops the node from performing the 
-ajax request.<br>
-This is 'works as designed': lazy folders only generate an ajax request if
-the `children` property is null or undefined (in order to prevent lazy-loading a 
+Dropping a node onto a lazy folder may not work as expected: The item that is
+dragged will appear in that folder but it stops the node from performing the
+Ajax request.<br>
+This is 'works as designed': lazy folders only generate an Ajax request if
+the `children` property is null or undefined (in order to prevent lazy-loading a
 second time).<br>
 
 We could however expand the node *before* adding the dropped node:
@@ -273,17 +273,17 @@ dragDrop: function(node, data) {
   });
 }
 ```
-(Another pattern could be: issue an ajax request to notify the server about the 
+(Another pattern could be: issue an Ajax request to notify the server about the
 new node. Then reload the branch.)
 
 
 #### [Howto] Accept non-nodes as drop source
 
-We can drop any element onto Fancytree, that satisfies the 
+We can drop any element onto Fancytree, that satisfies the
 [HTML Drag and Drop API][1], for example:
 
 ```html
-<span class="drag-source" draggable="true" 
+<span class="drag-source" draggable="true"
   ondragstart="event.dataTransfer.setData('text/plain', 'Drag me');">
   Drag me</span>
 ```
@@ -303,7 +303,7 @@ $("#tree").fancytree({
     preventNonNodes: false,      // Allow dropping items other than Fancytree nodes
     ...
     dragEnter: function(node, data) {
-      // 
+      //
       return true;
     },
     dragDrop: function(node, data) {
@@ -344,13 +344,13 @@ $("#tree").fancytree({
 });
 ```
 
-**Note:** `ext-dnd5` does *not* make use of the [jQuery UI draggable](http://jqueryui.com/draggable/) 
+**Note:** `ext-dnd5` does *not* make use of the [jQuery UI draggable](http://jqueryui.com/draggable/)
 API.
 
 
 #### [Howto] Accept Fancytree nodes as source for a standard droppable
 
-We can drop a Fancytree node on any target, that implements the 
+We can drop a Fancytree node on any target, that implements the
 [HTML Drag and Drop API][1].
 
 For example these elements are potential drop targets:
@@ -360,7 +360,7 @@ For example these elements are potential drop targets:
   - Text editor windows
   - File Explorer, your computer's desktop, ...
 
-**Note:** `ext-dnd5` does *not* make use of the [jQuery UI droppable](http://jqueryui.com/droppable/) 
+**Note:** `ext-dnd5` does *not* make use of the [jQuery UI droppable](http://jqueryui.com/droppable/)
 API.
 
 **Notes:** See also <a href="">[Howto] Control scrolling inside the tree container while dragging</a>

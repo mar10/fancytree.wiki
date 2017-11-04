@@ -51,7 +51,7 @@ $("#tree").fancytree({
     dragStop: null,       // Callback(sourceNode, data)
     initHelper: null,     // Callback(sourceNode, data)
     updateHelper: null,   // Callback(sourceNode, data)
-    
+
     // Events that make tree nodes accept draggables
     dragEnter: null,      // Callback(targetNode, data)
     dragExpand: null,     // Callback(targetNode, data), return false to prevent autoExpand
@@ -70,9 +70,9 @@ All API function are passed a `data` object:
     tree: ...,
     options: ...,
     originalEvent: ...,
-    otherNode: ..., 
-    ui: ..., 
-    hitMode: ..., 
+    otherNode: ...,
+    ui: ...,
+    hitMode: ...,
     draggable: ...,
 }
 ```
@@ -83,9 +83,9 @@ All API function are passed a `data` object:
 ```js
 $("#tree").fancytree({
   extensions: ["dnd"],
-  
+
   // .. other options...
-  
+
   dnd: {
     autoExpandMS: 400,
     draggable: { // modify default jQuery draggable options
@@ -160,7 +160,7 @@ the tree generate one:
 
 #### [Howto] Control scrolling inside the tree container while dragging
 
-By default, [jQuery UI Draggable](http://api.jqueryui.com/draggable/#option-scroll) 
+By default, [jQuery UI Draggable](http://api.jqueryui.com/draggable/#option-scroll)
 options for auto scrolling are enabled for the tree:
 ```js
 scroll: true,
@@ -187,11 +187,11 @@ ul.fancytree-container {
 
 **Prevent Scrolling**
 
-While auto-scrolling may be handy when nodes should be dragged *inside one* 
-large tree, it may be undesirable when nodes should be dragged to *outside* 
+While auto-scrolling may be handy when nodes should be dragged *inside one*
+large tree, it may be undesirable when nodes should be dragged to *outside*
 targets.
 
-In order to *prevent* scrolling inside the tree container, this can be turned 
+In order to *prevent* scrolling inside the tree container, this can be turned
 off for draggable and container:
 ```js
 $("#tree").fancytree({
@@ -228,11 +228,11 @@ $("#tree").fancytree({
 
 #### [Howto] Drop on a lazy node
 
-Dropping a node onto a lazy folder may not work as expected: The item that is 
-dragged will appear in that folder but it stops the node from performing the 
-ajax request.<br>
-This is 'works as designed': lazy folders only generate an ajax request if
-the `children` property is null or undefined (in order to prevent lazy-loading a 
+Dropping a node onto a lazy folder may not work as expected: The item that is
+dragged will appear in that folder but it stops the node from performing the
+Ajax request.<br>
+This is 'works as designed': lazy folders only generate an Ajax request if
+the `children` property is null or undefined (in order to prevent lazy-loading a
 second time).<br>
 
 We could however expand the node *before* adding the dropped node:
@@ -244,7 +244,7 @@ dragDrop: function(node, data) {
   });
 }
 ```
-(Another pattern could be: issue an ajax request to notify the server about the 
+(Another pattern could be: issue an Ajax request to notify the server about the
 new node. Then reload the branch.)
 
 
@@ -336,7 +336,7 @@ $(".droppable").droppable({
 
 Fancytree uses the standard [jQuery UI draggable](http://jqueryui.com/draggable/)
 plugin to implement drag'n'drop.
-However `draggable` prevents mouse clicks from setting the focus (probably 
+However `draggable` prevents mouse clicks from setting the focus (probably
 because this allows to drag an object without activating it).
 
 In combination with keyboard navigation, this can prevent setting the focus
@@ -356,7 +356,7 @@ $("#tree").fancytree({
 
 #### [Howto] Modify the draggable helper, helper parent, and others
 
-The dnd extension allows to pass options to the standard 
+The dnd extension allows to pass options to the standard
 [jQuery UI draggable](http://jqueryui.com/draggable/) plugin.
 
 ```js
@@ -406,8 +406,8 @@ diverse. But we can implement the desired behavior using callbacks.
 
 #### [Howto] Fix jumping container on mouse click
 
-The combination of tabindex="0" and using jQuery UI draggable, causes large 
+The combination of tabindex="0" and using jQuery UI draggable, causes large
 containers to scroll to the top of the page (see issue #577).
 
-This may be solved by removing the tabindex attribute by passing the tree 
+This may be solved by removing the tabindex attribute by passing the tree
 option `.tabindex = ""`.
