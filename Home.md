@@ -175,7 +175,7 @@ Or include directly from CDN sources:
 ```
 
 
-#### Using a Module Loader
+#### Use a Module Loader
 
 Note: available with v2.25+.
 
