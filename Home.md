@@ -175,7 +175,9 @@ Or include directly from CDN sources:
 ```
 
 
-#### Using a Module Loader (available with v2.25+)
+#### Using a Module Loader
+
+Note: available with v2.25+.
 
 When using a module bundler like [webpack](https://webpack.js.org), we can add Fancytree
 
