@@ -132,7 +132,7 @@ jquery.fancytree/
   however the `ext-dnd5` extension does not have this dependencies.
 
 
-### Embed Fancytree on Your Web Page
+### Embed Fancytree on a Web Page
 
 A simple example:
 
@@ -343,19 +343,19 @@ For more information see also the complete
 and the [Option Configurator](http://wwwendt.de/tech/fancytree/demo/sample-configurator.html).
 
 
-### Dynamic Options
+#### Dynamic Options
 
 Some node options can be defined in a flexible way using a dynamic pattern.
 
 Consider for example the `checkbox` option, which may be true, false, or
-"radio". If ommitted, it will default to false.
+"radio". If omitted, it will default to false.
 Globally enabling checkboxes for all nodes can be configured like so:
 
 ```js
-  $("#tree").fancytree({
-    checkbox: true,
-    source: {url: "/mySource"},
-    ...
+$("#tree").fancytree({
+  checkbox: true,
+  source: {url: "/mySource"},
+  ...
 ```
 
 This global setting may be overridden per node by the concrete source data,
@@ -372,14 +372,24 @@ If the global setting is a callback, it will be called for every node, thus
 allowing to dynamically define option values:
 
 ```js
-  $("#tree").fancytree({
-    checkbox: function(event, data) {
-      return data.node.isFolder() ? false : true;
-    },
-    tooltip: function(event, data) {
-      return data.node.title + " (" + data.node.key + ")";
-    },
-    ...
+$("#tree").fancytree({
+  checkbox: function(event, data) {
+    // Hide checkboxes for folders
+    return data.node.isFolder() ? false : true;
+  },
+  tooltip: function(event, data) {
+    // Create dynamic tooltips
+    return data.node.title + " (" + data.node.key + ")";
+  },
+  icon: function(event, data) {
+    var node = data.node;
+    // Create custom icons
+    if( node.data.refType === "foo" ) {
+      return "foo-icon-class";
+    }
+    // Exit without returning a value: continue with default processing.
+  },
+  ...
 ```
 
 Currently the following options are evaluated as dynamic options:

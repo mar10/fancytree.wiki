@@ -1,8 +1,8 @@
 *About Fancytree glyph extension.*
 
   * Status: beta
-  * Examples: [bootstrap](http://wwwendt.de/tech/fancytree/demo/sample-ext-bootstrap.html)
-    and [font awesome](http://wwwendt.de/tech/fancytree/demo/sample-ext-awesome.html)
+  * Examples: [bootstrap](http://wwwendt.de/tech/fancytree/demo/sample-ext-glyph-bootstrap3.html)
+    and [font awesome](http://wwwendt.de/tech/fancytree/demo/sample-ext-glyph-awesome.html)
 
 
 Use glyph fonts as instead of icon sprites.
@@ -45,7 +45,7 @@ instead of gif sprites, for example `skin-awesome` or `skin-bootstrap`:
   <!-- Include glyph font definitions, for example matching `preset: "awesome4"` -->
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" >
   <!-- Include a Fancytree skin that support glyphs -->
-  <link href="../src/skin-bootstrap/ui.fancytree.css" rel="stylesheet">
+  <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
 
   <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
   <script src="js/jquery.fancytree-all-deps.min.js"></script>
@@ -58,11 +58,13 @@ $("#tree").fancytree({
     // (Optional dynamic icon definition...)
   },
   glyph: {
+    // The preset defines defaults for all supported icon types.
+    // It also defines a common class name that is prepended (in this case 'fa ')
     preset: "awesome4",
     map: {
       // Override distinct default icons here
-      folder: "fa fa-folder",
-      folderOpen: "fa fa-folder-open"
+      folder: "fa-folder",
+      folderOpen: "fa-folder-open"
     }
   },
   ...
@@ -74,44 +76,6 @@ The bootstrap theme also plays well with the `ext-wide` extension.
 
 ### Glyph Mapping Presets
 
-#### "awesome4" Preset (Font Awesome 4.x)
-
-Include the glyph css, use the `skin-bootstrap` theme, and define the icon mapping:
-
-```html
-  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" >
-  <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
-```
-[Font Awesome 4.x icon overview](http://fortawesome.github.io/Font-Awesome/icons)
-
-`preset: "awesome4"` defines these default mappings:
-
-```js
-map: {
-  checkbox: "fa fa-square-o",
-  checkboxSelected: "fa fa-check-square-o",
-  checkboxUnknown: "fa fa-square",
-  radio: "fa fa-circle-o",
-  radioSelected: "fa fa-circle",
-  radioUnknown: "fa fa-dot-circle-o",
-  dragHelper: "fa fa-arrow-right",
-  dropMarker: "fa fa-long-arrow-right",
-  error: "fa fa-warning",
-  expanderClosed: "fa fa-caret-right",
-  expanderLazy: "fa fa-angle-right",
-  expanderOpen: "fa fa-caret-down",
-  loading: "fa fa-spinner fa-pulse",
-  nodata: "fa fa-meh-o",
-  noExpander: "",
-  // Default node icons.
-  // (Use tree.options.icon callback to define custom icons based on node data)
-  doc: "fa fa-file-o",
-  docOpen: "fa fa-file-o",
-  folder: "fa fa-folder-o",
-  folderOpen: "fa fa-folder-open-o"
-}
-```
-
 #### Font Awesome 3.2 (outdated)
 
 Include the glyph css, use the `skin-awesome` theme, and define the icon mapping:
@@ -120,18 +84,15 @@ Include the glyph css, use the `skin-awesome` theme, and define the icon mapping
   <link href="//netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome.css" rel="stylesheet">
   <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
 ```
-[Font Awesome 3.2 icon overview](http://fortawesome.github.io/Font-Awesome/3.2.1/icons)
 
 `preset: "awesome3"` defines these default mappings:
 
 ```js
 map: {
+  _addClass: "",
   checkbox: "icon-check-empty",
   checkboxSelected: "icon-check",
   checkboxUnknown: "icon-check icon-muted",
-  radio: "icon-circle-blank",
-  radioSelected: "icon-circle",
-  radioUnknown: "icon-circle icon-muted",
   dragHelper: "icon-caret-right",
   dropMarker: "icon-caret-right",
   error: "icon-exclamation-sign",
@@ -141,6 +102,8 @@ map: {
   loading: "icon-refresh icon-spin",
   nodata: "icon-meh",
   noExpander: "",
+  radio: "icon-circle-blank",
+  radioSelected: "icon-circle",
   // Default node icons.
   // (Use tree.options.icon callback to define custom icons based on node data)
   doc: "icon-file-alt",
@@ -150,8 +113,52 @@ map: {
 }
 ```
 
+[Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-awesome3.html)<br>
+[Font Awesome 3.2 icon overview](http://fortawesome.github.io/Font-Awesome/3.2.1/icons).
 
-#### "bootstap3" Preset ()
+
+#### "awesome4" Preset (Font Awesome 4.x)
+
+Include the glyph css, use the `skin-bootstrap` theme, and define the icon mapping:
+
+```html
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" >
+  <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
+```
+
+`preset: "awesome4"` defines these default mappings:
+
+```js
+map: {
+  _addClass: "fa",
+  checkbox: "fa-square-o",
+  checkboxSelected: "fa-check-square-o",
+  checkboxUnknown: "fa-square",
+  dragHelper: "fa-arrow-right",
+  dropMarker: "fa-long-arrow-right",
+  error: "fa-warning",
+  expanderClosed: "fa-caret-right",
+  expanderLazy: "fa-angle-right",
+  expanderOpen: "fa-caret-down",
+  loading: "fa-spinner fa-pulse",
+  nodata: "fa-meh-o",
+  noExpander: "",
+  radio: "fa-circle-thin",  // "fa-circle-o"
+  radioSelected: "fa-circle",
+  // Default node icons.
+  // (Use tree.options.icon callback to define custom icons based on node data)
+  doc: "fa-file-o",
+  docOpen: "fa-file-o",
+  folder: "fa-folder-o",
+  folderOpen: "fa-folder-open-o"
+}
+```
+
+[Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-awesome4.html)<br>
+[Font Awesome 4.x icon overview](http://fortawesome.github.io/Font-Awesome/icons)
+
+
+#### "bootstap3" Preset
 
 Include the glyph css, use the `skin-bootstrap` theme, and define the icon mapping:
 
@@ -161,35 +168,78 @@ Include the glyph css, use the `skin-bootstrap` theme, and define the icon mappi
   <link href="../src/skin-bootstrap/ui.fancytree.css" rel="stylesheet">
 ```
 
+`preset: "bootstrap3"` defines these default mappings:
+
+```js
+map: {
+  _addClass: "glyphicon",
+  checkbox: "glyphicon-unchecked",
+  checkboxSelected: "glyphicon-check",
+  checkboxUnknown: "glyphicon-expand",  // "glyphicon-share",
+  dragHelper: "glyphicon-play",
+  dropMarker: "glyphicon-arrow-right",
+  error: "glyphicon-warning-sign",
+  expanderClosed: "glyphicon-menu-right",  // glyphicon-plus-sign
+  expanderLazy: "glyphicon-menu-right",  // glyphicon-plus-sign
+  expanderOpen: "glyphicon-menu-down",  // glyphicon-minus-sign
+  loading: "glyphicon-refresh glyphicon-spin",
+  nodata: "glyphicon-info-sign",
+  noExpander: "",
+  radio: "glyphicon-remove-circle",  // "glyphicon-unchecked",
+  radioSelected: "glyphicon-ok-circle",  // "glyphicon-check",
+  // Default node icons.
+  // (Use tree.options.icon callback to define custom icons based on node data)
+  doc: "glyphicon-file",
+  docOpen: "glyphicon-file",
+  folder: "glyphicon-folder-close",
+  folderOpen: "glyphicon-folder-open"
+}
+```
+
+[Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-bootstrap3.html)<br>
 [Bootstrap 3 Icon overview](http://getbootstrap.com/components)
+
+
+#### "material" Preset
+
+Include the glyph css, use the `skin-awesome` theme, and define the icon mapping:
+
+```html
+  <link href="//netdna.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+  <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
+```
 
 `preset: "bootstrap3"` defines these default mappings:
 
 ```js
 map: {
-  checkbox: "glyphicon glyphicon-unchecked",
-  checkboxSelected: "glyphicon glyphicon-check",
-  checkboxUnknown: "glyphicon glyphicon-expand",
-  radio: "glyphicon glyphicon-remove-circle",
-  radioSelected: "glyphicon glyphicon-ok-circle",
-  radioUnknown: "glyphicon glyphicon-ban-circle",
-  dragHelper: "glyphicon glyphicon-play",
-  dropMarker: "glyphicon glyphicon-arrow-right",
-  error: "glyphicon glyphicon-warning-sign",
-  expanderClosed: "glyphicon glyphicon-menu-right",  // glyphicon-plus-sign
-  expanderLazy: "glyphicon glyphicon-menu-right",  // glyphicon-plus-sign
-  expanderOpen: "glyphicon glyphicon-menu-down",  // glyphicon-minus-sign
-  loading: "glyphicon glyphicon-refresh glyphicon-spin",
-  nodata: "glyphicon glyphicon-info-sign",
-  noExpander: "",
+  _addClass: "material-icons",
+  checkbox: { text: "check_box_outline_blank" },
+  checkboxSelected: { text: "check_box" },
+  checkboxUnknown: { text: "indeterminate_check_box" },
+  dragHelper: { text: "play_arrow" },
+  dropMarker: { text: "arrow-forward" },
+  error: { text: "warning" },
+  expanderClosed: { text: "chevron_right" },
+  expanderLazy: { text: "last_page" },
+  expanderOpen: { text: "expand_more" },
+  loading: { text: "autorenew", addClass: "glyphicon-spin" },
+  nodata: { text: "info" },
+  noExpander: { text: "" },
+  radio: { text: "radio_button_unchecked" },
+  radioSelected: { text: "radio_button_checked" },
   // Default node icons.
   // (Use tree.options.icon callback to define custom icons based on node data)
-  doc: "glyphicon glyphicon-file",
-  docOpen: "glyphicon glyphicon-file",
-  folder: "glyphicon glyphicon-folder-close",
-  folderOpen: "glyphicon glyphicon-folder-open"
+  doc: { text: "web_asset" },
+  docOpen: { text: "web_asset" },
+  folder: { text: "folder" },
+  folderOpen: { text: "folder" }
 }
 ```
+
+[Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-material.html)<br>
+[Material Design icon overview](https://material.io/icons/).
 
 
 # Recipes

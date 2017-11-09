@@ -86,7 +86,7 @@ See also
   or [Font Awesome](http://fortawesome.github.io/Font-Awesome/) can be used.*<br>
   **Status**: *beta*,
   **Details**: [[ExtGlyph]],
-  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-bootstrap.html),<br>
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-glyph-bootstrap3.html),<br>
   **Deployment**: *jquery.fancytree.glyph.js and part of jquery.fancytree-all.js*
 
 1. **Gridnav Extension**<br>
