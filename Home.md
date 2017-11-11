@@ -395,7 +395,7 @@ $("#tree").fancytree({
 ```
 
 Currently the following options are evaluated as dynamic options:
-`checkbox`, `icon`, `tooltip`, `unselectable`, `unselectableIgnore`,
+`checkbox`, `icon`, `iconTooltip`, `tooltip`, `unselectable`, `unselectableIgnore`,
 `unselectableStatus`.
 
 

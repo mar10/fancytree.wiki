@@ -8,6 +8,7 @@
   - [[Programming API|TutorialApi]]
   - [[Using Extensions|TutorialExtensions]]
   - [[Theming|TutorialTheming]]
+  - [[Types|TutorialNodeTypes]]
   - [[Integration|TutorialIntegration]]
   - [[Contribute|HowtoContribute]]
   - [[Migration Info|WhatsNew]]

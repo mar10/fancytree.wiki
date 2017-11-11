@@ -13,7 +13,7 @@ Fancytree should support AMD (require.js) and ES6 modules.
 - TODO
 
 
-## Diskussion
+## Discussion
 
 ### AMD(require.js) for single Fancytree extensions
 

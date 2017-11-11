@@ -22,7 +22,7 @@ Yet there are still open questions, so this feature is open for discussion and t
     - selection state
 
 
-## Diskussion
+## Discussion
 ### Resources
 ### Problems
 The feature is basically working, but currently there are some main issues and open questions:

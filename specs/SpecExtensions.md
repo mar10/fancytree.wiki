@@ -12,7 +12,7 @@ Yet there are still open questions, so this feature is open for discussion and t
 ## Requirements
 - TODO
 
-## Diskussion
+## Discussion
 ### Resources
 - The latest jQuery UI widget is extendable:  
   http://jqueryui.com/upgrade-guide/1.9/#widget  

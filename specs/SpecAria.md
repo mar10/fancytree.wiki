@@ -12,7 +12,7 @@ Yet there are still open questions, so this feature is open for discussion and t
 - A tree should be controllable using a screen reader
 - If the performance hit is reasonable, ´aria´ should be enabled by default.
 
-## Diskussion
+## Discussion
 ### Resources
 - https://www.w3.org/TR/wai-aria-practices-1.1/#TreeView
 - http://www.w3.org/TR/wai-aria-practices/

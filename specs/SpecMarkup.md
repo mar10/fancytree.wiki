@@ -12,7 +12,7 @@ Yet there are still open questions, so this feature is open for discussion and t
 - As simple as possible.
 - Element structure and class names should provide maximum flexibility for CSS styles, etc.
 
-## Diskussion
+## Discussion
 ### Resources
 ### Problems
 - Fancytree should behave like a single control, i.e. it should be 'tabbable'.  
