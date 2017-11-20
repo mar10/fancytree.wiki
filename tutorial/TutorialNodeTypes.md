@@ -90,7 +90,7 @@ Here we use the latter format to pass type information as well:
   ],
   "types": {
     "book": {"icon": "ft-ico-book", "iconTooltip": "This is a book"},
-    "computer": {"icon": "ft-ico-computer", "iconTooltip": "This is a computer."},
+    "computer": {"icon": "ft-ico-computer", "iconTooltip": "This is a computer."}
   }
 }
 ```

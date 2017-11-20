@@ -5,7 +5,7 @@
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-multi-ext.html)
 
 
-Render tree as a table (aka tree grid) and support keyboard navigation in a grid 
+Render tree as a table (aka tree grid) and support keyboard navigation in a grid
 with embedded input controls.
 
 
@@ -39,16 +39,16 @@ Options of the *ext-gridnav* extension:
 
 - **renderColumns**
   Render table columns for this node's &lt;tr>.
-  Note that the columns defined by `nodeColumnIdx` and  `checkboxColumnIdx` 
+  Note that the columns defined by `nodeColumnIdx` and  `checkboxColumnIdx`
   have already been handled by default, when this event is triggered.<br>
-  Note also that static markup (for example `<input>` elements) could also be 
-  created in the `createNode` event, thus preventing replacing the content every 
+  Note also that static markup (for example `<input>` elements) could also be
+  created in the `createNode` event, thus preventing replacing the content every
   time a node is redrawn.<br>
   See examples below.
 
 - **renderStatusColumns**
   Custom rendering callback for status nodes (i.e. 'errors', 'loading...', etc.).<br>
-  If this option is set to *true* instead of a callback, `renderColumns` is 
+  If this option is set to *true* instead of a callback, `renderColumns` is
   called, even for status nodes.<br>
   If this option is set to *false*, which is the default, standard rendering is
   performed.<br>
@@ -146,7 +146,7 @@ $("#tree").fancytree({
 });
 ```
 
-If cell content does not depend on *changing* node data or status, it may be more 
+If cell content does not depend on *changing* node data or status, it may be more
 efficient to create this markup on node creation, and let `renderColumns`
 handle the variant rendering only:
 
@@ -178,7 +178,7 @@ handle the variant rendering only:
 	}
 ```
 
-An even more performant approach is to define a row template, by providing a 
+An even more performant approach is to define a row template, by providing a
 single `<tr>` element in the `<tbody>`.
 Here we can define invariant markup, classes, and other attributes to initialize
 every node:
@@ -231,7 +231,7 @@ Now we only need to update non-static parts:
 }
 ```
 
-Sometimes we need to add class names or attributes to cells of every row, for 
+Sometimes we need to add class names or attributes to cells of every row, for
 example to add responsive support with bootstrap.
 This may be done in the `renderColumns` callback:
 
@@ -257,8 +257,67 @@ However a more performant approach is to define this as part of a row template:
 </table>
 ```
 
-TODO: describe how to customize status nodes, e.g. use colspan to render 
-accross columns, etc.
+**TODO:** describe how to customize status nodes, e.g. use colspan to render
+across columns, etc.
+
+
+## Column Data
+
+Sometimes we may want to maintain column-specific meta data for the tree, instead
+of passing this over and over again with every node.
+
+**NOTE:** This pattern recommendation is not final yet.
+
+The recommended pattern is
+
+```js
+$("#tree").fancytree({
+  // `columns` is a tree option, that can be used to define shared data per column.
+  // We can pass it directly as Fancytree option like this:
+  columns: [
+    {tooltip: null, addClass: ""},
+    {tooltip: "Detail info", addClass: "hidden-xs hidden-sm"},
+    {tooltip: null, addClass: ""},
+  ],
+  source: { url: "/my/web/service" },
+  renderColumns: function(event, data) {
+    ...
+    $tdList.eq(1)
+      .text(node.data.details)
+      .addClass(tree.columns[1].addClass)
+      .attr("title", tree.columns[1].tooltip);
+    $tdList.eq(2)
+      .text(node.data.details)
+      .addClass(tree.columns[2].addClass)
+      .attr("title", tree.columns[2].tooltip);
+  }
+
+});
+```
+
+Sometimes it may be more convenient to get the shared `columns` info from the server.
+The source JSON data can be a list of child nodes or an object with additional meta data.
+Here we use the latter format to pass column information as well:
+
+```json
+{
+  "children": [
+    {"title": "Books", "folder": true, "children": [
+      {"title": "Little Prince", "price": 1.23},
+      {"title": "The Hobbit", "price": 2.34}
+    ]},
+    {"title": "Computers", "folder": true, "children": [
+      {"title": "PC", "price": 549.85},
+      {"title": "Mac", "price": 789.00}
+    ]}
+  ],
+  "columns": [
+    {"tooltip": null, "addClass": ""},
+    {"tooltip": "Detail info", "addClass": "hidden-xs hidden-sm"},
+    {"tooltip": null, "addClass": ""}
+  ]
+}
+```
 
 
 # Recipes
