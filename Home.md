@@ -170,9 +170,12 @@ Or include directly from CDN sources:
 
 ```html
 <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
-<link href="//cdn.jsdelivr.net/npm/jquery.fancytree@2.25/dist/skin-win8/ui.fancytree.min.css" rel="stylesheet">
-<script src="//cdn.jsdelivr.net/npm/jquery.fancytree@2.25/dist/jquery.fancytree-all-deps.min.js"></script>
+<link href="//cdn.jsdelivr.net/npm/jquery.fancytree@2.27/dist/skin-win8/ui.fancytree.min.css" rel="stylesheet">
+<script src="//cdn.jsdelivr.net/npm/jquery.fancytree@2.27/dist/jquery.fancytree-all-deps.min.js"></script>
 ```
+
+See also the [Integration Guideline](https://github.com/mar10/fancytree/wiki/TutorialIntegration)
+for details.
 
 
 #### Use a Module Loader
@@ -231,8 +234,8 @@ const tree = createTree('#tree', {
 // Note: Loading and initialization may be asynchronous, so the nodes may not be accessible yet.
 ```
 
-See the [integration docs](https://github.com/mar10/fancytree/wiki/TutorialIntegration)
-for configuration tips for Angular, webpack, require.js, etc.
+See also the [Integration Guideline](https://github.com/mar10/fancytree/wiki/TutorialIntegration)
+for details and configuration tips for Angular, webpack, require.js, etc.
 
 
 ### Define the Tree Data
@@ -273,6 +276,7 @@ There are several ways to define the actual node structure:
       ```
 
   3. Define a `<ul>/<li>` markup structure inside the tree's `<div>` tag.
+     (Note that method 1. and 2. are preferred.)
      ```js
      $("#tree").fancytree();
      ```

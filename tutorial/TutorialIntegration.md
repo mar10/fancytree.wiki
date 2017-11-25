@@ -1,10 +1,153 @@
-*About integration of Fancytree into existing frameworks.*
+> This document describes some examples how to use the Fancytree library in different
+stacks, environments, and scenarios.
 
-# Recipes
+**NOTE:** There are plenty of different use cases. Please provide feedback if something is
+missing or does not work for you.
 
-### [Howto] Use Webpack
+**Guideline:**
+```
+Preference
+├─ 1. Include via `<script>` tags:
+|  ├─ 1.1 Include from assets:
+|  |  ├─ Using jQuery UI in your project:
+|  |  |    => 1.1.1
+|  |  └─ NOT using jQuery UI in your project:
+|  |       => 1.1.2
+|  └─ Use a CDN:
+|     ├─ Using jQuery UI in your project:
+|     |    => 1.2.1
+|     └─ NOT using jQuery UI in your project:
+|          => 1.2.2
+├─ 2. Use AMD, require.js, ... (`require()`):
+|  ├─ Using jQuery UI in your project:
+|  |    => 2.1
+|  └─ NOT using jQuery UI in your project:
+|       => 2.2
+└─ 3. Use ES6, Babel, Module loaders (`import`, `require`):
+   ├─ Using jQuery UI in your project:
+   |    => 3.1
+   └─ NOT using jQuery UI in your project:
+        => 3.2
+```
 
-With [webpack](https://webpack.js.org), we can use the module pattern like so:
+See also tips for webpack, angular, etc. at the bottom.
+
+
+## 1. Simple Include
+### 1.1. Include from Assets
+#### 1.1.1. Include from Assets (external UI dependencies)
+
+Fancytree depends on jQuery and a small subset of jQuery UI.
+If jQuery UI is already part of the project, Fancytree will nicely integrate:
+
+```html
+<link href="jquery.fancytree/dist/skin-win8/ui.fancytree.css" rel="stylesheet">
+<!-- jQuery and jQuery UI as used by the project -->
+<script src="assets/jquery.js"></script>
+<script src="assets/jquery-ui.custom.js"></script>
+<!-- Bundled Fancytree core and most extensions: -->
+<script src="jquery.fancytree/dist/jquery.fancytree-all.min.js"></script>
+```
+If you want to cherry-pick extensions, list them separately:
+
+```html
+<link href="jquery.fancytree/dist/skin-win8/ui.fancytree.css" rel="stylesheet">
+<!-- jQuery and jQuery UI as used by the project -->
+<script src="assets/jquery.js"></script>
+<script src="assets/jquery-ui.custom.js"></script>
+<!-- Fancytree core and selected extensions: -->
+<script src="jquery.fancytree/dist/modules/jquery.fancytree.js"></script>
+<script src="jquery.fancytree/dist/modules/jquery.fancytree-edit.js"></script>
+<script src="jquery.fancytree/dist/modules/jquery.fancytree-filter.js"></script>
+```
+
+
+#### 1.1.2. Include from Assets (embedded UI dependencies)
+
+But we don't need to pull in jQuery UI explicitly, just for Fancytree. Use the complete 'all-deps' build instead:
+
+```html
+<link href="jquery.fancytree/dist/skin-win8/ui.fancytree.css" rel="stylesheet">
+<!-- jQuery as used by the project -->
+<script src="assets/jquery.js"></script>
+<!-- Bundled Fancytree core and most extensions plus required jQuery UI widgets: -->
+<script src="jquery.fancytree/dist/jquery.fancytree-all-deps.min.js"></script>
+```
+
+If you want to cherry-pick extensions, list them separately:
+
+```html
+<link href="jquery.fancytree/dist/skin-win8/ui.fancytree.css" rel="stylesheet">
+<!-- jQuery as used by the project -->
+<script src="assets/jquery.js"></script>
+<!-- Fancytree core and selected extensions: -->
+<script src="jquery.fancytree/dist/modules/jquery.fancytree.js"></script>
+<script src="jquery.fancytree/dist/modules/jquery.fancytree-edit.js"></script>
+<script src="jquery.fancytree/dist/modules/jquery.fancytree-filter.js"></script>
+```
+
+
+### 1.2. Include from CDN
+#### 1.2.1. Include from CDN (external UI dependencies)
+
+```html
+<link href="//cdn.jsdelivr.net/npm/jquery.fancytree@2.25/dist/skin-win8/ui.fancytree.min.css" rel="stylesheet">
+<script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
+<script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<!-- Bundled Fancytree core and most extensions: -->
+<script src="//cdn.jsdelivr.net/npm/jquery.fancytree@2.27/dist/jquery.fancytree-all.min.js"></script>
+```
+
+
+#### 1.2.2. Include from CDN (embedded UI dependencies)
+
+```html
+<link href="//cdn.jsdelivr.net/npm/jquery.fancytree@2.25/dist/skin-win8/ui.fancytree.min.css" rel="stylesheet">
+<script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
+<!-- Bundled Fancytree core and most extensions plus required jQuery UI widgets: -->
+<script src="//cdn.jsdelivr.net/npm/jquery.fancytree@2.27/dist/jquery.fancytree-all-deps.min.js"></script>
+```
+
+
+## 2. AMD (require.js)
+#### 2.1. AMD / require.js (External UI Dependencies)
+
+If the project already includes jQuery UI, this should work.
+
+**TODO:**
+To be tested that the internal jQuery UI dependencies do not collide with possibly
+explicit includes.
+
+```js
+require([
+  'jquery',
+  'jquery.fancytree/dist/modules/jquery.fancytree',
+  'jquery.fancytree/dist/modules/jquery.fancytree.filter'
+], function($) {
+  $('#tree').fancytree({...});
+});
+```
+
+
+#### 2.2. AMD / require.js (Embedded UI Dependencies)
+
+The Fancytree core module also pulls in some internal dependencies (jquery.fancytree-ui-deps.js),
+so this should work, even if the project does *not* use jQuery UI otherwise:
+
+```js
+require([
+  'jquery',
+  'jquery.fancytree/dist/modules/jquery.fancytree',
+  'jquery.fancytree/dist/modules/jquery.fancytree.filter'
+], function($) {
+  $('#tree').fancytree({...});
+});
+```
+
+
+## 3. ES6 Modules (or CommonJS)
+
+For example with [webpack](https://webpack.js.org), we can use the module pattern like so:
 
 ```js
 import('jquery.fancytree/dist/skin-lion/ui.fancytree.css');  // CSS or LESS
@@ -90,7 +233,12 @@ module.exports = {
 ```
 
 
-### [Howto] Run Fancytree with Angular 4
+# Recipes
+## [Howto] Run Fancytree with Angular 4
+
+Note: See also
+- https://github.com/tomasz-szymanek/angular-fancytree/
+- https://github.com/mar10/ngx-fancytree/
 
 [Contributed by mojo2405](https://github.com/mar10/fancytree/issues/776)
 
@@ -148,6 +296,8 @@ module.exports = {
 
 
 ### [Howto] Use Fancytree with with  requirejs
+
+**TODO:** The following is probably outdated  with Fancytree 2.25+.
 
 [Contributed by djangosdk](https://github.com/mar10/fancytree/issues/603#issuecomment-279638693)
 > Currently there is very little documentation to show how to work with requirejs with
