@@ -81,6 +81,7 @@ If you want to cherry-pick extensions, list them separately:
 <!-- jQuery as used by the project -->
 <script src="assets/jquery.js"></script>
 <!-- Fancytree core and selected extensions: -->
+<script src="jquery.fancytree/dist/modules/jquery.fancytree.ui-deps.js"></script>
 <script src="jquery.fancytree/dist/modules/jquery.fancytree.js"></script>
 <script src="jquery.fancytree/dist/modules/jquery.fancytree-edit.js"></script>
 <script src="jquery.fancytree/dist/modules/jquery.fancytree-filter.js"></script>
