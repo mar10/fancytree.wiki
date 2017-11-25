@@ -24,7 +24,7 @@ For example Page1:
 // just normal fancytree 
 require([
   'jquery',
-  'dist/src/jquery.fancytree'
+  'dist/modules/jquery.fancytree'
 ], function($) {
   //do something here
 });
@@ -36,8 +36,8 @@ For example Page2:
 //fancytree with menu plugin
 require([
   'jquery',
-  'dist/src/jquery.fancytree',
-  'dist/src/jquery.fancytree.filter'
+  'dist/modules/jquery.fancytree',
+  'dist/modules/jquery.fancytree.filter'
 ], function($) {
   //do something here
 });
@@ -71,7 +71,7 @@ require('imports?jQuery=jquery!jquery.fancytree/src/jquery.fancytree.childcounte
 ```js
 require([
   'jquery',
-  'dist/src/jquery.fancytree'
+  'dist/modules/jquery.fancytree'
 ], function($, fancytree) {
   // fancytree as named module return tree api
   var treeAPI = fancytree({
