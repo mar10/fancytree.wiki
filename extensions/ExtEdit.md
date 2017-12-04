@@ -1,6 +1,6 @@
 *About Fancytree edit extension.*
 
-  * Status: beta
+  * Status: production
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html)
 
 
@@ -9,12 +9,34 @@ Allow to change node titles or create new nodes using inline editing.
 
 #### Options
 
-- (See comments in example code below.)
+- **adjustWidthOfs**, type: {int}, optional, default: *4* <br>
+  When switching to edit mode, the title is replace with an input control.
+  The input width is calculated from the current title text width plus this increment.<br>
+  null: don't adjust input size to content.
+- **inputCss**, type: {object}, optional, default: *{ minWidth: "3em" }* <br>
+  Additional CSS style for the new input control.
+- **triggerStart**, type: {string[]}, optional,
+  default: *["f2", "mac+enter", "shift+click"]* <br>
+  Possible trigger values:<br>
+  - "clickActive": Click again into an already active node title.<br>
+  - "dblclick": Double-click a node.<br>
+  - "f2": Press <kbd>F2</kbd>.<br>
+  - "mac+enter": Press <kbd>Enter</kbd> (only on macOS).<br>
+  - "shift+click": Click a node while holding <kbd>Shift</kbd>.
 
 
 #### Events
 
-- (See comments in example code below.)
+- **beforeEdit**<br>
+  Fired before edit mode starts. Return `false` to prevent edit mode.
+- **edit**<br>
+  Fired when the editor was opened (available as data.input).
+- **beforeClose**<br>
+  Return `false` to prevent cancel/save (data.input is available).
+- **save**<br>
+  Save data.input.val() or return `false` to keep the editor open.
+- **close**<br>
+  Fired after editor was removed.
 
 
 #### Methods
@@ -29,7 +51,7 @@ Allow to change node titles or create new nodes using inline editing.
 - `{void} node.editCreateNode(mode, init)`<br>
   Create a new child or sibling node and start edit mode.<br>
   {string} [mode='child'] 'before', 'after', or 'child'<br>
-  {object} [init] NodeData (or simple title string) 
+  {object} [init] NodeData (or simple title string)
 
 
 ### Example
@@ -53,12 +75,12 @@ $("#tree").fancytree({
     // Available options with their default:
     adjustWidthOfs: 4,   // null: don't adjust input size to content
     inputCss: { minWidth: "3em" },
-    triggerStart: ["f2", "dblclick", "shift+click", "mac+enter"],
-    beforeEdit: $.noop,  // Return false to prevent edit mode
-    edit: $.noop,        // Editor was opened (available as data.input)
-    beforeClose: $.noop, // Return false to prevent cancel/save (data.input is available)
+    triggerStart: ["clickActive", "f2", "dblclick", "shift+click", "mac+enter"],
+    beforeEdit: $.noop,   // Return false to prevent edit mode
+    edit: $.noop,         // Editor was opened (available as data.input)
+    beforeClose: $.noop,  // Return false to prevent cancel/save (data.input is available)
     save: $.noop,         // Save data.input.val() or return false to keep editor open
-    close: $.noop,       // Editor was removed
+    close: $.noop,        // Editor was removed
   },
   [...]
 });
@@ -77,7 +99,7 @@ $("#tree").fancytree({
     },
     edit: function(event, data){
       // `data.node` switched into edit mode.
-      // The <input> element was created (available as jQuery object `data.input`) 
+      // The <input> element was created (available as jQuery object `data.input`)
       // and contains the original `data.node.title`.
     },
     beforeClose: function(event, data){
@@ -93,7 +115,7 @@ $("#tree").fancytree({
       // - `data.save`:     false if saving is not required, i.e. user pressed  
       //                    cancel or text is unchanged.
       //                    This value may be changed to override default behavior.
-      // Return false to prevent this (keep the editor open), for example when 
+      // Return false to prevent this (keep the editor open), for example when
       // validations fail.
     },
     save: function(event, data){
@@ -101,11 +123,11 @@ $("#tree").fancytree({
       // the <input> lost focus.
       // Additional information is available (see `beforeClose`).
       // Return false to keep editor open, for example when validations fail.
-      // Otherwise the user input is accepted as `node.title` and the <input> 
+      // Otherwise the user input is accepted as `node.title` and the <input>
       // is removed.
-      // Typically we would also issue an Ajax request here to send the new data 
-      // to the server (and handle potential errors when the asynchronous request 
-      // returns). 
+      // Typically we would also issue an Ajax request here to send the new data
+      // to the server (and handle potential errors when the asynchronous request
+      // returns).
     },
     close: function(event, data){
       // Editor was removed.
@@ -130,11 +152,11 @@ node.editCreateNode("after", {
 
 ##### [Howto] Control closing/saving/discarding
 
-By default, editing ends, when we get <kbd>ESC</kbd>, <kbd>ENTER</kbd>, 
+By default, editing ends, when we get <kbd>ESC</kbd>, <kbd>ENTER</kbd>,
 blur, or outer mousedown events.<br>
 <kbd>ESC</kbd> will discard.
 
-Apps may want to stop editing depending on the current input, mouse button, or 
+Apps may want to stop editing depending on the current input, mouse button, or
 even mouse pointer position. Also the decision whether to save or discard may
 depend on various conditions.<br>
 We can evaluate the source event in the `beforeClose` callback to override the
@@ -165,7 +187,7 @@ $("#tree").fancytree({
 
 ##### [Howto] Send changes to server (optimistic approach)
 
-Here is an example for a robust handling of node renaming with user feeback.
+Here is an example for a robust handling of node renaming with user feedback.
 
 ```js
 $("#tree").fancytree({
@@ -220,10 +242,10 @@ span.pending span.fancytree-title:after {
 ##### [Howto] Use ext-edit together with ext-dnd
 
 Fancytree uses the standard [jQuery UI draggable](http://jqueryui.com/draggable/)
-which prevents mouse clicks from setting the focus 
+which prevents mouse clicks from setting the focus
 ([details](https://github.com/mar10/fancytree/wiki/ExtDnd)).
 
-In combination with the ext-edit extension, this can prevent that keyboard input 
+In combination with the ext-edit extension, this can prevent that keyboard input
 (such as [F2]) is delivered to the tree.<br>
 Use the `dnd.focusOnClick: true` option in this case.
 
@@ -234,9 +256,9 @@ $("#tree").fancytree({
     focusOnClick: true,  // Focus, although draggable cancels mousedown event
     ...
   },
- edit: {
+  edit: {
     ...
- },
- [...]
+  },
+  [...]
 });
 ```

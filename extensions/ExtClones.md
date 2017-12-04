@@ -1,6 +1,6 @@
 *About Fancytree 'clones' extension.*
 
-  * Status: beta
+  * Status: production
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html)
 
 
@@ -8,17 +8,17 @@ Support linked nodes, i.e. multiple tree nodes representing the same data instan
 
 Fancytree requires that `node.key` values are unique throughout the whole tree.
 If we want to display a hierarchy of articles and a single article may appear
-under different product categories, we need these unique keys to distinguish which 
+under different product categories, we need these unique keys to distinguish which
 *node* was clicked or should be selected. This implies that we cannot use
 the `key` to hold the article number.<br>
-Another common use case are trees that are used to display a net, i.e. map a 
+Another common use case are trees that are used to display a net, i.e. map a
 graph onto a hierarchy, because nodes may be reached via multiple paths.
 
 We call nodes with more than one occurrence 'clones'.<br>
 Note that there is nothing like a master or original node: all clones are equal
 (think hard links).
 
-The *ext-clones* plugin introduces a new field `node.refKey` to store the 
+The *ext-clones* plugin introduces a new field `node.refKey` to store the
 common data ids (e.g. article numbers).
 It also adds bookkeeping to keep track of the dependencies when node are added or
 removed, which leads to faster lookup of nodes by key and shared ref-ids.
@@ -28,7 +28,7 @@ to the server, it's ok to leave this field undefined. *ext-clones* tries to calc
 unique, yet reproducible default values in this case. (Random generator or sequence
 would not work, when persistent state is stored.)
 
-**Note:** `node.key` and `node.refKey` must not be modified directly! Use the 
+**Note:** `node.key` and `node.refKey` must not be modified directly! Use the
 provided methods instead (like `setRefKey()`, `reRegister()`, `changeRefKey()`).
 
 
@@ -36,12 +36,12 @@ provided methods instead (like `setRefKey()`, `reRegister()`, `changeRefKey()`).
 
 - **highlightActiveClones**, type: {boolean}, optional, default: *true*<br>
   Set 'fancytree-active-clone' class on active node and its peers if node has clones.
-  (You will typically add some custom CSS, see 
+  (You will typically add some custom CSS, see
   [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html).)
-  
+
 - **highlightClones**, type: {boolean}, optional, default: *false*<br>
   Set 'fancytree-clone' class on any node that has at least one clone.
-  (You will typically add some custom CSS, see 
+  (You will typically add some custom CSS, see
   [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html).)
 
 
@@ -103,4 +103,3 @@ $("#tree").fancytree({
 # Recipes
 
 ##### [Howto] ...
-

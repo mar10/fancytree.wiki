@@ -8,26 +8,26 @@ missing or does not work for you.
 ```
 Preference
 ├─ 1. Include via `<script>` tags:
-|  ├─ 1.1 Include from assets:
+|  ├─ 1.1. Include from assets:
 |  |  ├─ Using jQuery UI in your project:
-|  |  |    => 1.1.1
+|  |  |    => 1.1.1.
 |  |  └─ NOT using jQuery UI in your project:
-|  |       => 1.1.2
-|  └─ Use a CDN:
+|  |       => 1.1.2.
+|  └─ 1.2. Use a CDN:
 |     ├─ Using jQuery UI in your project:
-|     |    => 1.2.1
+|     |    => 1.2.1.
 |     └─ NOT using jQuery UI in your project:
-|          => 1.2.2
+|          => 1.2.2.
 ├─ 2. Use AMD, require.js, ... (`require()`):
 |  ├─ Using jQuery UI in your project:
-|  |    => 2.1
+|  |    => 2.1.
 |  └─ NOT using jQuery UI in your project:
-|       => 2.2
+|       => 2.2.
 └─ 3. Use ES6, Babel, Module loaders (`import`, `require`):
    ├─ Using jQuery UI in your project:
-   |    => 3.1
+   |    => 3.1.
    └─ NOT using jQuery UI in your project:
-        => 3.2
+        => 3.2.
 ```
 
 See also tips for webpack, angular, etc. at the bottom.

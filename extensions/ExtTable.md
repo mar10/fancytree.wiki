@@ -1,6 +1,6 @@
 *About Fancytree table and gridnav extension.*
 
-  * Status: beta
+  * Status: production
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html)
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-multi-ext.html)
 
