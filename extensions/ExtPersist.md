@@ -57,12 +57,21 @@ preselected nodes.
   `true` or `false`.<br>
   *false*: persisted information will only be used if source data is `undefined`.
 
-- **store**, type: {string}, default: 'auto'<br>
-  Storage type 'local': [localStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API),
-  'session': [sessionStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API),
+- **store**, type: {string|object}, default: 'auto'<br>
+  Storage type<br>
+  'local': [localStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API),<br>
+  'session': [sessionStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API),<br>
   'cookie': use [js-cookie](https://github.com/js-cookie/js-cookie) (or [jquery-cookie](https://github.com/carhartl/jquery-cookie) ) plugin.<br>
   'auto': use sessionStorage if available, fallback to cookie.<br>
-  Use 'local' (or 'cookie' with expiration settings) to store status over sessions.
+  Use 'local' (or 'cookie' with expiration settings) to store status over sessions.<br>
+  Pass an object to define a custom storage provider. The provider must implement three methods. This example shows how the 'session' provider is implemented:<br>
+  ```js
+  store: {
+    get: function(key){ return window.sessionStorage.getItem(key); },
+    set: function(key, value){ window.sessionStorage.setItem(key, value); },
+    remove: function(key){ window.sessionStorage.removeItem(key); }
+  }  
+  ```
 
 - **types**, type: {string}, default: 'active expanded focus selected'<br>
   Which status types to store, separated by space.
@@ -79,7 +88,10 @@ preselected nodes.
 
 #### Methods
 
-- `{void} tree.clearCookies(types)`<br>
+- <del>`{void} tree.clearCookies(types)`</del><br>
+  Deprecated. Use `clearData(types)` instead.
+
+- `{void} tree.clearData(types)`<br>
   Reset persistence data.<br>
   {string} [types='active expanded focus selected']
 
