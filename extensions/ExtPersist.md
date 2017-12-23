@@ -61,8 +61,8 @@ preselected nodes.
   Storage type<br>
   'local': [localStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API),<br>
   'session': [sessionStorage](https://developer.mozilla.org/docs/Web/API/Web_Storage_API),<br>
-  'cookie': use [js-cookie](https://github.com/js-cookie/js-cookie) (or [jquery-cookie](https://github.com/carhartl/jquery-cookie) ) plugin.<br>
-  'auto': use sessionStorage if available, fallback to cookie.<br>
+  'cookie': use [js-cookie](https://github.com/js-cookie/js-cookie) (or legacy [jquery-cookie](https://github.com/carhartl/jquery-cookie) ) plugin.<br>
+  'auto': use localStorage if available, fallback to 'cookie'.<br>
   Use 'local' (or 'cookie' with expiration settings) to store status over sessions.<br>
   Pass an object to define a custom storage provider. The provider must implement three methods. This example shows how the 'session' provider is implemented:<br>
   ```js
@@ -89,14 +89,14 @@ preselected nodes.
 #### Methods
 
 - <del>`{void} tree.clearCookies(types)`</del><br>
-  Deprecated. Use `clearData(types)` instead.
+  Deprecated. Use `clearPersistData(types)` instead.
 
-- `{void} tree.clearData(types)`<br>
-  Reset persistence data.<br>
+- `{void} tree.clearPersistData(types)`<br>
+  Reset persistence data store.<br>
   {string} [types='active expanded focus selected']
 
 - `{object} tree.getPersistData()`<br>
-  Return persistence information from cookies.
+  Return persistence information from storage.
 
 
 ### Example
@@ -153,7 +153,7 @@ $("#tree").fancytree("getTree").clearCookies("selected");
 ```
 
 
-### Persistence in a lazy world
+### Persistence in a Lazy World
 
 If the tree uses lazy loading, things may get complicated.
 For example it may not be possible to re-activate a node on page reload, if this
