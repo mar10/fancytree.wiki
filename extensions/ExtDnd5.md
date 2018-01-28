@@ -8,17 +8,18 @@ Add Drag-and-Drop support:
 
   * Compatible with the [HTML Drag and Drop API][1].
   * Drag nodes inside one tree, i.e. re-order, move, or copy.
-  * Drag nodes between different trees (even on different iframes, windows or pages).
+  * Drag nodes between different trees (even on different iframes, windows, or pages).
   * Any element that has the `draggable="true"`attribute set may be dropped over
     a Fancytree node.
   * Drop a Fancytree node on any element that implements the [HTML Drag and Drop API][1],
-    including text editors or desktop.
-  * Requires IE 11 or later.
+    including text editors or desktop items.
+  * Requires IE 11 or later, or recent Chrome, Firefox, Safari.
 
 **Note:** There is also another extension ([[ext-dnd|ExtDnd]]) available that
 implements drag-and-drop support using the
 [jQuery UI draggable](http://jqueryui.com/draggable/) and
 [jQuery UI droppable](http://jqueryui.com/droppable/) API.
+
 
 ### Usage
 
@@ -117,7 +118,7 @@ $("#tree").fancytree({
     },
     dragEnd: function(node, data) {
       // Called when the drag operation has terminated.
-      // Check `data.isCancelled` to see if a drop ocurred.
+      // Check `data.isCancelled` to see if a drop occurred.
       // Implementation of this callback is optional and rarely required.
     },
 

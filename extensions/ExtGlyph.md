@@ -1,8 +1,8 @@
 *About Fancytree glyph extension.*
 
-  * Status: beta
+  * Status: production
   * Examples: [bootstrap](http://wwwendt.de/tech/fancytree/demo/sample-ext-glyph-bootstrap3.html)
-    and [font awesome](http://wwwendt.de/tech/fancytree/demo/sample-ext-glyph-awesome.html)
+    and [font awesome](http://wwwendt.de/tech/fancytree/demo/sample-ext-glyph-awesome5.html)
 
 
 Use glyph fonts as instead of icon sprites.
@@ -119,7 +119,7 @@ map: {
 
 #### "awesome4" Preset (Font Awesome 4.x)
 
-Include the glyph css, use the `skin-bootstrap` theme, and define the icon mapping:
+Include the glyph css, use the `skin-awesome` theme, and define the icon mapping:
 
 ```html
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" >
@@ -151,6 +151,48 @@ map: {
   docOpen: "fa-file-o",
   folder: "fa-folder-o",
   folderOpen: "fa-folder-open-o"
+}
+```
+
+[Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-awesome4.html)<br>
+[Font Awesome 4.x icon overview](http://fortawesome.github.io/Font-Awesome/icons)
+
+
+#### "awesome4" Preset (Font Awesome 5.x)
+
+Include the glyph css, use the `skin-awesome` theme, and define the icon mapping:
+
+```html
+  <link href="https://use.fontawesome.com/releases/v5.0.6/css/all.css" rel="stylesheet">
+  <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
+```
+
+`preset: "awesome5"` defines these default mappings:
+
+```js
+map: {
+  _addClass: "",
+  checkbox: "far fa-square",
+  checkboxSelected: "far fa-check-square",
+  checkboxUnknown: "fas fa-square",
+  radio: "far fa-circle",
+  radioSelected: "fas fa-circle",
+  radioUnknown: "far fa-dot-circle",
+  dragHelper: "fas fa-arrow-right",
+  dropMarker: "fas fa-long-arrow-right",
+  error: "fas fa-exclamation-triangle",
+  expanderClosed: "fas fa-caret-right",
+  expanderLazy: "fas fa-angle-right",
+  expanderOpen: "fas fa-caret-down",
+  loading: "fas fa-spinner fa-pulse",
+  nodata: "far fa-meh",
+  noExpander: "",
+  // Default node icons.
+  // (Use tree.options.icon callback to define custom icons based on node data)
+  doc: "far fa-file",
+  docOpen: "far fa-file",
+  folder: "far fa-folder",
+  folderOpen: "far fa-folder-open"
 }
 ```
 

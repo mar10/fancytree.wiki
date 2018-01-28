@@ -45,7 +45,7 @@ $("#tree").fancytree({
 
 The following attributes are available as 'node.*PROPERTY*':  
 `checkbox`, `expanded`, `extraClasses`, `folder`, `icon`, `key`, `lazy`,
-`refKey`, `selected`, `statusNodeType`, `title`, `tooltip`,
+`partsel`, `refKey`, `selected`, `statusNodeType`, `title`, `tooltip`,
 `unselectable`, `unselectableIgnore`, `unselectableStatus`.
 
 All other fields are considered *custom* and will be added to the nodes `data`
