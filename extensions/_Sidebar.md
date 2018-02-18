@@ -11,6 +11,7 @@
   - [[ext-filter|ExtFilter]]
   - [[ext-fixed|ExtFixed]]
   - [[ext-glyph|ExtGlyph]]
+  - [[ext-multi|ExtMulti]]
   - [[ext-persist|ExtPersist]]
   - [[ext-table|ExtTable]]
   - [[ext-themeroller|ExtThemeroller]]

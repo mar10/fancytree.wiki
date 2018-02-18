@@ -107,6 +107,13 @@ See also
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-menu.html),<br>
   **Deployment**: *jquery.fancytree.menu.js*</strike>
 
+1. **Multi Extension**<br>
+  *Allow selection of multiple nodes using keyboard/mouse and shift/control modifiers.*<br>
+  **Status**: *experimental*,
+  **Details**: [[ExtMulti]],
+  **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-multi.html),<br>
+  **Deployment**: *jquery.fancytree.multi.js* (**not** part of jquery.fancytree-all.js)
+
 1. **Persistence Extension**<br>
   *Store and restore tree status in localStorage or cookies (active node, selection, expansion).*<br>
   **Status**: *production*,
