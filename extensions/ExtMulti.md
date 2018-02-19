@@ -1,4 +1,4 @@
-*About Fancytree mulit selection extension.*
+*About Fancytree multi selection extension.*
 
   * Status: experimental
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-multi.html)
@@ -11,19 +11,26 @@ similar to Windows File Explorer or Mac Finder:
   * <kbd>Ctrl+Click</kbd>: Toggle selection, without deselecting other nodes.<br>
     The active node cannot be de-selected.
   * <kbd>Shift+Click</kbd>: Select range between active and clicked node.
-  * <kbd>Up</kbd> / <kbd>Down</kbd>: Select and activate previous/next node and deselect all other nodes.
-  * <kbd>Shift+Up</kbd> / <kbd>Shift+Down</kbd>: Select and activate previous/next node without deselecting other nodes.
+  * <kbd>Up</kbd> / <kbd>Down</kbd>: Select and activate previous/next node and deselect
+    all other nodes.
+  * <kbd>Shift+Up</kbd> / <kbd>Shift+Down</kbd>: Select and activate previous/next node
+    without deselecting other nodes.
 
-**Note:** For best results, the `selectMode: 2` (multi select) option should be set for the tree (which is the default).
+**Note:** For best results, the `selectMode: 2` (multi select) option should be set for
+the tree (which is the default).
 
 
 #### Options
 
+n.a.
+
+<!--
 - **mode**, type: {string}, default: "sameParent"<br>
   Controls behavior of range selection:<br>
   <code>""</code>: No restrictions.<br>
   <code>"sameParent"</code>: only allow children of the same parent to be selected.<br>
   <code>"sameLevel"</code>: only allow nodes of the same indentation level to be selected.
+-->
 
 
 #### Events
