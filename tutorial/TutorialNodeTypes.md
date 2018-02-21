@@ -31,11 +31,7 @@ This would require to define and transport the same data over and over again:
 
 Instead, we could use a simple pattern that allows to share data per node type.
 
-**NOTE:** Proposal: Some of this is not yet implemented!<br>
-Still it is already possible to follow the basic idea of this pattern with the current release.
-(Just access `node.data.type`/`tree.data.types` instead of `node.type`/`tree.types`/`data.typeInfo`)
-
-Proposed changes:
+Related properties:
 
   -  New first-class property `node.type`
   -  New first-class property `tree.types`

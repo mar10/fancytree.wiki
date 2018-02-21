@@ -240,13 +240,13 @@ postProcess: function(event, data) {
 }
 ```
 
-Error conditions can be signalled by setting a special `.error` property:
+Error conditions can be signaled by setting a special `.error` property:
 ```js
 postProcess: function(event, data) {
-  if( data.result.status !== "ok" ) {
+  if( data.response.status !== "ok" ) {
     data.result = { error: "Didn't work :-/" };
   } else {
-    data.result = data.result.d;
+    data.result = data.response.d;
   }
 }
 ```

@@ -155,7 +155,7 @@ map: {
 ```
 
 [Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-awesome4.html)<br>
-[Font Awesome 4.x icon overview](http://fortawesome.github.io/Font-Awesome/icons)
+[Font Awesome 4.x icon overview](https://fontawesome.com/v4.7.0/)
 
 
 #### "awesome4" Preset (Font Awesome 5.x)
@@ -196,8 +196,11 @@ map: {
 }
 ```
 
-[Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-awesome4.html)<br>
-[Font Awesome 4.x icon overview](http://fortawesome.github.io/Font-Awesome/icons)
+[Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-awesome5.html)<br>
+[Font Awesome 5.x icon overview](http://fortawesome.github.io/Font-Awesome/icons)
+
+**NOTE:** See [issue #839](https://github.com/mar10/fancytree/issues/839) for
+alternative approaches using SVG and caching.
 
 
 #### "bootstap3" Preset
