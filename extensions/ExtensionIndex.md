@@ -81,7 +81,8 @@ See also
   **Deployment**: *jquery.fancytree.fixed.js* (**not** part of jquery.fancytree-all.js)
 
 1. **Glyph Extension**<br>
-  *Add classes to the node's `<span>` tags, so scalable vector icons like
+  *Use glyph-fonts, ligature-fonts, or SVG icons instead of icon sprites,
+   so scalable vector icons like
   [Bootstrap Glyphicons](http://getbootstrap.com/components/)
   or [Font Awesome](http://fortawesome.github.io/Font-Awesome/) can be used.*<br>
   **Status**: *beta*,

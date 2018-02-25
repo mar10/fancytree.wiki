@@ -5,7 +5,11 @@
     and [font awesome](http://wwwendt.de/tech/fancytree/demo/sample-ext-glyph-awesome5.html)
 
 
-Use glyph fonts as instead of icon sprites.
+Use glyph-fonts, ligature-fonts, or SVG icons instead of icon sprites.
+
+This plugin includes presets for some popular glyph fonts (e.g. Font Awesome, ...) and
+ligature fonts (e.g. Material icons).
+There is also a [demo for SVG icons](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-svg.html).
 
 
 #### Options
@@ -169,6 +173,9 @@ Include the glyph css, use the `skin-awesome` theme, and define the icon mapping
 
 `preset: "awesome5"` defines these default mappings:
 
+**NOTE:** See  also the
+[alternative approach using SVG icons](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-svg.html)
+
 ```js
 map: {
   _addClass: "",
@@ -199,11 +206,11 @@ map: {
 [Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-awesome5.html)<br>
 [Font Awesome 5.x icon overview](http://fortawesome.github.io/Font-Awesome/icons)
 
-**NOTE:** See [issue #839](https://github.com/mar10/fancytree/issues/839) for
-alternative approaches using SVG and caching.
-
 
 #### "bootstap3" Preset
+
+**Note:** Starting with release v4, Bootstrap does not include own icons, but
+[recommends external libraries](https://getbootstrap.com/docs/4.0/extend/icons/).
 
 Include the glyph css, use the `skin-bootstrap` theme, and define the icon mapping:
 
@@ -227,7 +234,7 @@ map: {
   expanderClosed: "glyphicon-menu-right",  // glyphicon-plus-sign
   expanderLazy: "glyphicon-menu-right",  // glyphicon-plus-sign
   expanderOpen: "glyphicon-menu-down",  // glyphicon-minus-sign
-  loading: "glyphicon-refresh glyphicon-spin",
+  loading: "glyphicon-refresh fancytree-helper-spin",
   nodata: "glyphicon-info-sign",
   noExpander: "",
   radio: "glyphicon-remove-circle",  // "glyphicon-unchecked",
@@ -269,7 +276,7 @@ map: {
   expanderClosed: { text: "chevron_right" },
   expanderLazy: { text: "last_page" },
   expanderOpen: { text: "expand_more" },
-  loading: { text: "autorenew", addClass: "glyphicon-spin" },
+  loading: { text: "autorenew", addClass: "fancytree-helper-spin" },
   nodata: { text: "info" },
   noExpander: { text: "" },
   radio: { text: "radio_button_unchecked" },
@@ -288,6 +295,11 @@ map: {
 
 
 # Recipes
+
+##### [Howto] Use SVG Icons
+
+See the [demo for SVG icons](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-svg.html).
+
 
 ##### [Howto] Define custom icons per node type
 
