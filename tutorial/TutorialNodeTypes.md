@@ -44,7 +44,8 @@ Related properties:
     We need a use case for this, but at least '.' should be proposed as delimiter
     for our pattern.
 
-Some next steps are started in the [types2 branch](https://github.com/mar10/fancytree/commits/types2): 
+Some next steps are started in the [types2 branch](https://github.com/mar10/fancytree/commits/types2).
+ 
 Allow to define options by type name:
 
 ```js
