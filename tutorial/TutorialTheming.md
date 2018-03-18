@@ -37,15 +37,15 @@ depending on node types or attributes:
 
   1. Override standard CSS with custom rules.<br>
     For example override the theme's default folder icons with this CSS:  
-```css
-span.fancytree-node.fancytree-folder > span.fancytree-icon {
-    background-position: 0 0;
-    background-image: url("customFolder.gif");
-}
-span.fancytree-node.fancytree-folder.fancytree-expanded > span.fancytree-icon {
-    background-image: url("customFolderOpen.gif");
-}
-```
+    ```css
+    span.fancytree-node.fancytree-folder > span.fancytree-icon {
+        background-position: 0 0;
+        background-image: url("customFolder.gif");
+    }
+    span.fancytree-node.fancytree-folder.fancytree-expanded > span.fancytree-icon {
+        background-image: url("customFolderOpen.gif");
+    }
+    ```
 
   1. Customize node style depending on `extraClasses`<br>
     This is yet another option, as explained below.
