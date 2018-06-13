@@ -36,6 +36,7 @@ Related properties:
   -  New first-class property `node.type`
   -  New first-class property `tree.types`
   -  All events pass `data.typeInfo` (or `{}` if not defined)
+  - **TODO:** support tree.types[node.type].extraClasses
   - **TODO:** should `data.typeInfo.icon` be evaluated automatically to set the icon
     without having to define the `icon` callback?
   - **TODO:** should we support hierarchical types?
@@ -43,7 +44,8 @@ Related properties:
     We need a use case for this, but at least '.' should be proposed as delimiter
     for our pattern.
 
-
+Some next steps are started in the [types2 branch](https://github.com/mar10/fancytree/commits/types2).
+ 
 Allow to define options by type name:
 
 ```js
