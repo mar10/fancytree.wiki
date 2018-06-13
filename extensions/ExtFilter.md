@@ -79,7 +79,7 @@ HTML markup.
 In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.filter.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
   <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
   <script src="js/jquery.fancytree.js"></script>
@@ -150,8 +150,8 @@ $("#tree").fancytree("getTree").filterNodes(function(node) {
 ##### [Howto] Highlight matches for custom filters
 
 Automatic highlighting only works for string arguments.
-If a custom matcher callback is used, Fancytree cannot figure out what part 
-caused a match, but we can set 'node.titleWithHighlight' explicitly to a string 
+If a custom matcher callback is used, Fancytree cannot figure out what part
+caused a match, but we can set 'node.titleWithHighlight' explicitly to a string
 that contains `<mark>` tags:
 
 ```js

@@ -51,7 +51,7 @@ instead of gif sprites, for example `skin-awesome` or `skin-bootstrap`:
   <!-- Include a Fancytree skin that support glyphs -->
   <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
 
-  <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
   <script src="js/jquery.fancytree-all-deps.min.js"></script>
 ```
 
@@ -162,7 +162,7 @@ map: {
 [Font Awesome 4.x icon overview](https://fontawesome.com/v4.7.0/)
 
 
-#### "awesome4" Preset (Font Awesome 5.x)
+#### "awesome5" Preset (Font Awesome 5.x)
 
 Include the glyph css, use the `skin-awesome` theme, and define the icon mapping:
 

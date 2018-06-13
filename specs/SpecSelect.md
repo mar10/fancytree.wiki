@@ -45,24 +45,24 @@ Related issues
 The feature is basically working, but currently there are some main issues and open questions:
 
 1. **Precedence in simple mode**  
-    When the tree source data (or initial Ajax response) contains more than one selected node, 
+    When the tree source data (or initial Ajax response) contains more than one selected node,
     should we fix it? If so: how?
 1. **'unselectable' option**  
     Nodes may be marked 'unselectable', which should prevent changing the selection state by user clicks.  
     An unselectable node by be initialized 'selected', which is fine. The user may not deselect it using a click.  
-    (De)Selection using the API should still be possible 
+    (De)Selection using the API should still be possible
 1. **'unselectable' option in multi-hier mode**  
     Should the unselectable node preserve its state when the parent is (de)selected?
-    This would mean, that after selecting the parent, the parent is still marked 'partSel'.  
+    This would mean, that after selecting the parent, the parent is still marked 'partsel'.  
     Or we mark the parent 'selected', even if some children are unselectable.
 1. **Precedence in multi-hier mode**  
     When the tree source data (or initial Ajax response) contains inconsistent data, should we fix it?  
     If so: how?  
-    Example: a node is marked as selected, but its children are not. Should we select all children, 
+    Example: a node is marked as selected, but its children are not. Should we select all children,
     or deselect the parent?
 1. **Lazy trees in multi-hier mode**  
     When we select a lazy/unloaded node, this means 'select all children'.  
-    Now we expand the parent, which triggers lazy loading. The response may contain unselected nodes; 
+    Now we expand the parent, which triggers lazy loading. The response may contain unselected nodes;
     what now? (see issue #247)
 1. **Persistence**  
     This feature must be compatible with persistence (see [[SpecPersistence]])
@@ -72,16 +72,16 @@ The feature is basically working, but currently there are some main issues and o
 
 We assume the following use case as most likely:
 
-> The server does maintain the tree *structure*, but not the selection state. 
-> For example we have a hierarchical structure of options, but any user will choose 
+> The server does maintain the tree *structure*, but not the selection state.
+> For example we have a hierarchical structure of options, but any user will choose
 > its own selection set.  
-> If the user has finished its selections, she will submit this data to the server 
+> If the user has finished its selections, she will submit this data to the server
 > (or the selection set is only used by client-side JavaScript).
 
 This allows for the following decisions:
 
 - When a user expresses a wish by actively selecting a node, this takes precedence.  
-  So if we select a lazy parent, then expand it, all children are expected to be selected, 
+  So if we select a lazy parent, then expand it, all children are expected to be selected,
   even if the server sends them unselected.
 - If the server sends selected nodes, we treat this as initial default selection.
 - If this data is inconsistent, we don't repair it!
@@ -95,18 +95,18 @@ But we should also make the following - less likely - use case possible:
 
 #### Thoughts about *unselectable* nodes
 
-* We have to consider that *unselectable* nodes can contain selected nodes (either 
+* We have to consider that *unselectable* nodes can contain selected nodes (either
   defined in the source or lazy-loaded)
 * *unselectable* means 'can never be selected **or deselected** by user interaction'.<br>
-  (This covers '*unselectable* means: can never be selected by user' if programmers 
+  (This covers '*unselectable* means: can never be selected by user' if programmers
   take care not to set the selected flag in the child data).
   **So basically *unselectable* disables the checkbox.**
 * (De)Selecting a parent should never change *unselectable* subnodes.<br>
-  (But it is possible to implement simple custom select handlers to overide this 
+  (But it is possible to implement simple custom select handlers to overide this
   using the API)
 * Clicking a parent checkbox must be consistent with the child statuses.<br>
   *and*<br>
-  A selected parent could mean 'all children selected' or 'all children *that a 
+  A selected parent could mean 'all children selected' or 'all children *that a
   user can select* are selected'.<br>
   <br>
   The first case could lead to situations where the user clicks a parent checkbox,
@@ -114,14 +114,14 @@ But we should also make the following - less likely - use case possible:
   children -> this would feel like a bug, especially if the parent is collapsed.
   It also is hard to implement if the children are lazy-loaded.<br>
   <br>
-  The second case would always toggle the parent checkbox and is easy to 
+  The second case would always toggle the parent checkbox and is easy to
   implment without knowing unloaded lazy child statuses.<br>
-  It may however produce situations where the parent is checked although it 
-  contains unchecked *unselectable* children -> depending on the use case this 
-  *may* feel like a bug. It could be mitigated by giving *unselectable* nodes a 
+  It may however produce situations where the parent is checked although it
+  contains unchecked *unselectable* children -> depending on the use case this
+  *may* feel like a bug. It could be mitigated by giving *unselectable* nodes a
   visual clue (e.g. gray out or remove the checkbox).<br>
   <br>
-  Conclusion: A selected parent means 'all children that a user can select 
+  Conclusion: A selected parent means 'all children that a user can select
   are selected'.
 
 After all it is always possible to fallback to selectMode 2 and implement custom
@@ -134,12 +134,12 @@ Selection behavior is controlled by several options:
 
 - Tree options `.selectMode`, `.checkbox`
   `.unselectable`, `.unselectableIgnore`, `.unselectableStatus`,
-- Node options 
+- Node options
   `checkbox`
   `.selected`, `.partsel`,
   `.unselectable`, `.unselectableIgnore`, `.unselectableStatus`,
 - Node methods `.setSelected()`, `.isSelected()`
-- Tree methods `.getSelectedNodes()`, `.fixSelection3AfterClick()`, 
+- Tree methods `.getSelectedNodes()`, `.fixSelection3AfterClick()`,
   `.fixSelection3FromEndNodes()`
 - Tree events `.beforeSelect()`, `.select()`
 
@@ -147,7 +147,7 @@ A node is considered *selected* if, and only if `node.selected === true`.<br>
 The preferred way to access this property is by `node.setSelected(bool)`
 and `node.isSelected()`.
 
-NOTE: partsel is alway true if selected is true. 
+NOTE: partsel is alway true if selected is true.
       It should only be considered for unselected nodes.
 TODO: #715: local configuration of tri-state behavior
 
@@ -195,11 +195,11 @@ No special handling is required in this mode.
     (but grayed out).
   - Clicking the checkbox is ignored.
   - Nodes are still (de)selectable using the API (`.setSelected(bool)`).
-  - Selecting a parent node *will* propagate the status, even to children that 
+  - Selecting a parent node *will* propagate the status, even to children that
     are marked 'unselectable'.<br>
-    However, if the unselectable node has `unselectableStatus` set to a 
+    However, if the unselectable node has `unselectableStatus` set to a
     boolean value, this value will take precedence and be used as `selected` status.
-  - **TODO:** 
+  - **TODO:**
 - After lazy-loding children, the status will be fixed:
   - The server knows the thruth:<br>
     If JSON data contains `selected: true` or `selected: false`, this will take
@@ -213,18 +213,18 @@ No special handling is required in this mode.
 
 #### Thoughts about *unselectable* nodes
 
-* We have to consider that *unselectable* nodes can contain selected nodes (either 
+* We have to consider that *unselectable* nodes can contain selected nodes (either
   defined in the source or lazy-loaded)
 * *unselectable* means 'can never be selected **or deselected** by user interaction'.<br>
-  (This covers '*unselectable* means: can never be selected by user' if programmers 
+  (This covers '*unselectable* means: can never be selected by user' if programmers
   take care not to set the selected flag in the child data).
   **So basically *unselectable* disables the checkbox.**
 * (De)Selecting a parent should never change *unselectable* subnodes.<br>
-  (But it is possible to implement simple custom select handlers to overide this 
+  (But it is possible to implement simple custom select handlers to overide this
   using the API)
 * Clicking a parent checkbox must be consistent with the child statuses.<br>
   *and*<br>
-  A selected parent could mean 'all children selected' or 'all children *that a 
+  A selected parent could mean 'all children selected' or 'all children *that a
   user can select* are selected'.<br>
   <br>
   The first case could lead to situations where the user clicks a parent checkbox,
@@ -232,14 +232,14 @@ No special handling is required in this mode.
   children -> this would feel like a bug, especially if the parent is collapsed.
   It also is hard to implement if the children are lazy-loaded.<br>
   <br>
-  The second case would always toggle the parent checkbox and is easy to 
+  The second case would always toggle the parent checkbox and is easy to
   implment without knowing unloaded lazy child statuses.<br>
-  It may however produce situations where the parent is checked although it 
-  contains unchecked *unselectable* children -> depending on the use case this 
-  *may* feel like a bug. It could be mitigated by giving *unselectable* nodes a 
+  It may however produce situations where the parent is checked although it
+  contains unchecked *unselectable* children -> depending on the use case this
+  *may* feel like a bug. It could be mitigated by giving *unselectable* nodes a
   visual clue (e.g. gray out or remove the checkbox).<br>
   <br>
-  Conclusion: A selected parent means 'all children that a user can select 
+  Conclusion: A selected parent means 'all children that a user can select
   are selected'.
 
 After all it is always possible to fallback to selectMode 2 and implement custom
@@ -250,9 +250,9 @@ select event handlers.
 
 ([See the demo](http://wwwendt.de/tech/fancytree/demo/sample-select.html)).
 
-Select mode 3 (multi-hier) is implemented, so that (de-)selection of nodes by the 
+Select mode 3 (multi-hier) is implemented, so that (de-)selection of nodes by the
 user will update the tree automatically .<br>
-In addition, two API functions are available to implement desired behavior after 
+In addition, two API functions are available to implement desired behavior after
 lazy loading or manipulating the tree structure:
 
 * `fixSelection3AfterClick()`<br>
@@ -264,7 +264,7 @@ lazy loading or manipulating the tree structure:
 * `fixSelection3FromEndNodes()`<br>
   Fix selection status for multi-hier mode.
   Only end-nodes are considered to update the descendants branch and parents.<br>
-  Should be called after this node has loaded new children or after children 
+  Should be called after this node has loaded new children or after children
   have been modified using the API.
 
 Example:
@@ -281,7 +281,7 @@ $("#tree").fancytree({
 });
 ```
 
-Fix the check-status of all nodes, assuming that the end nodes currently contain 
+Fix the check-status of all nodes, assuming that the end nodes currently contain
 the truth. This will repair the status, after nodes have been added or removed
 using the API:
 ```js
