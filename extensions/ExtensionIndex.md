@@ -113,7 +113,7 @@ See also
   **Status**: *experimental*,
   **Details**: [[ExtMulti]],
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-multi.html),<br>
-  **Deployment**: *jquery.fancytree.multi.js* (**not** part of jquery.fancytree-all.js)
+  **Deployment**: *jquery.fancytree.multi.js* and part of jquery.fancytree-all.js
 
 1. **Persistence Extension**<br>
   *Store and restore tree status in localStorage or cookies (active node, selection, expansion).*<br>

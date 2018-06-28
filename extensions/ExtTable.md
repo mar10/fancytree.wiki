@@ -1,4 +1,4 @@
-*About Fancytree table and gridnav extension.*
+*About Fancytree table, gridnav, and ariagrid extension.*
 
   * Status: production
   * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html)
@@ -34,10 +34,18 @@ Options of the *ext-gridnav* extension:
 - **handleCursorKeys**, type: {boolean}, default: *true*  
   Allow UP/DOWN in inputs to move to prev/next node.
 
+Options of the *ext-ariagrid* extension:
+
+- **extendedMode**, type: {boolean}, default: *false*  
+  Enable extended navigation mode.
+
+- **cellFocus**, type: {string}, default: *"allow"*  
+  "allow" | "start" | "force".
+
 
 #### Events
 
-- **renderColumns**
+- **renderColumns**  
   Render table columns for this node's &lt;tr>.
   Note that the columns defined by `nodeColumnIdx` and  `checkboxColumnIdx`
   have already been handled by default, when this event is triggered.<br>
@@ -46,13 +54,16 @@ Options of the *ext-gridnav* extension:
   time a node is redrawn.<br>
   See examples below.
 
-- **renderStatusColumns**
+- **renderStatusColumns**  
   Custom rendering callback for status nodes (i.e. 'errors', 'loading...', etc.).<br>
   If this option is set to *true* instead of a callback, `renderColumns` is
   called, even for status nodes.<br>
   If this option is set to *false*, which is the default, standard rendering is
   performed.<br>
   @since v2.15
+
+- **defaultGridAction** (ext-ariagrid)  
+  Called when <kbd>Enter</kbd> is pressed on a row or cell.
 
 
 #### Methods
@@ -318,6 +329,85 @@ Here we use the latter format to pass column information as well:
   ]
 }
 ```
+
+
+# Navigation
+
+Keyboard navigation is implemented by additional extensions:
+
+    - [ext-gridnav](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html)
+    - [ext-ariagrid](http://wwwendt.de/tech/fancytree/demo/sample-aria-treegrid.html)
+
+## ext-gridnav
+
+TODO
+
+
+## ext-ariagrid
+
+This is an *experimental* implementation of a  W3C ARIA draft [as dicussed here](https://github.com/w3c/aria-practices/issues/132).
+
+General behavior summary:
+
+  - We distinguish row-mode (a whole row is focused) and cell-mode (a single
+    table cell is focused).
+  - The `cellFocus` option controls, which mode is available and initially
+    active.
+  - When navigating in cell-mode, the focus is set to the embedded input control
+    (if there is one inside the table cell).
+  - <kbd>Enter</kbd> executes a <i>default action</i> if one is defined.
+
+See also
+[here](https://github.com/w3c/aria-practices/issues/91)
+and
+[here](https://rawgit.com/jongund/aria-practices/treegrid/examples/treegrid/treegrid-1.html).
+
+Row-Mode behavior:
+
+  - <kbd>Right</kbd>:
+    If the current node is expandable expand it.<br>
+    Otherwise <strong>switch to cell-mode</strong>.
+  - <kbd>Left</kbd>:
+    If the current node is collapsible, collapse it.<br>
+    Otherwise focus parent node (if there is one).
+  - <kbd>Up</kbd> / <kbd>Down</kbd>: focus previous / next row (stop on last row).
+  - <kbd>Home</kbd>, <kbd>End</kbd>: ...
+  fromt input controls to always allow cell navigation.
+  - <kbd>Enter</kbd>: In row-mode: switch to cell-nav-mode. In cell-nav-mode: execute default action or switch to cell-edit-mode for embedded text input.
+  In cell-edit-mode: switch back to cell-nav-mode.
+  - <kbd>Esc</kbd>: In cell-nav-mode: switch to row-mode. In cell-edit-mode: switch to cell-nav-mode.
+
+Cell-Mode behavior:
+
+  - <kbd>Right</kbd>:
+    Move focus to right neighbor cell (do nothing if the right most cell is active).
+  - <kbd>Left</kbd>:
+    Move focus to left neighbor cell.<br>
+    If the left most cell is active, <strong>switch to row-mode</strong>.
+  - <kbd>Up</kbd> / <kbd>Down</kbd>: focus cell above / below (stop on borders).
+  - <kbd>Home</kbd>, <kbd>End</kbd>: ...
+  - <kbd>Enter</kbd>: In row-mode: switch to cell-nav-mode. In cell-nav-mode: execute default action or switch to cell-edit-mode for embedded text input.
+  In cell-edit-mode: switch back to cell-nav-mode.
+  - <kbd>Esc</kbd>: In cell-nav-mode: switch to row-mode. In cell-edit-mode: switch to cell-nav-mode.
+
+Experimental *extended mode* adds this behavior (not part of WAI-ARIA):
+
+  - Embedded inputs get the focus, but we distinguish <i>cell-nav-mode</i>
+  and <i>cell-edit-mode</i>. cell-nav-mode steals <kbd>Up</kbd>, <kbd>Down</kbd>,
+  <kbd>Left</kbd>, <kbd>Right</kbd>, <kbd>Home</kbd>, <kbd>End</kbd>
+  fromt input controls to always allow cell navigation.
+  - <kbd>Enter</kbd>: In row-mode: switch to cell-nav-mode. In cell-nav-mode: execute default action or switch to cell-edit-mode for embedded text input.
+  In cell-edit-mode: switch back to cell-nav-mode.
+  - <kbd>Esc</kbd>: In cell-nav-mode: <strong>switch to row-mode</strong>. In cell-edit-mode: switch to cell-nav-mode.
+
+
+# Fixed Headers
+
+The `ext-table` extension maintains a `<table>` element and generates `<tr>` rows,
+but does not modify the `<thead>` headers. So it should be possible to use existing
+JavaScript plugins that implement fixed table headers.
+
+There is also an *experimental* extension available: [[ext-fixed|ExtFixed]].
 
 
 # Recipes
