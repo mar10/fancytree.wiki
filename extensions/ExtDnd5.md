@@ -19,17 +19,19 @@ Add Drag-and-Drop support:
 **Note:** There is also another extension ([[ext-dnd|ExtDnd]]) available that
 implements drag-and-drop support using the
 [jQuery UI draggable](http://jqueryui.com/draggable/) and
-[jQuery UI droppable](http://jqueryui.com/droppable/) API.
+[jQuery UI droppable](http://jqueryui.com/droppable/) API.<br>
+Unless you need to support those APIs, it is recommended to use ext-dnd5.
 
 
 ### Usage
 
-In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.dnd5.js`:
+In addition to jQuery and Fancytree, include `jquery.fancytree.dnd5.js`:
 
 ```html
   <script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
-  <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
+  <script src="js/jquery-ui-dependencies/jquery.fancytree.ui-deps.js"></script>
   <script src="js/jquery.fancytree.js"></script>
   <script src="js/jquery.fancytree.dnd5.js"></script>
 ```

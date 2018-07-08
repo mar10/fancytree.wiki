@@ -85,8 +85,8 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.clone
 
 ```html
   <script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
-  <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
+  <script src="js/jquery-ui-dependencies/jquery.fancytree.ui-deps.js"></script>
   <script src="js/jquery.fancytree.js"></script>
   <script src="js/jquery.fancytree.clones.js"></script>
 ```

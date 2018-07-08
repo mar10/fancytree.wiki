@@ -14,7 +14,7 @@ with embedded input controls.
 Options of the *ext-table* extension:
 
 - **checkboxColumnIdx**, type: {integer}, default: *null*  
-  Render the checkboxes into the 1st column.
+  Render the checkboxes into the nth column (null: prepend to node title column).
 
 - <del>**customStatus**</del>, type: {boolean}, default: *false*
   true: generate renderColumns events for status nodes
@@ -23,8 +23,14 @@ Options of the *ext-table* extension:
 - **indentation**, type: {integer}, default: 16  
   Indent every node level by 16px.
 
+- **mergeStatusColumns**, type: {boolean}, default: true
+  Display tree status messages ('Loading...', 'No data', 'Error') in a single merged cell
+  instead of the title column.
+  @since 2.30
+
 - **nodeColumnIdx**, type: {integer}, default: 0  
-  Render node expander, icon, and title to column #0
+  Render node expander, icon, and title to the nth column.
+
 
 Options of the *ext-gridnav* extension:
 
@@ -34,10 +40,11 @@ Options of the *ext-gridnav* extension:
 - **handleCursorKeys**, type: {boolean}, default: *true*  
   Allow UP/DOWN in inputs to move to prev/next node.
 
+
 Options of the *ext-ariagrid* extension:
 
 - **extendedMode**, type: {boolean}, default: *false*  
-  Enable extended navigation mode.
+  Enable extended navigation mode (experimental, subject to change).
 
 - **cellFocus**, type: {string}, default: *"allow"*  
   "allow" | "start" | "force".
@@ -78,8 +85,9 @@ and optionally `jquery.fancytree.gridnav.js`:
 
 ```html
   <script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
-  <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
+  <script src="js/jquery-ui-dependencies/jquery.fancytree.ui-deps.js"></script>
   <script src="js/jquery.fancytree.js"></script>
   <script src="js/jquery.fancytree.gridnav.js"></script>
   <script src="js/jquery.fancytree.table.js"></script>
