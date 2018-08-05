@@ -8,19 +8,23 @@
 Render tree as a table (aka tree grid) and support keyboard navigation in a grid
 with embedded input controls.
 
+The navigation logic is handeled by a separate extension that comes in two 
+flavors (ext-gridnav and ext-ariagrid).  While the latter is still experimental, 
+it may eventually become the new standard.
+
 
 #### Options
 
 Options of the *ext-table* extension:
 
-- **checkboxColumnIdx**, type: {integer}, default: *null*  
+- **checkboxColumnIdx**, type: {integer}, default: *null*
   Render the checkboxes into the nth column (null: prepend to node title column).
 
 - <del>**customStatus**</del>, type: {boolean}, default: *false*
   true: generate renderColumns events for status nodes
-  **Deprecated!** Use the global tree event `renderStatusColumns` instead
+  **Deprecated since 2.15!** Use the global tree event `renderStatusColumns` instead.
 
-- **indentation**, type: {integer}, default: 16  
+- **indentation**, type: {integer}, default: 16
   Indent every node level by 16px.
 
 - **mergeStatusColumns**, type: {boolean}, default: true
@@ -28,31 +32,28 @@ Options of the *ext-table* extension:
   instead of the title column.
   @since 2.30
 
-- **nodeColumnIdx**, type: {integer}, default: 0  
+- **nodeColumnIdx**, type: {integer}, default: 0
   Render node expander, icon, and title to the nth column.
 
 
 Options of the *ext-gridnav* extension:
 
-- **autofocusInput**, type: {boolean}, default: *false*  
+- **autofocusInput**, type: {boolean}, default: *false*
   Focus first embedded input if node gets activated.
 
-- **handleCursorKeys**, type: {boolean}, default: *true*  
+- **handleCursorKeys**, type: {boolean}, default: *true*
   Allow UP/DOWN in inputs to move to prev/next node.
 
 
 Options of the *ext-ariagrid* extension:
 
-- **extendedMode**, type: {boolean}, default: *false*  
-  Enable extended navigation mode (experimental, subject to change).
-
-- **cellFocus**, type: {string}, default: *"allow"*  
-  "allow" | "start" | "force".
+- **cellFocus**, type: {string}, default: *"allow"*
+  "allow" | "start" | "force" | "off".
 
 
 #### Events
 
-- **renderColumns**  
+- **renderColumns**
   Render table columns for this node's &lt;tr>.
   Note that the columns defined by `nodeColumnIdx` and  `checkboxColumnIdx`
   have already been handled by default, when this event is triggered.<br>
@@ -61,7 +62,7 @@ Options of the *ext-ariagrid* extension:
   time a node is redrawn.<br>
   See examples below.
 
-- **renderStatusColumns**  
+- **renderStatusColumns**
   Custom rendering callback for status nodes (i.e. 'errors', 'loading...', etc.).<br>
   If this option is set to *true* instead of a callback, `renderColumns` is
   called, even for status nodes.<br>
@@ -69,8 +70,13 @@ Options of the *ext-ariagrid* extension:
   performed.<br>
   @since v2.15
 
-- **defaultGridAction** (ext-ariagrid)  
+- **activateCell** (ext-ariagrid)
+  Called when a single cell is activated.
+  @since v2.30
+
+- **defaultGridAction** (ext-ariagrid)
   Called when <kbd>Enter</kbd> is pressed on a row or cell.
+  @since v2.30
 
 
 #### Methods
@@ -84,13 +90,13 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.table
 and optionally `jquery.fancytree.gridnav.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
+<script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
 
-  <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
-  <script src="js/jquery-ui-dependencies/jquery.fancytree.ui-deps.js"></script>
-  <script src="js/jquery.fancytree.js"></script>
-  <script src="js/jquery.fancytree.gridnav.js"></script>
-  <script src="js/jquery.fancytree.table.js"></script>
+<link href="skin-win8/ui.fancytree.css" rel="stylesheet">
+<script src="js/jquery-ui-dependencies/jquery.fancytree.ui-deps.js"></script>
+<script src="js/jquery.fancytree.js"></script>
+<script src="js/jquery.fancytree.gridnav.js"></script>
+<script src="js/jquery.fancytree.table.js"></script>
 ```
 
 We also define an empty table with its headers:
@@ -170,31 +176,31 @@ efficient to create this markup on node creation, and let `renderColumns`
 handle the variant rendering only:
 
 ```js
-	// Called when node markup is created for the first time:
-	createNode: function(event, data) {
-		var node = data.node,
-			$tdList = $(node.tr).find(">td");
+// Called when node markup is created for the first time:
+createNode: function(event, data) {
+	var node = data.node,
+		$tdList = $(node.tr).find(">td");
 
-		// Span the remaining columns if it's a folder.
-		// We can do this in createNode instead of renderColumns, because
-		// the `isFolder` status is unlikely to change later
-		if( node.isFolder() ) {
-			$tdList.eq(2)
-				.prop("colspan", 6)
-				.nextAll().remove();
-		}
-		$tdList.eq(4).html("<input type='text'>");
-	},
-	// Called every time node status is changed, or `node.render()` is called:
-	renderColumns: function(event, data) {
-		var node = data.node,
-			$tdList = $(node.tr).find(">td");
-
-		// ...
-
-		$tdList.eq(3).text(node.data.myCustomData);
-		$tdList.eq(4).find("input").val(node.data.userName);
+	// Span the remaining columns if it's a folder.
+	// We can do this in createNode instead of renderColumns, because
+	// the `isFolder` status is unlikely to change later
+	if( node.isFolder() ) {
+		$tdList.eq(2)
+			.prop("colspan", 6)
+			.nextAll().remove();
 	}
+	$tdList.eq(4).html("<input type='text'>");
+},
+// Called every time node status is changed, or `node.render()` is called:
+renderColumns: function(event, data) {
+	var node = data.node,
+		$tdList = $(node.tr).find(">td");
+
+	// ...
+
+	$tdList.eq(3).text(node.data.myCustomData);
+	$tdList.eq(4).find("input").val(node.data.userName);
+}
 ```
 
 An even more performant approach is to define a row template, by providing a
@@ -232,13 +238,13 @@ every node:
 Now we only need to update non-static parts:
 
 ```js
-	renderColumns: function(event, data) {
-		var node = data.node,
-			$tdList = $(node.tr).find(">td");
+renderColumns: function(event, data) {
+	var node = data.node,
+		$tdList = $(node.tr).find(">td");
 
-		$tdList.eq(1).text(node.getIndexHier());
-		$tdList.eq(4).find("input").val(node.data.userName);
-	}
+	$tdList.eq(1).text(node.getIndexHier());
+	$tdList.eq(4).find("input").val(node.data.userName);
+}
 ```
 
 **TIP:** Specific columns can be styled using CSS rules like this:
@@ -353,17 +359,23 @@ TODO
 
 ## ext-ariagrid
 
-This is an *experimental* implementation of a  W3C ARIA draft [as dicussed here](https://github.com/w3c/aria-practices/issues/132).
+This is an *experimental* implementation of a  W3C ARIA draft
+[as dicussed here](https://github.com/w3c/aria-practices/issues/132).
 
 General behavior summary:
 
-  - We distinguish row-mode (a whole row is focused) and cell-mode (a single
-    table cell is focused).
+  - We distinguish *row-mode* (a whole row is focused) and cell-mode (a single
+    table cell is focused).<br>
+    There are two different cell-modes with different behavior concerning
+    how embedded `<input>` controls are handled:<br>
+    *cell-nav-mode*: cursor keys always move between table cells<br>
+    *cell-edit-mode*: cursor keys are handled by embedded `<input>` controls
+    if reasonable
   - The `cellFocus` option controls, which mode is available and initially
     active.
   - When navigating in cell-mode, the focus is set to the embedded input control
     (if there is one inside the table cell).
-  - <kbd>Enter</kbd> executes a <i>default action</i> if one is defined.
+  - <kbd>Enter</kbd> executes a *default action* if one is defined.
 
 See also
 [here](https://github.com/w3c/aria-practices/issues/91)
@@ -374,26 +386,48 @@ Row-Mode behavior:
 
   - <kbd>Right</kbd>:
     If the current node is expandable expand it.<br>
-    Otherwise <strong>switch to cell-mode</strong>.
+    Otherwise switch to *cell-nav-mode*.
   - <kbd>Left</kbd>:
     If the current node is collapsible, collapse it.<br>
     Otherwise focus parent node (if there is one).
-  - <kbd>Up</kbd> / <kbd>Down</kbd>: focus previous / next row (stop on last row).
-  - <kbd>Home</kbd>, <kbd>End</kbd>: ...
-  fromt input controls to always allow cell navigation.
-  - <kbd>Enter</kbd>: In row-mode: switch to cell-nav-mode. In cell-nav-mode: execute default action or switch to cell-edit-mode for embedded text input.
-  In cell-edit-mode: switch back to cell-nav-mode.
-  - <kbd>Esc</kbd>: In cell-nav-mode: switch to row-mode. In cell-edit-mode: switch to cell-nav-mode.
+  - <kbd>Up</kbd> / <kbd>Down</kbd>:
+    focus previous / next row (stop on last row).
+  - <kbd>Home</kbd>, <kbd>End</kbd>:
+    focus first / last row.
+  - <kbd>Enter</kbd>:
+    perform the default action for the node (invokes `defaultGridAction` event).
 
-Cell-Mode behavior:
+Cell-Nav-Mode behavior:
 
   - <kbd>Right</kbd>:
     Move focus to right neighbor cell (do nothing if the right most cell is active).
   - <kbd>Left</kbd>:
     Move focus to left neighbor cell.<br>
-    If the left most cell is active, <strong>switch to row-mode</strong>.
-  - <kbd>Up</kbd> / <kbd>Down</kbd>: focus cell above / below (stop on borders).
-  - <kbd>Home</kbd>, <kbd>End</kbd>: ...
+    If the left most cell is active, switch to *row-mode*.
+  - <kbd>Up</kbd> / <kbd>Down</kbd>:
+    focus cell above / below (stop on borders).
+  - <kbd>Home</kbd> / <kbd>End</kbd>:
+    Move to first/last column.
+  - <kbd>Ctrl+Home</kbd> / <kbd>Ctrl+End</kbd>:
+    Move to first/last row (focus is kept in the same column).
+  - <kbd>Enter</kbd>:
+    If the cell contains an embedded `<input>`, focus that and switch to *cell-edit-mode*.<br>
+    Otherwise invoke `defaultGridAction` event and perform default action (unless `false` was returned):<br>
+    - Checkbox: toggle selection
+    - Link:
+  - <kbd>Space</kbd>: toggle embedded checkbox if any.
+  - Alpha-numeric keys: Passed to embedded input if any.
+  - <kbd>Esc</kbd>: switch to *row-mode*.
+
+Cell-Edit-Mode behavior:
+
+  - <kbd>Left</kbd> / <kbd>Right</kbd>:
+    Let `<input>` control handle it, if it can (e.g. text input),
+    otherwise same behavior as *cell-nav-mode*.
+  - <kbd>Up</kbd> / <kbd>Down</kbd>:
+    Let `<input>` control handle it, if it can (e.g. select box or numeric spinner input),
+    otherwise same behavior as *cell-nav-mode*.
+  - <kbd>Home</kbd> / <kbd>End</kbd>: ...
   - <kbd>Enter</kbd>: In row-mode: switch to cell-nav-mode. In cell-nav-mode: execute default action or switch to cell-edit-mode for embedded text input.
   In cell-edit-mode: switch back to cell-nav-mode.
   - <kbd>Esc</kbd>: In cell-nav-mode: switch to row-mode. In cell-edit-mode: switch to cell-nav-mode.
