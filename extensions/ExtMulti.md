@@ -22,15 +22,13 @@ the tree (which is the default).
 
 #### Options
 
-n.a.
-
-<!--
 - **mode**, type: {string}, default: "sameParent"<br>
+  NOT YET IMPLEMENTED!<br>
   Controls behavior of range selection:<br>
   <code>""</code>: No restrictions.<br>
+  <code>"sameType"</code>: only allow nodes of the same `node.type` to be selected.<br>
   <code>"sameParent"</code>: only allow children of the same parent to be selected.<br>
   <code>"sameLevel"</code>: only allow nodes of the same indentation level to be selected.
--->
 
 
 #### Events
@@ -66,7 +64,7 @@ $("#tree").fancytree({
     return data.node.isFolder();
   },
   multi: {
-    mode: "sameParent", // Re-apply last filter if lazy data is loaded
+    mode: "sameParent"  // Restrict range selection behavior
   },
   ...
 });

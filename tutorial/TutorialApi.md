@@ -23,7 +23,7 @@ See also the [list of static functions](http://www.wwwendt.de/tech/fancytree/doc
 **Widget methods** and properties require a jQuery Widget instance.
 They are called using the special `.fancytree(COMMAND)` syntax:
 ```js
-// Get or set an option
+// Get or set an option (note: tree.getOption() is the preferred method)
 var autoScroll = $("#tree").fancytree("option", "autoScroll");
 $("#tree").fancytree("option", "autoCollapse", true);
 // Disable the tree
