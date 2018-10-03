@@ -110,7 +110,7 @@ jquery.fancytree/
 
 ### Requirements and Dependencies
 
-* Fancytree requires [jQuery](http://jquery.com) 1.9+ (3.x recommended)
+* Fancytree requires [jQuery](http://jquery.com) 1.9+ (3.x normal build recommended)
   as an external dependency.<br>
   **Note:** If a package manager or module loader is used, jQuery is automatically included with
   the Fancytree core module.<br>
