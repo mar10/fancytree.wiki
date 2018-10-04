@@ -495,6 +495,14 @@ See the [online demo](http://wwwendt.de/tech/fancytree/demo/sample-select.html) 
 [details](https://github.com/mar10/fancytree/wiki/SpecSelect).
 
 
+### Tree Grid
+
+One major feature is Fancytree's ability to render a tree as a table (aka tree grid)
+and support keyboard navigation in a grid with embedded input controls.
+
+This is implemented as [ext-table](https://github.com/mar10/fancytree/wiki/ExtTable) extension.
+
+
 ### Theming
 
 Some skins are part of the distribution (Win-XP, Windows 7, Windows 8, OS X Lion, ...).
