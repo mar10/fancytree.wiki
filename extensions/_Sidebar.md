@@ -5,6 +5,7 @@
   - [[Overview|ExtensionIndex]]
   - [[Writing|ExtensionWriting]]
   - [[ext-clones|ExtClones]]
+  - [[ext-columnview|ExtColumnView]]
   - [[ext-dnd|ExtDnd]]
   - [[ext-dnd5|ExtDnd5]]
   - [[ext-edit|ExtEdit]]

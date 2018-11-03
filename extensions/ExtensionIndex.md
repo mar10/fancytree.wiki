@@ -41,7 +41,7 @@ See also
 1. **Column View Extension**<br>
   *Render tree like a Mac Finder column view.*<br>
   **Status**: *experimental, not fit for production*,
-  **Details**: *n.a.*,
+  **Details**: [[ExtColumnView]],
   **Example**: [online demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html),<br>
   **Deployment**: *jquery.fancytree.columnview.js (**not** part of jquery.fancytree-all.js)*
 
