@@ -179,12 +179,12 @@ Include the glyph css, use the `skin-awesome` theme, and define the icon mapping
 ```js
 map: {
   _addClass: "",
-  checkbox: "far fa-square",
-  checkboxSelected: "far fa-check-square",
+  checkbox: "fas fa-square",
+  checkboxSelected: "fas fa-check-square",
   checkboxUnknown: "fas fa-square",
-  radio: "far fa-circle",
+  radio: "fas fa-circle",
   radioSelected: "fas fa-circle",
-  radioUnknown: "far fa-dot-circle",
+  radioUnknown: "fas fa-dot-circle",
   dragHelper: "fas fa-arrow-right",
   dropMarker: "fas fa-long-arrow-right",
   error: "fas fa-exclamation-triangle",
@@ -192,14 +192,14 @@ map: {
   expanderLazy: "fas fa-angle-right",
   expanderOpen: "fas fa-caret-down",
   loading: "fas fa-spinner fa-pulse",
-  nodata: "far fa-meh",
+  nodata: "fas fa-meh",
   noExpander: "",
   // Default node icons.
   // (Use tree.options.icon callback to define custom icons based on node data)
-  doc: "far fa-file",
-  docOpen: "far fa-file",
-  folder: "far fa-folder",
-  folderOpen: "far fa-folder-open"
+  doc: "fas fa-file",
+  docOpen: "fas fa-file",
+  folder: "fas fa-folder",
+  folderOpen: "fas fa-folder-open"
 }
 ```
 
