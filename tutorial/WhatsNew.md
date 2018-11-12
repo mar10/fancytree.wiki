@@ -110,7 +110,7 @@ clarify things.
     like this:
   ```js
     $("#tree").fancytree({
-      extensions: ["persistence", "dnd"],
+      extensions: ["persist", "dnd"],
       [...]
     });
   ```
