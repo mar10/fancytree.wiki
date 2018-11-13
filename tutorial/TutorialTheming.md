@@ -92,9 +92,12 @@ Icons can be defined as
   - *object*:<br>
     Can be used to define ligature icons (like [Material](https://material.io/icons/)).
     Especially useful with `ext-glyph`, for example:<br>
-    `{text: "help_outline", class="material-icons"}`
+    `{text: "help_outline", className: "material-icons"}`
 
 See also the description of [Dynamic Options](https://github.com/mar10/fancytree/wiki#dynamic-options).
+
+See also [node types](https://github.com/mar10/fancytree/wiki/TutorialNodeTypes)
+for a way to define icons per node-type instead of per distinct node.
 
 
 # Customize Node Style
