@@ -2,7 +2,7 @@
 Fancytree should behave like a standard form control.
 
 ## Status
-This feature is already implemented ([see demo](http://wwwendt.de/tech/fancytree/demo/sample-form.html)).
+This feature is already implemented ([see demo](https://wwWendt.de/tech/fancytree/demo/sample-form.html)).
 
 Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 

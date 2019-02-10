@@ -1,7 +1,7 @@
 *About Fancytree filter extension.*
 
   * Status: production
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html)
+  * [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-filter.html)
 
 
 Allow to dimm or hide nodes based on a matching expression.

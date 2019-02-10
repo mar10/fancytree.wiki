@@ -65,13 +65,16 @@ There are many ways you can help:
 
 - For small fixes, sending a simple patch may do, but
   [The proposed procedure](http://git-scm.com/book/en/Distributed-Git-Contributing-to-a-Project#Public-Small-Project) is
-  1. **Fork the repository** on GitHub and checkout the new fork to your computer.
+  1. **[Fork the repository](https://help.github.com/articles/working-with-forks/)** on GitHub and checkout the new fork to your computer.
+  1. Install tooling (see next section)
   1. Create your feature branch (`git checkout -b my-new-feature`).
   1. Commit your changes (`git commit -am "Added some cool feature"`).
   1. Push to the branch (`git push origin my-new-feature`).
-  1. Create a new Pull Request.
-- The **style guide** is basically <http://contribute.jquery.org/style-guide/js/>  
-  Stick to the current code style.
+  1. [Create a new Pull Request](https://help.github.com/articles/creating-a-pull-request-from-a-fork/).
+- Since v2.30 the **style guide** is automatically enforced by the 
+  [prettier formatter](https://prettier.io).<br>
+  Compliance is automatically checked on check ins, so make sure to call 
+  `grunt format` from the command line before comitting.
 - **Test** the code. Add unit tests when possible.
 - Does your change break any demos? Should new demos be added?  
   What about the documentation: should it be updated?
@@ -86,7 +89,7 @@ There are many ways you can help:
   This will run the [jshint](http://www.jshint.com/about/) checker and the unit test suite.
 - Note that also [Travis](https://travis-ci.org/) is configured to do this for every checkin 
   (and pull request).
-- [Create a pull-request](https://help.github.com/articles/using-pull-requests>).
+- [Create a pull-request](https://help.github.com/articles/about-pull-requests).
 
 In short
 ```

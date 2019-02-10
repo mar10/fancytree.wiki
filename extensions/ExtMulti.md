@@ -1,7 +1,7 @@
 *About Fancytree multi selection extension.*
 
   * Status: experimental
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-multi.html)
+  * [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-multi.html)
 
 
 Allow selection of multiple nodes using keyboard/mouse and shift/control modifiers,

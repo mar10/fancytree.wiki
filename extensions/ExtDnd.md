@@ -1,7 +1,7 @@
 *About Fancytree drag-and-drop extension (jQuery UI based).*
 
   * Status: production
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd.html)
+  * [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-dnd.html)
 
 
 > **Note:** There is also a HTML5-based version available (still experimental).
@@ -394,7 +394,7 @@ $("#tree").fancytree({
 There is no built-in 'useModifiers' option, because the potential use cases are too
 diverse. But we can implement the desired behavior using callbacks.
 
-[See the example](http://wwwendt.de/tech/fancytree/demo/#sample-multi-dnd.html)
+[See the example](https://wwWendt.de/tech/fancytree/demo/#sample-multi-dnd.html)
 
 
 #### [Howto] Implement multi-node drag'n'drop
@@ -402,7 +402,7 @@ diverse. But we can implement the desired behavior using callbacks.
 There is no built-in 'multiDnd' option, because the potential use cases are too
 diverse. But we can implement the desired behavior using callbacks.
 
-[See the example](http://wwwendt.de/tech/fancytree/demo/#sample-multi-dnd.html)
+[See the example](https://wwWendt.de/tech/fancytree/demo/#sample-multi-dnd.html)
 
 
 #### [Howto] Fix jumping container on mouse click

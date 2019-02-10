@@ -1,7 +1,7 @@
 *About Fancytree fixed headers extension (for table extension).*
 
   * Status: experimental
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-fixed.html)
+  * [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-fixed.html)
 
 
 Allow to define top rows and left columns that remain visible while scrolling

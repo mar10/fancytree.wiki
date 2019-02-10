@@ -25,7 +25,7 @@ You are encouraged to contribute new features by writing own extensions.
    Post on the [Forum] and add to the [[list of existing Fancytree extensions|ExtensionIndex]].
 
 
-See the [annotated source of the 'childcounter' extension](http://wwwendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) 
+See the [annotated source of the 'childcounter' extension](https://wwWendt.de/tech/fancytree/doc/annotated-src/jquery.fancytree.childcounter.html) 
 for an introduction.
 
 [Forum]: https://groups.google.com/forum/#!forum/fancytree

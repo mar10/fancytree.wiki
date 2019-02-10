@@ -22,7 +22,7 @@ Some highlights:
 
 ### Try the Demos
 
-Have a look at the [Example Browser](http://wwwendt.de/tech/fancytree/demo/)
+Have a look at the [Example Browser](https://wwWendt.de/tech/fancytree/demo/)
 to play with live demos.
 Click the <kbd>View source</kbd> link at the bottom of every page to see what's
 going on.
@@ -63,7 +63,7 @@ There are many different options to access the latest *unstable* development sna
   * Checkout from GitHub (recommended if you want to [[contribute|HowtoContribute]]).
   * Pass a [special URL](https://docs.npmjs.com/cli/install) to npm, e.g.:<br>
     `$ npm install github:mar10/fancytree`.
-  * Include directly from [rawgit CDN](https://rawgit.com).
+  * Include directly from [jsDelivr CDN](https://www.jsdelivr.com/?docs=gh).
   * Click <kbd>Download ZIP</kbd>
     at the [project page](https://github.com/mar10/fancytree/).
 
@@ -216,7 +216,7 @@ $(function(){
 The `require()` calls return the `$.ui.fancytree` object, which brings some helpful
 static properties and methods like `.version`, `.createTree()`, `.eventToString()`,  
 `.getNode()`,  `.getTree()`, etc.
-([check the API docs for details](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree_Static.html)).
+([check the API docs for details](https://wwWendt.de/tech/fancytree/doc/jsdoc/Fancytree_Static.html)).
 
 If we want to avoid the `$`, we can also do without:
 
@@ -254,7 +254,7 @@ There are several ways to define the actual node structure:
         ],
         ...
       ```
-      See also the [complete list of data properties](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData).
+      See also the [complete list of data properties](https://wwWendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData).
 
   2. Use the `source` option to load the data via Ajax.
       ```js
@@ -296,7 +296,7 @@ There are several ways to define the actual node structure:
      ```
 
 For more information see also [[TutorialLoadData]] and the
-[online demo](http://wwwendt.de/tech/fancytree/demo/sample-source.html).
+[online demo](https://wwWendt.de/tech/fancytree/demo/sample-source.html).
 
 
 ### Lazy Loading
@@ -345,8 +345,8 @@ $("#tree").fancytree("option", "checkbox", true);
 ```
 
 For more information see also the complete
-[list of available options](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeOptions)
-and the [Option Configurator](http://wwwendt.de/tech/fancytree/demo/sample-configurator.html).
+[list of available options](https://wwWendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeOptions)
+and the [Option Configurator](https://wwWendt.de/tech/fancytree/demo/sample-configurator.html).
 
 
 #### Dynamic Options
@@ -441,11 +441,11 @@ prefixed with 'fancytree':
 
 
 For more information see also [[TutorialEvents]],
-the [online demo](http://wwwendt.de/tech/fancytree/demo/sample-events.html),
+the [online demo](https://wwWendt.de/tech/fancytree/demo/sample-events.html),
 the complete
-[list of available events](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeEvents),
+[list of available events](https://wwWendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeEvents),
 and a
-[description of the 'data' object](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#EventData).
+[description of the 'data' object](https://wwWendt.de/tech/fancytree/doc/jsdoc/global.html#EventData).
 
 
 ### API Access
@@ -491,7 +491,7 @@ Propagation in select mode 3 can be controlled using `unselectable`, `unselectab
 and `unselectableIgnore` options.<br>
 The node option `radiogroup` enables single-select for its child nodes.
 
-See the [online demo](http://wwwendt.de/tech/fancytree/demo/sample-select.html) and
+See the [online demo](https://wwWendt.de/tech/fancytree/demo/sample-select.html) and
 [details](https://github.com/mar10/fancytree/wiki/SpecSelect).
 
 
@@ -507,7 +507,7 @@ This is implemented as [ext-table](https://github.com/mar10/fancytree/wiki/ExtTa
 
 Some skins are part of the distribution (Win-XP, Windows 7, Windows 8, OS X Lion, ...).
 Use the <kbd>Skin</kbd> combobox on the
-[online demo](http://wwwendt.de/tech/fancytree/demo/sample-default.html),
+[online demo](https://wwWendt.de/tech/fancytree/demo/sample-default.html),
 to try them out.
 
 Some more info [[here|TutorialTheming]].

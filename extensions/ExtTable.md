@@ -1,8 +1,8 @@
 *About Fancytree table, gridnav, and ariagrid extension.*
 
   * Status: production
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html)
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-multi-ext.html)
+  * [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-table.html)
+  * [example](https://wwWendt.de/tech/fancytree/demo/sample-multi-ext.html)
 
 
 Render tree as a table (aka tree grid) and support keyboard navigation in a grid
@@ -349,8 +349,8 @@ Here we use the latter format to pass column information as well:
 
 Keyboard navigation is implemented by additional extensions:
 
-    - [ext-gridnav](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html)
-    - [ext-ariagrid](http://wwwendt.de/tech/fancytree/demo/sample-aria-treegrid.html)
+    - [ext-gridnav](https://wwWendt.de/tech/fancytree/demo/sample-ext-table.html)
+    - [ext-ariagrid](https://wwWendt.de/tech/fancytree/demo/sample-aria-treegrid.html)
 
 ## ext-gridnav
 

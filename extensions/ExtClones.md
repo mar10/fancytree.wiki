@@ -1,7 +1,7 @@
 *About Fancytree 'clones' extension.*
 
   * Status: production
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html)
+  * [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-clones.html)
 
 
 Support linked nodes, i.e. multiple tree nodes representing the same data instance.
@@ -37,12 +37,12 @@ provided methods instead (like `setRefKey()`, `reRegister()`, `changeRefKey()`).
 - **highlightActiveClones**, type: {boolean}, optional, default: *true*<br>
   Set 'fancytree-active-clone' class on active node and its peers if node has clones.
   (You will typically add some custom CSS, see
-  [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html).)
+  [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-clones.html).)
 
 - **highlightClones**, type: {boolean}, optional, default: *false*<br>
   Set 'fancytree-clone' class on any node that has at least one clone.
   (You will typically add some custom CSS, see
-  [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-clones.html).)
+  [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-clones.html).)
 
 
 #### Events

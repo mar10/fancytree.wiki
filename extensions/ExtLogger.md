@@ -1,7 +1,7 @@
 *About Fancytree debug logger extension.*
 
   * Status: experimental
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-logger.html)
+  * [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-logger.html)
 
 
 Add configurable logging and timings to extension hooks and events.

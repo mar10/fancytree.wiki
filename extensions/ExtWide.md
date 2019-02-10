@@ -1,7 +1,7 @@
 *About Fancytree 'wide' extension.*
 
   * Status: beta
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-wide.html)
+  * [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-wide.html)
   * Requires jQuery UI 1.9+
 
 

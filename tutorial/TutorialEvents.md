@@ -54,12 +54,12 @@ prefixed with 'fancytree':
 
 For more information see also
 
-  - the [online sample](http://wwwendt.de/tech/fancytree/demo/sample-events.html)
-  - the complete [list of available events](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeEvents)
-  - and a [description of the 'data' object](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#EventData).
+  - the [online sample](https://wwWendt.de/tech/fancytree/demo/sample-events.html)
+  - the complete [list of available events](https://wwWendt.de/tech/fancytree/doc/jsdoc/global.html#FancytreeEvents)
+  - and a [description of the 'data' object](https://wwWendt.de/tech/fancytree/doc/jsdoc/global.html#EventData).
 
 To see the event sequence for different operations, open
-the [online sample](http://wwwendt.de/tech/fancytree/demo/sample-events.html)
+the [online sample](https://wwWendt.de/tech/fancytree/demo/sample-events.html)
 and have a look at the browser console.
 
 

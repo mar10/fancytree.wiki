@@ -3,7 +3,7 @@ Fancytree should be controllable using the keyboard.
 When embedded into a web form, it should behave like a control (e.g. a listbox).
 
 ## Status
-There is an *experimental* extension ([see demo](http://wwwendt.de/tech/fancytree/demo/sample-form.html)).
+There is an *experimental* extension ([see demo](https://wwWendt.de/tech/fancytree/demo/sample-form.html)).
 
 Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 

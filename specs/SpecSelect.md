@@ -2,7 +2,7 @@
 Trees should support selection of one ore more nodes.
 
 ## Status
-This feature is already implemented ([demo](http://wwwendt.de/tech/fancytree/demo/sample-select.html)).
+This feature is already implemented ([demo](https://wwWendt.de/tech/fancytree/demo/sample-select.html)).
 
 Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 
@@ -248,7 +248,7 @@ select event handlers.
 
 ## Current Implementation
 
-([See the demo](http://wwwendt.de/tech/fancytree/demo/sample-select.html)).
+([See the demo](https://wwWendt.de/tech/fancytree/demo/sample-select.html)).
 
 Select mode 3 (multi-hier) is implemented, so that (de-)selection of nodes by the
 user will update the tree automatically .<br>

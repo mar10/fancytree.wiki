@@ -1,7 +1,7 @@
 *About Fancytree persistence extension.*
 
   * Status: production
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)
+  * [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-persist.html)
   * [[Discussion|SpecPersistence]]
 
 

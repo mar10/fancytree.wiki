@@ -1,15 +1,15 @@
 *About Fancytree glyph extension.*
 
   * Status: production
-  * Examples: [bootstrap](http://wwwendt.de/tech/fancytree/demo/sample-ext-glyph-bootstrap3.html)
-    and [font awesome](http://wwwendt.de/tech/fancytree/demo/sample-ext-glyph-awesome5.html)
+  * Examples: [bootstrap](https://wwWendt.de/tech/fancytree/demo/sample-ext-glyph-bootstrap3.html)
+    and [font awesome](https://wwWendt.de/tech/fancytree/demo/sample-ext-glyph-awesome5.html)
 
 
 Use glyph-fonts, ligature-fonts, or SVG icons instead of icon sprites.
 
 This plugin includes presets for some popular glyph fonts (e.g. Font Awesome, ...) and
 ligature fonts (e.g. Material icons).
-There is also a [demo for SVG icons](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-svg.html).
+There is also a [demo for SVG icons](https://wwWendt.de/tech/fancytree/demo/#sample-ext-glyph-svg.html).
 
 
 #### Options
@@ -117,7 +117,7 @@ map: {
 }
 ```
 
-[Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-awesome3.html)<br>
+[Online Demo](https://wwWendt.de/tech/fancytree/demo/#sample-ext-glyph-awesome3.html)<br>
 [Font Awesome 3.2 icon overview](http://fortawesome.github.io/Font-Awesome/3.2.1/icons).
 
 
@@ -158,7 +158,7 @@ map: {
 }
 ```
 
-[Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-awesome4.html)<br>
+[Online Demo](https://wwWendt.de/tech/fancytree/demo/#sample-ext-glyph-awesome4.html)<br>
 [Font Awesome 4.x icon overview](https://fontawesome.com/v4.7.0/)
 
 
@@ -174,7 +174,7 @@ Include the glyph css, use the `skin-awesome` theme, and define the icon mapping
 `preset: "awesome5"` defines these default mappings:
 
 **NOTE:** See  also the
-[alternative approach using SVG icons](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-svg.html)
+[alternative approach using SVG icons](https://wwWendt.de/tech/fancytree/demo/#sample-ext-glyph-svg.html)
 
 ```js
 map: {
@@ -203,7 +203,7 @@ map: {
 }
 ```
 
-[Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-awesome5.html)<br>
+[Online Demo](https://wwWendt.de/tech/fancytree/demo/#sample-ext-glyph-awesome5.html)<br>
 [Font Awesome 5.x icon overview](http://fortawesome.github.io/Font-Awesome/icons)
 
 
@@ -248,7 +248,7 @@ map: {
 }
 ```
 
-[Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-bootstrap3.html)<br>
+[Online Demo](https://wwWendt.de/tech/fancytree/demo/#sample-ext-glyph-bootstrap3.html)<br>
 [Bootstrap 3 Icon overview](http://getbootstrap.com/components)
 
 
@@ -290,7 +290,7 @@ map: {
 }
 ```
 
-[Online Demo](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-material.html)<br>
+[Online Demo](https://wwWendt.de/tech/fancytree/demo/#sample-ext-glyph-material.html)<br>
 [Material Design icon overview](https://material.io/icons/).
 
 
@@ -298,7 +298,7 @@ map: {
 
 ##### [Howto] Use SVG Icons
 
-See the [demo for SVG icons](http://wwwendt.de/tech/fancytree/demo/#sample-ext-glyph-svg.html).
+See the [demo for SVG icons](https://wwWendt.de/tech/fancytree/demo/#sample-ext-glyph-svg.html).
 
 
 ##### [Howto] Define custom icons per node type

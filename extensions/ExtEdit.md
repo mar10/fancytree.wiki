@@ -1,7 +1,7 @@
 *About Fancytree edit extension.*
 
   * Status: production
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html)
+  * [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-edit.html)
 
 
 Allow to change node titles or create new nodes using inline editing.

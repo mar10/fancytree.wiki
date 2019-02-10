@@ -1,7 +1,7 @@
 *About Fancytree 'Column View' extension.*
 
   * Status: experimental
-  * [example](http://wwwendt.de/tech/fancytree/demo/sample-ext-columnview.html)
+  * [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-columnview.html)
 
 
 The *ext-columnview* extension renders the node structure in parent/child 

@@ -2,7 +2,7 @@
 Fancytree should be [WAI-ARIA](http://en.wikipedia.org/wiki/WAI-ARIA) compliant.
 
 ## Status
-There is an *experimental* extension ([see demo](http://wwwendt.de/tech/fancytree/demo/sample-aria.html)).
+There is an *experimental* extension ([see demo](https://wwWendt.de/tech/fancytree/demo/sample-aria.html)).
 
 Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 
@@ -17,8 +17,8 @@ Yet there are still open questions, so this feature is open for discussion and t
 - https://www.w3.org/TR/wai-aria-practices-1.1/#TreeView
 - http://www.w3.org/TR/wai-aria-practices/
 - Discussion on gitter: https://gitter.im/w3c/a11ySlackers
-- http://wwwendt.de/tech/fancytree/demo/sample-aria.html
-- http://wwwendt.de/tech/fancytree/demo/sample-aria-treegrid.html
+- https://wwWendt.de/tech/fancytree/demo/sample-aria.html
+- https://wwWendt.de/tech/fancytree/demo/sample-aria-treegrid.html
 
 Older 
 
@@ -192,7 +192,7 @@ http://oaa-accessibility.org/example/41/
 
 The plain markup ([[SpecMarkup]]) is enriched by ARIA roles and attributes.
 
-http://wwwendt.de/tech/fancytree/demo/sample-aria.html
+https://wwWendt.de/tech/fancytree/demo/sample-aria.html
 
 ```html
 <div id="tree">

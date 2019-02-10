@@ -1,7 +1,7 @@
 *About Fancytree themeroller extension.*
 
   * Status: beta
-  * Examples: [see here](http://wwwendt.de/tech/fancytree/demo/sample-ext-themeroller.html)
+  * Examples: [see here](https://wwWendt.de/tech/fancytree/demo/sample-ext-themeroller.html)
 
 
 Add `ui-state-*` classes to nodes, so jQuery UI ThemeRoller style sheets can be

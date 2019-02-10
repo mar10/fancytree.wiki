@@ -23,10 +23,10 @@ with release 2.0.
     features a pretty cool plugin concept:<br>credits to Ivan Bozhanov!
   * More flexible initialization (unified `source` option)
   * More consistent API, using naming conventions and best practice from jQuery UI widgets.
-  * Table tree support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-table.html))
-  * Inline editsupport ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-edit.html))
-  * The tree now behaves more like a form control, i.e. it is 'tabbable' ([example](http://wwwendt.de/tech/fancytree/demo/sample-form.html))
-  * Filter support ([example](http://wwwendt.de/tech/fancytree/demo/sample-ext-filter.html))
+  * Table tree support ([example](https://wwWendt.de/tech/fancytree/demo/sample-ext-table.html))
+  * Inline editsupport ([example](https://wwWendt.de/tech/fancytree/demo/sample-ext-edit.html))
+  * The tree now behaves more like a form control, i.e. it is 'tabbable' ([example](https://wwWendt.de/tech/fancytree/demo/sample-form.html))
+  * Filter support ([example](https://wwWendt.de/tech/fancytree/demo/sample-ext-filter.html))
   * HTML markup changed (not using `<a>` tags anymore)
   * New skins (Windows 7, 8, [OS X] Lion, bootstrap, ...)
 
@@ -37,8 +37,8 @@ with release 2.0.
   * Using a [DVCS](http://en.wikipedia.org/wiki/Distributed_revision_control) (i.e. Git) instead of Subversion
   * Moved from Google Code to GitHub.
   * The code uses [strict mode](http://ejohn.org/blog/ecmascript-5-strict-mode-json-and-more/) and passes [JS Hint](http://www.jshint.com).
-  * API documentation now based on [JSDoc 3](https://github.com/jsdoc3/jsdoc#readme) ([browse the API docs](http://wwwendt.de/tech/fancytree/doc/jsdoc/index.html)).
-  * Test coverage was improved ([run unit tests](http://wwwendt.de/tech/fancytree/test/unit/test-core.html)).
+  * API documentation now based on [JSDoc 3](https://github.com/jsdoc3/jsdoc#readme) ([browse the API docs](https://wwWendt.de/tech/fancytree/doc/jsdoc/index.html)).
+  * Test coverage was improved ([run unit tests](https://wwWendt.de/tech/fancytree/test/unit/test-core.html)).
   * Use [LESS](http://lesscss.org) for CSS
 
 
@@ -104,7 +104,7 @@ clarify things.
   // <ul>/<li> initialization
   <li class='expanded'>         <li class='expand'>
   ```
-  See the [API Reference](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/).
+  See the [API Reference](https://wwWendt.de/tech/fancytree/doc/jsdoc/).
 
   * Some functionality is now implemented as extension and has to be enabled
     like this:

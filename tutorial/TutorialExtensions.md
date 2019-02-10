@@ -76,4 +76,4 @@ This example uses two extensions ('table' and 'filter'):
 </html>
 ```
 
-See also the [demo page](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html).
+See also the [demo page](https://wwWendt.de/tech/fancytree/demo/sample-ext-childcounter.html).

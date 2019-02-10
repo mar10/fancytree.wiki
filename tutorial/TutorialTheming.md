@@ -1,6 +1,6 @@
 *About customizing Fancytree appearance.*
 
-See also the [online sample](http://wwwendt.de/tech/fancytree/demo/sample-theming.html).
+See also the [online sample](https://wwWendt.de/tech/fancytree/demo/sample-theming.html).
 
 
 # Customize Icons

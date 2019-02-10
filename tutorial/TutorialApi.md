@@ -9,7 +9,7 @@ The API functions and properties are exposed by different interfaces:
   * *Tree methods* on the Fancytree object instance.
   * *Node methods* on the FancytreeNode object instances.
 
-You find a complete overview in the [Fancytree API Reference](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/).
+You find a complete overview in the [Fancytree API Reference](https://wwWendt.de/tech/fancytree/doc/jsdoc/).
 
 
 **Static functions** and properties are directly available from the `$.ui.fancytree` namespace:
@@ -17,7 +17,7 @@ You find a complete overview in the [Fancytree API Reference](http://www.wwwendt
 alert($.ui.fancytree.version);
 var node = $.ui.fancytree.getNode(event);
 ```
-See also the [list of static functions](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree_Static.html).
+See also the [list of static functions](https://wwWendt.de/tech/fancytree/doc/jsdoc/Fancytree_Static.html).
 
 
 **Widget methods** and properties require a jQuery Widget instance.
@@ -31,7 +31,7 @@ $("#tree").fancytree("disable");
 // Get the Fancytree instance for a tree widget
 var tree = $("#tree").fancytree("getTree");
 ```
-See also the [list of widget methods](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree_Widget.html).
+See also the [list of widget methods](https://wwWendt.de/tech/fancytree/doc/jsdoc/Fancytree_Widget.html).
 
 
 We can get *all* Fancytree widgets using a special selector:
@@ -48,7 +48,7 @@ var tree = $("#tree").fancytree("getTree");
 alert("We have " + tree.count() + " nodes.");
 tree.reload();
 ```
-See also the [list of Fancytree methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree.html)
+See also the [list of Fancytree methods](https://wwWendt.de/tech/fancytree/doc/jsdoc/Fancytree.html)
 
 
 **Node methods** and properties require a FancytreeNode object instance.
@@ -71,17 +71,17 @@ $("#tree").fancytree({
   },
 });
 ```
-See also the [list of FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/FancytreeNode.html)
+See also the [list of FancytreeNode methods](https://wwWendt.de/tech/fancytree/doc/jsdoc/FancytreeNode.html)
 
 
 
 Additional information:
 
-  * Have a look at the [API Reference](http://wwwendt.de/tech/fancytree/doc/jsdoc/)
+  * Have a look at the [API Reference](https://wwWendt.de/tech/fancytree/doc/jsdoc/)
     for details, especially
-    [Fancytree methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/Fancytree.html)
-    and [FancytreeNode methods](http://wwwendt.de/tech/fancytree/doc/jsdoc/FancytreeNode.html).
-  * See the [demo page](http://wwwendt.de/tech/fancytree/demo/sample-api.html).
+    [Fancytree methods](https://wwWendt.de/tech/fancytree/doc/jsdoc/Fancytree.html)
+    and [FancytreeNode methods](https://wwWendt.de/tech/fancytree/doc/jsdoc/FancytreeNode.html).
+  * See the [demo page](https://wwWendt.de/tech/fancytree/demo/sample-api.html).
 
 
 # Recipes

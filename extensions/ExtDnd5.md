@@ -1,8 +1,8 @@
 *About Fancytree drag-and-drop extension (HTML5 based).*
 
   * Status: beta
-  * [example 1](http://wwwendt.de/tech/fancytree/demo/sample-ext-dnd5.html)<br>
-    [example 2](http://wwwendt.de/tech/fancytree/demo/sample-multi-dnd5.html)
+  * [example 1](https://wwWendt.de/tech/fancytree/demo/sample-ext-dnd5.html)<br>
+    [example 2](https://wwWendt.de/tech/fancytree/demo/sample-multi-dnd5.html)
 
 
 Add Drag-and-Drop support:
@@ -70,7 +70,7 @@ $("#tree").fancytree({
 });
 ```
 
-All callback methods are passed a [`data` object](http://www.wwwendt.de/tech/fancytree/doc/jsdoc/global.html#EventData):
+All callback methods are passed a [`data` object](https://wwWendt.de/tech/fancytree/doc/jsdoc/global.html#EventData):
 
 ```js
 {
@@ -388,7 +388,7 @@ $("#tree").fancytree({
 There is no built-in 'useModifiers' option, because the potential use cases are too
 diverse. But we can implement the desired behavior using callbacks.
 
-[See the example](http://wwwendt.de/tech/fancytree/demo/#sample-multi-dnd5.html)
+[See the example](https://wwWendt.de/tech/fancytree/demo/#sample-multi-dnd5.html)
 
 
 #### [Howto] Implement multi-node drag'n'drop
@@ -396,7 +396,7 @@ diverse. But we can implement the desired behavior using callbacks.
 There is no built-in 'multiDnd' option, because the potential use cases are too
 diverse. But we can implement the desired behavior using callbacks.
 
-[See the example](http://wwwendt.de/tech/fancytree/demo/#sample-multi-dnd5.html)
+[See the example](https://wwWendt.de/tech/fancytree/demo/#sample-multi-dnd5.html)
 
 
 [1]: https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API

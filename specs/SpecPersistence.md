@@ -4,7 +4,7 @@ This feature should be provided by the `jquery.fancytree.persist.js` extension.
 
 ## Status
 The 'jquery.fancytree.persist.js' extension is already available
-([demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-persist.html)).
+([demo](https://wwWendt.de/tech/fancytree/demo/sample-ext-persist.html)).
 
 Yet there are still open questions, so this feature is open for discussion and the API is subject to change.
 

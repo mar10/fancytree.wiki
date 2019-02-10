@@ -53,8 +53,8 @@ object as 'node.data.*PROPERTY*' (e.g. 'node.data.myOwnAttr').
 
 Additional information:
 
-  * [Online demo](http://wwwendt.de/tech/fancytree/demo/sample-source.html).
-  * [List of node data properties](http://wwwendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData).
+  * [Online demo](https://wwWendt.de/tech/fancytree/demo/sample-source.html).
+  * [List of node data properties](https://wwWendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData).
 
 **Passing Tree Meta Data**
 

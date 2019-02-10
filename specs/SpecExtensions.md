@@ -29,6 +29,6 @@ Yet there are still open questions, so this feature is open for discussion and t
 ## Current Specification
 
 A sample extension (childcounter) is available as
-[live demo](http://wwwendt.de/tech/fancytree/demo/sample-ext-childcounter.html)
+[live demo](https://wwWendt.de/tech/fancytree/demo/sample-ext-childcounter.html)
 and as 
-[annotated source](http://wwwendt.de/tech/fancytree/doc/annotated-src/src/jquery.fancytree.childcounter.html)
+[annotated source](https://wwWendt.de/tech/fancytree/doc/annotated-src/src/jquery.fancytree.childcounter.html)
