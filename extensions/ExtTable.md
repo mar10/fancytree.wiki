@@ -3,7 +3,7 @@
   * Status: production
   * Examples: [ext-table](https://wwWendt.de/tech/fancytree/demo/sample-ext-table.html),
     [ext-table+more](https://wwWendt.de/tech/fancytree/demo/sample-multi-ext.html),
-    [ext-grid](https://wwWendt.de/tech/fancytree/demo/sample-grid-ext.html)
+    [ext-grid](https://wwWendt.de/tech/fancytree/demo/sample-ext-grid.html)
 
 
 Render tree as a table (aka tree grid) and support keyboard navigation in a grid
