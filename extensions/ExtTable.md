@@ -1,8 +1,9 @@
-*About Fancytree table, gridnav, and ariagrid extension.*
+*About Fancytree table, grid, gridnav, and ariagrid extension.*
 
   * Status: production
-  * [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-table.html)
-  * [example](https://wwWendt.de/tech/fancytree/demo/sample-multi-ext.html)
+  * Examples: [ext-table](https://wwWendt.de/tech/fancytree/demo/sample-ext-table.html),
+    [ext-table+more](https://wwWendt.de/tech/fancytree/demo/sample-multi-ext.html),
+    [ext-grid](https://wwWendt.de/tech/fancytree/demo/sample-grid-ext.html)
 
 
 Render tree as a table (aka tree grid) and support keyboard navigation in a grid
@@ -11,6 +12,21 @@ with embedded input controls.
 The navigation logic is handeled by a separate extension that comes in two 
 flavors (ext-gridnav and ext-ariagrid).  While the latter is still experimental, 
 it may eventually become the new standard.
+
+This document describes the following extensions:
+
+  * `ext-table`<br>
+    A tree grid implementation.
+  * `ext-grid` (experimental, **new with v2.31**)<br>
+    A variant of *ext-table*, that implements a viewport concept in order to 
+    support huge data models.
+  * `ext-gridnav`<br>
+    This extension can be combined with *ext-table* or *ext-grid* to implement
+    keyboard navigation for cells and embedded input controls.
+  * `ext-ariagrid`<br>
+    Variant of *ext-gridnav*, that implementats of the W3C ARIA draft.<br>
+    This extension can be combined with *ext-table* or *ext-grid* to implement 
+    keyboard navigation for cells and embedded input controls.
 
 
 #### Options
@@ -34,6 +50,12 @@ Options of the *ext-table* extension:
 
 - **nodeColumnIdx**, type: {integer}, default: 0
   Render node expander, icon, and title to the nth column.
+
+
+Options of the *ext-grid* extension:
+
+- See *ext--table*: **checkboxColumnIdx**, **indentation**, **mergeStatusColumns**, 
+  and **nodeColumnIdx**.
 
 
 Options of the *ext-gridnav* extension:
@@ -70,6 +92,10 @@ Options of the *ext-ariagrid* extension:
   performed.<br>
   @since v2.15
 
+- **updateViewport** (ext-grid)
+  Called when a ext-grid has redrawn the viewport.
+  @since v2.31
+
 - **activateCell** (ext-ariagrid)
   Called when a single cell is activated.
   @since v2.30
@@ -81,7 +107,21 @@ Options of the *ext-ariagrid* extension:
 
 #### Methods
 
-- n.a.
+- **adjustViewportSize** (ext-grid)
+  [ext-grid] Calculate the viewport count from current scroll wrapper height.
+  @since v2.31
+
+- **isViewportBottom** (ext-grid)
+  [ext-grid] Return true if viewport cannot be scrolled down any further.
+  @since v2.31
+
+- **redrawViewport** (ext-grid)
+  [ext-grid] Render all visible nodes into the viweport..
+  @since v2.31
+
+- **setViewport(options)** (ext-grid)
+  [ext-grid] [ext-grid] Define a subset of rows/columns to display and redraw.
+  @since v2.31
 
 
 ### Example
@@ -359,7 +399,7 @@ TODO
 
 ## ext-ariagrid
 
-This is an *experimental* implementation of a  W3C ARIA draft
+This is an *experimental* implementation of a W3C ARIA draft
 [as dicussed here](https://github.com/w3c/aria-practices/issues/132).
 
 General behavior summary:

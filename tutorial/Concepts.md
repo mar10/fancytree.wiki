@@ -57,7 +57,7 @@ node.setExpanded().done(function(){
 ```
 
 The HTML markup is **rendered on demand**. If a large tree with 10,000
-nodes is partly expanded, only those visible nodes will have DOM elements.
+nodes is partly collapsed, only the visible nodes will have DOM elements.
 Reducing the number of DOM elements allows to hold large data structures in the
 browser, but also has some implications. For example it might not be possible to
 access all nodes using a jQuery selector, because they simply don't exist:
@@ -65,6 +65,15 @@ Use tree API functions instead.
 For the same reason it is not possible to bind events to all node elements directly.
 However this is rarely necessary, since Fancytree offers event handlers like
 `click`, `dblclick`, and `keypress`. Use event delegation otherwise.
+
+Starting with v2.31 a tree grid may be set up to display in a **viewport**.
+A viewport defines a sub-range (start and count) of rows from the model that 
+will be visible (expanded or not). 
+This concept allows to store a *huge* data model (100k+) in the frontend, while
+only having a few `<tr>` elements materialized in the DOM.<br>
+As a side effect, scrolling needs to implemented by shifting the *start*
+parameter, instead of relying on the browser. Also, the table header remains 
+fixed.
 
 A tree may be set up for **lazy loading**:
 For one thing, the tree initialization may be delayed to an asynchronous Ajax

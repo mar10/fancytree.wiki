@@ -90,6 +90,13 @@ See also
   **Example**: [online demo](https://wwWendt.de/tech/fancytree/demo/sample-ext-glyph-bootstrap3.html),<br>
   **Deployment**: *jquery.fancytree.glyph.js and part of jquery.fancytree-all.js*
 
+1. **Grid Extension**<br>
+  *Simila to ext-table, but adds support for viewports and huge data models.<br>
+  **Status**: *experimental*,
+  **Details**: [[ExtTable]],
+  **Example**: [online demo](https://wwWendt.de/tech/fancytree/demo/sample-grid-ext.html),<br>
+  **Deployment**: *jquery.fancytree.grid.js  (**not** part of jquery.fancytree-all.js)
+
 1. **Gridnav Extension**<br>
   *Add keyboard navigation to ext-table to support embedded `<input>` or
   `<select>` controls.*<br>
