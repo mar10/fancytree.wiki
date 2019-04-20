@@ -7,6 +7,8 @@ Some highlights:
   * Rich object oriented API
   * Extensible modular design with AMD support
   * Lazy loading and efficient and performant handling of large data sets
+  * Support for viewports, i.e. rendering only required DOM elements while 
+    maintaining [huge data models](http://wwwendt.de/tech/fancytree/demo/index.html#sample-ext-grid.html).
   * Full featured table view support (aka tree grid)
   * Keyboard navigation
   * WAI-ARIA compliant
