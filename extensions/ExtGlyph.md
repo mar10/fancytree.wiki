@@ -51,7 +51,7 @@ instead of gif sprites, for example `skin-awesome` or `skin-bootstrap`:
   <!-- Include a Fancytree skin that support glyphs -->
   <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
 
-  <script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
+  <script src="//code.jquery.com/jquery-3.4.0.min.js"></script>
   <script src="js/jquery.fancytree-all-deps.min.js"></script>
 ```
 
