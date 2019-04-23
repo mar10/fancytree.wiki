@@ -29,7 +29,7 @@ This example uses two extensions ('table' and 'filter'):
     <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
     <title>Fancytree - Example</title>
 
-    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.4.0.min.js"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
     <link href="../src/skin-themeroller/ui.fancytree.css" rel="stylesheet">
 

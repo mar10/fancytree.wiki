@@ -7,6 +7,8 @@ Some highlights:
   * Rich object oriented API
   * Extensible modular design with AMD support
   * Lazy loading and efficient and performant handling of large data sets
+  * Support for viewports, i.e. rendering only required DOM elements while 
+    maintaining [huge data models](http://wwwendt.de/tech/fancytree/demo/index.html#sample-ext-grid.html).
   * Full featured table view support (aka tree grid)
   * Keyboard navigation
   * WAI-ARIA compliant
@@ -169,7 +171,7 @@ A simple example:
 Or include directly from CDN sources:
 
 ```html
-<script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
+<script src="//code.jquery.com/jquery-3.4.0.min.js"></script>
 <link href="//cdn.jsdelivr.net/npm/jquery.fancytree@2.27/dist/skin-win8/ui.fancytree.min.css" rel="stylesheet">
 <script src="//cdn.jsdelivr.net/npm/jquery.fancytree@2.27/dist/jquery.fancytree-all-deps.min.js"></script>
 ```

@@ -50,7 +50,7 @@ instead of gif sprites, for example `skin-awesome` or `skin-bootstrap`:
 ```html
   <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
   <link href="../src/skin-themeroller/ui.fancytree.css" rel="stylesheet">
-  <script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
+  <script src="//code.jquery.com/jquery-3.4.0.min.js"></script>
   <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
   <script src="../src/jquery.fancytree.js"></script>
   <script src="../src/jquery.fancytree.themeroller.js"></script>

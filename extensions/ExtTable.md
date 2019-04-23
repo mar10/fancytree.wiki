@@ -24,7 +24,8 @@ This document describes the following extensions:
     This extension can be combined with *ext-table* or *ext-grid* to implement
     keyboard navigation for cells and embedded input controls.
   * `ext-ariagrid`<br>
-    Variant of *ext-gridnav*, that implementats of the W3C ARIA draft.<br>
+    Variant of *ext-gridnav*, that implements the 
+    [W3C-ARIA Authoring Practices for Treegrid](https://w3c.github.io/aria-practices/#treegrid).<br>
     This extension can be combined with *ext-table* or *ext-grid* to implement 
     keyboard navigation for cells and embedded input controls.
 
@@ -33,22 +34,22 @@ This document describes the following extensions:
 
 Options of the *ext-table* extension:
 
-- **checkboxColumnIdx**, type: {integer}, default: *null*
+- **checkboxColumnIdx**, type: {integer}, default: *null*<br>
   Render the checkboxes into the nth column (null: prepend to node title column).
 
-- <del>**customStatus**</del>, type: {boolean}, default: *false*
+- <del>**customStatus**</del>, type: {boolean}, default: *false*<br>
   true: generate renderColumns events for status nodes
   **Deprecated since 2.15!** Use the global tree event `renderStatusColumns` instead.
 
-- **indentation**, type: {integer}, default: 16
+- **indentation**, type: {integer}, default: 16<br>
   Indent every node level by 16px.
 
-- **mergeStatusColumns**, type: {boolean}, default: true
+- **mergeStatusColumns**, type: {boolean}, default: true<br>
   Display tree status messages ('Loading...', 'No data', 'Error') in a single merged cell
   instead of the title column.
   @since 2.30
 
-- **nodeColumnIdx**, type: {integer}, default: 0
+- **nodeColumnIdx**, type: {integer}, default: 0<br>
   Render node expander, icon, and title to the nth column.
 
 
@@ -60,22 +61,22 @@ Options of the *ext-grid* extension:
 
 Options of the *ext-gridnav* extension:
 
-- **autofocusInput**, type: {boolean}, default: *false*
+- **autofocusInput**, type: {boolean}, default: *false*<br>
   Focus first embedded input if node gets activated.
 
-- **handleCursorKeys**, type: {boolean}, default: *true*
+- **handleCursorKeys**, type: {boolean}, default: *true*<br>
   Allow UP/DOWN in inputs to move to prev/next node.
 
 
 Options of the *ext-ariagrid* extension:
 
-- **cellFocus**, type: {string}, default: *"allow"*
+- **cellFocus**, type: {string}, default: *"allow"*<br>
   "allow" | "start" | "force" | "off".
 
 
 #### Events
 
-- **renderColumns**
+- **renderColumns** (ext-table, ext-grid)<br>
   Render table columns for this node's &lt;tr>.
   Note that the columns defined by `nodeColumnIdx` and  `checkboxColumnIdx`
   have already been handled by default, when this event is triggered.<br>
@@ -84,7 +85,7 @@ Options of the *ext-ariagrid* extension:
   time a node is redrawn.<br>
   See examples below.
 
-- **renderStatusColumns**
+- **renderStatusColumns** (ext-table, ext-grid)<br>
   Custom rendering callback for status nodes (i.e. 'errors', 'loading...', etc.).<br>
   If this option is set to *true* instead of a callback, `renderColumns` is
   called, even for status nodes.<br>
@@ -92,34 +93,34 @@ Options of the *ext-ariagrid* extension:
   performed.<br>
   @since v2.15
 
-- **updateViewport** (ext-grid)
+- **updateViewport** (ext-grid)<br>
   Called when a ext-grid has redrawn the viewport.
   @since v2.31
 
-- **activateCell** (ext-ariagrid)
+- **activateCell** (ext-ariagrid)<br>
   Called when a single cell is activated.
   @since v2.30
 
-- **defaultGridAction** (ext-ariagrid)
+- **defaultGridAction** (ext-ariagrid)<br>
   Called when <kbd>Enter</kbd> is pressed on a row or cell.
   @since v2.30
 
 
 #### Methods
 
-- **adjustViewportSize** (ext-grid)
+- **adjustViewportSize** (ext-grid)<br>
   [ext-grid] Calculate the viewport count from current scroll wrapper height.
   @since v2.31
 
-- **isViewportBottom** (ext-grid)
+- **isViewportBottom** (ext-grid)<br>
   [ext-grid] Return true if viewport cannot be scrolled down any further.
   @since v2.31
 
-- **redrawViewport** (ext-grid)
+- **redrawViewport** (ext-grid)<br>
   [ext-grid] Render all visible nodes into the viweport..
   @since v2.31
 
-- **setViewport(options)** (ext-grid)
+- **setViewport(options)** (ext-grid)<br>
   [ext-grid] [ext-grid] Define a subset of rows/columns to display and redraw.
   @since v2.31
 
@@ -130,7 +131,7 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.table
 and optionally `jquery.fancytree.gridnav.js`:
 
 ```html
-<script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
+<script src="//code.jquery.com/jquery-3.4.0.min.js"></script>
 
 <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
 <script src="js/jquery-ui-dependencies/jquery.fancytree.ui-deps.js"></script>

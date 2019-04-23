@@ -69,18 +69,18 @@ However this is rarely necessary, since Fancytree offers event handlers like
 Starting with v2.31 a tree grid may be set up to display in a **viewport**.
 A viewport defines a sub-range (start and count) of rows from the model that 
 will be visible (expanded or not). 
-This concept allows to store a *huge* data model (100k+) in the frontend, while
-only having a few `<tr>` elements materialized in the DOM.<br>
-As a side effect, scrolling needs to implemented by shifting the *start*
+This concept allows to store a *huge* data model (100k+ nodes) in the frontend, 
+while only having a few `<tr>` elements materialized in the DOM.<br>
+As a side effect, scrolling needs to be implemented by shifting the *start*
 parameter, instead of relying on the browser. Also, the table header remains 
-fixed.
+fixed ([demo](https://wwwendt.de/tech/fancytree/demo/#sample-ext-grid.html)).
 
 A tree may be set up for **lazy loading**:
 For one thing, the tree initialization may be delayed to an asynchronous Ajax
 request. This will result in a fast page load, and an empty tree displaying a spinner
 icon until the data arrives.
-Additionally single nodes may be marked 'lazy'. These nodes will generate Ajax
-request when expanded for the first time.
+Additionally, single child nodes may be marked 'lazy'. These nodes will generate 
+Ajax request when expanded for the first time.
 Lazy loading allows to present hierarchical structures of infinite size in an
 efficient way. But since neither all DOM elements nor even all node data is
 available, API functions like `tree.getNodeByKey()` or `node.findAll()` may
