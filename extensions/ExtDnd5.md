@@ -1,6 +1,6 @@
 *About Fancytree drag-and-drop extension (HTML5 based).*
 
-  * Status: beta
+  * Status: production
   * [example 1](https://wwWendt.de/tech/fancytree/demo/sample-ext-dnd5.html)<br>
     [example 2](https://wwWendt.de/tech/fancytree/demo/sample-multi-dnd5.html)
 
@@ -342,35 +342,12 @@ $("#tree").fancytree({
       if( !data.otherNode ){
         // It's a non-tree draggable
         alert("dropped " + $(data.draggable.element).text());
+        node.addNode({
+          title: data.dataTransfer.getData("text")
+        }, data.hitMode);
         return;
       }
       data.otherNode.moveTo(node, data.hitMode);
-        /* This function MUST be defined to enable dropping of items on
-         * the tree.
-         */
-        var transfer = data.dataTransfer;
-
-        node.debug("drop", data);
-        if( data.otherNode ) {
-          // Drop another Fancytree node from same frame
-          // (maybe from another tree however)
-          var sameTree = (data.otherNode.tree === data.tree);
-
-          data.otherNode.moveTo(node, data.hitMode);
-
-        } else if( data.otherNodeData ) {
-          // Drop Fancytree node from different frame
-          node.addChild(data.otherNodeData, data.hitMode);
-
-        } else {
-          // Drop a non-node
-          transfer.effect = "copy";
-          node.addNode({
-            title: transfer.getData("text/plain")
-          }, data.hitMode);
-        }
-        node.setExpanded();
-      }
     }
   }
 });
