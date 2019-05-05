@@ -1,6 +1,6 @@
 *About Fancytree drag-and-drop extension (HTML5 based).*
 
-  * Status: production
+  * Status: beta
   * [example 1](https://wwWendt.de/tech/fancytree/demo/sample-ext-dnd5.html)<br>
     [example 2](https://wwWendt.de/tech/fancytree/demo/sample-multi-dnd5.html)
 
