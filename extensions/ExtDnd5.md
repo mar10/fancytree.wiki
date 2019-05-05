@@ -47,14 +47,19 @@ $("#tree").fancytree({
     dropMarkerOffsetX: -24,  // absolute position offset for .fancytree-drop-marker
                              // relatively to ..fancytree-title (icon/img near a node accepting drop)
     dropMarkerInsertOffsetX: -16, // additional offset for drop-marker with hitMode = "before"/"after"
-		multiSource: false,		        // true: Drag multiple (i.e. selected) nodes.
-    preventForeignNodes: false,   // Prevent dropping nodes from different Fancytrees
+    effectAllowed: "all", // Restrict the possible cursor shapes and modifier operations (can also be set in the dragStart event)
+    // dropEffect: "auto", // 'copy'|'link'|'move'|'auto'(calculate from `effectAllowed`+modifier keys) or callback(node, data) that returns such string.
+    dropEffectDefault: "move", // Default dropEffect ('copy', 'link', or 'move') when no modifier is pressed (overide in dragDrag, dragOver).
+    multiSource: false,           // true: Drag multiple (i.e. selected) nodes. Also a callback() is allowed
+    preventForeignNodes: false,   // Prevent dropping nodes from another Fancytree
     preventNonNodes: false,       // Prevent dropping items other than Fancytree nodes
-    preventRecursiveMoves: true,  // Prevent dropping nodes on own descendants
-    preventVoidMoves: true,       // Prevent dropping nodes 'before self', etc.
+    preventRecursion: true,       // Prevent dropping nodes on own descendants when in move-mode
+    preventSameParent: false,     // Prevent dropping nodes under same direct parent
+    preventVoidMoves: true,       // Prevent moving nodes 'before self', etc.
     scroll: true,                 // Enable auto-scrolling while dragging
     scrollSensitivity: 20,        // Active top/bottom margin in pixel
     scrollSpeed: 5,               // Pixel per event
+    setTextTypeJson: false, // Allow dragging of nodes to different IE windows
     // Events (drag support)
     dragStart: null,       // Callback(sourceNode, data), return true, to enable dnd drag
     dragDrag: $.noop,      // Callback(sourceNode, data)
@@ -74,16 +79,23 @@ All callback methods are passed a [`data` object](https://wwWendt.de/tech/fancyt
 
 ```js
 {
-  node: {FancytreeNode},        // The node that the event refers to (also passed as first argument)
   tree: {Fancytree},            // The tree that the event refers to
-  options: {object},            // Plugin options accessible as `options.dnd5`
+  node: {FancytreeNode},        // The node that the event refers to (also passed as first argument)
+  options: {object},            // Tree options (plugin options accessible as `options.dnd5`)
   originalEvent: {Event},       // The original jQuery Event that caused this callback
   widget: {object},             // The jQuery UI tree widget
-  otherNode: {FancytreeNode},   // If applicable: the other node, e.g. drop source, ...
-  dataTransfer: {DataTransfer}, // Access drag data, drag iamge, and drop-effect
-  dropEffect: {string},         // Set by dragend and drop ('move', 'copy', or 'link')
+  dataTransfer: {DataTransfer}, // Access drag data, drag image, and system drop effect
+  dropEffect: {string},         // ('move', 'copy', or 'link') access the requested drop effect
+  dropEffectSuggested: {string},// Recommended effect derived from a common key mapping
+  effectAllowed: {string},      // ('all', 'copyMove', 'link', 'move', ...) Settable on dragstart only
+  useDefaultImage: {boolean},   // (Default: true) Developer can set this to false if a custom setDragImage() was called
+  isCancelled: {boolean},       // Set for dragend and drop events
+  isMove: {boolean},            // false for copy or link effects
+  // Only on these events: dragenter, dragover, dragleave, drop
   hitMode: {string},            // 'over', 'after', 'before'
-  isCancelled: {boolean},       // Set by dragend and drop
+  otherNode: {FancytreeNode},   // If applicable: the other node, e.g. drag source, ...
+  otherNodeList: {Array(FancytreeNode)},
+  otherNodeData: {object},      // set by drop event
 }
 ```
 
@@ -98,30 +110,41 @@ $("#tree").fancytree({
 
   dnd5: {
     autoExpandMS: 1500,
-    preventRecursiveMoves: true, // Prevent dropping nodes on own descendants
+    preventRecursion: true, // Prevent dropping nodes on own descendants
     preventVoidMoves: true, // Prevent dropping nodes 'before self', etc.
 
     // --- Drag Support --------------------------------------------------------
 
     dragStart: function(node, data) {
-      // Called when user starts dragging `node`.
-      // This method MUST be defined to enable dragging for tree nodes.
-      //
+      // Called on source node when user starts dragging `node`.
+      // This method MUST be defined to enable dragging for tree nodes!
       // We can
-      //   Add or modify the drag data using `data.dataTransfer.setData()`
-      //   Return false to cancel dragging of `node`.
+      //   - Add or modify the drag data using `data.dataTransfer.setData()`.
+      //   - Call `data.dataTransfer.setDragImage()` and set `data.useDefaultImage` to false.
+      //   - Return false to cancel dragging of `node`.
 
+      // Set the allowed effects (i.e. override the 'effectAllowed' option)
+//    data.effectAllowed = "copyMove";
+
+      // Set a drop effect (i.e. override the 'dropEffectDefault' option)
       // For example:
 //    if( data.originalEvent.shiftKey ) ...          
-//    if( node.isFolder() ) { return false; }
+      // data.dropEffect = "link";
+
+      // We could use a custom image here:
+//    data.dataTransfer.setDragImage($("<div>TEST</div>").appendTo("body")[0], -10, -10);
+//    data.useDefaultImage = false;
+
+      // Return true to allow the drag operation
+      if( node.isFolder() ) { return false; }
       return true;
     },
     dragDrag: function(node, data) {
-      // Called every few microseconds while `node` is dragged.
+      // Called on source node every few milliseconds while `node` is dragged.
       // Implementation of this callback is optional and rarely required.
     },
     dragEnd: function(node, data) {
-      // Called when the drag operation has terminated.
+      // Called on source node when the drag operation has terminated.
       // Check `data.isCancelled` to see if a drop occurred.
       // Implementation of this callback is optional and rarely required.
     },
@@ -129,12 +152,14 @@ $("#tree").fancytree({
     // --- Drop Support --------------------------------------------------------
 
     dragEnter: function(node, data) {
-      // Called when s.th. is dragged over `node`.
-      // `data.otherNode` may be null for non-fancytree droppables.
+      // Called on target node when s.th. is dragged over `node`.
+      // `data.otherNode` may be a Fancytree source node or null for 
+      // non-Fancytree droppables.
+      // This method MUST be defined to enable dropping over tree nodes!
       //
       // We may
-      //   Set `data.dataTransfer.effectAllowed` and `.dropEffect`
-      //   Call `data.dataTransfer.setDragImage()`
+      //   - Set `data.dropEffect` (defaults to '')
+      //   - Call `data.setDragImage()`
       //
       // Return
       //   - false to prevent dropping (dragOver and dragLeave are not called)
@@ -152,18 +177,20 @@ $("#tree").fancytree({
       // Don't allow dropping *over* a node (which would create a child). Just
       // allow changing the order:
 //    return ["before", "after"];
+
       // Accept everything:
       return true;
     },
     dragOver: function(node, data) {
-      // Called every while s.th. is dragged over `node`.
+      // Called on target node every few milliseconds while some source is 
+      // dragged over it.
       // `data.hitMode` contains the calculated insertion point, based on cursor
       // position and the response of `dragEnter`.
       //
       // We may
-      //   Override `data.hitMode`
-      //   Set `data.dataTransfer.effectAllowed` and `.dropEffect`
-      //   Call `data.dataTransfer.setDragImage()`
+      //   - Override `data.hitMode`
+      //   - Set `data.dropEffect` (defaults to the value that of dragEnter)
+      //   - Call `data.dataTransfer.setDragImage()`
     },
     dragExpand: function(node, data) {
       // Called when a dragging cursor lingers over a parent node.
