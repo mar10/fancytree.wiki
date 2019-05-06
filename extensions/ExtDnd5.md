@@ -23,12 +23,37 @@ implements drag-and-drop support using the
 Unless you need to support those APIs, it is recommended to use ext-dnd5.
 
 
+#### Options
+
+(See below)
+
+
+#### Events
+
+(See below)
+
+
+#### Methods
+
+- `{FancytreeNode} $.ui.fancytree.getDragNode()`<br>
+  Return the FancytreeNode that is currently dragged or null.
+  In multiSource-mode, only the first node is returned (or null).
+  Note that this only works for trees inside the same window/frame.
+  Use `dataTransfer.getData("application/x-fancytree-node")` for cross-window
+  dragging.
+
+- `{FancytreeNode} $.ui.fancytree.getDragNodeList()`<br>
+  Return a list of FancytreeNodes that is currently dragged.
+  Retun null if no dragging is active.
+  See also comments on 'getDragNode()'.
+
+
 ### Usage
 
 In addition to jQuery and Fancytree, include `jquery.fancytree.dnd5.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-3.4.0.min.js"></script>
+  <script src="//code.jquery.com/jquery-3.4.1.min.js"></script>
 
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
   <script src="js/jquery-ui-dependencies/jquery.fancytree.ui-deps.js"></script>
@@ -43,14 +68,16 @@ $("#tree").fancytree({
   extensions: ["dnd5"],
   dnd5: {
     // Available options with their default:
-    autoExpandMS: 1500,      // Expand nodes after n milliseconds of hovering.
-    dropMarkerOffsetX: -24,  // absolute position offset for .fancytree-drop-marker
-                             // relatively to ..fancytree-title (icon/img near a node accepting drop)
+    autoExpandMS: 1500,           // Expand nodes after n milliseconds of hovering.
+    dropMarkerOffsetX: -24,       // absolute position offset for .fancytree-drop-marker
+                                  // relatively to ..fancytree-title (icon/img near a node accepting drop)
     dropMarkerInsertOffsetX: -16, // additional offset for drop-marker with hitMode = "before"/"after"
-    effectAllowed: "all", // Restrict the possible cursor shapes and modifier operations (can also be set in the dragStart event)
-    // dropEffect: "auto", // 'copy'|'link'|'move'|'auto'(calculate from `effectAllowed`+modifier keys) or callback(node, data) that returns such string.
-    dropEffectDefault: "move", // Default dropEffect ('copy', 'link', or 'move') when no modifier is pressed (overide in dragDrag, dragOver).
-    multiSource: false,           // true: Drag multiple (i.e. selected) nodes. Also a callback() is allowed
+    effectAllowed: "all",         // Restrict the possible cursor shapes and modifier operations 
+                                  // (can also be set in the dragStart event)
+    dropEffectDefault: "move",    // Default dropEffect ('copy', 'link', or 'move') 
+                                  // when no modifier is pressed (overide in dragDrag, dragOver).
+    multiSource: false,           // true: Drag multiple (i.e. selected) nodes. 
+                                  // Also a callback() is allowed to return a node list
     preventForeignNodes: false,   // Prevent dropping nodes from another Fancytree
     preventNonNodes: false,       // Prevent dropping items other than Fancytree nodes
     preventRecursion: true,       // Prevent dropping nodes on own descendants when in move-mode
@@ -59,13 +86,13 @@ $("#tree").fancytree({
     scroll: true,                 // Enable auto-scrolling while dragging
     scrollSensitivity: 20,        // Active top/bottom margin in pixel
     scrollSpeed: 5,               // Pixel per event
-    setTextTypeJson: false, // Allow dragging of nodes to different IE windows
+    setTextTypeJson: false,       // Allow dragging of nodes to different IE windows
     // Events (drag support)
-    dragStart: null,       // Callback(sourceNode, data), return true, to enable dnd drag
+    dragStart: null,       // Callback(sourceNode, data), return true, to enable dragging
     dragDrag: $.noop,      // Callback(sourceNode, data)
     dragEnd: $.noop,       // Callback(sourceNode, data)
     // Events (drop support)
-    dragEnter: null,       // Callback(targetNode, data), return true, to enable dnd drop
+    dragEnter: null,       // Callback(targetNode, data), return true, to enable dropping
     dragOver: $.noop,      // Callback(targetNode, data)
     dragExpand: $.noop,    // Callback(targetNode, data)
     dragDrop: $.noop,      // Callback(targetNode, data)
@@ -91,7 +118,7 @@ All callback methods are passed a [`data` object](https://wwWendt.de/tech/fancyt
   useDefaultImage: {boolean},   // (Default: true) Developer can set this to false if a custom setDragImage() was called
   isCancelled: {boolean},       // Set for dragend and drop events
   isMove: {boolean},            // false for copy or link effects
-  // Only on these events: dragenter, dragover, dragleave, drop
+  // Only on these events: dragenter, dragover, dragleave, drop:
   hitMode: {string},            // 'over', 'after', 'before'
   otherNode: {FancytreeNode},   // If applicable: the other node, e.g. drag source, ...
   otherNodeList: {Array(FancytreeNode)},
@@ -124,14 +151,14 @@ $("#tree").fancytree({
       //   - Return false to cancel dragging of `node`.
 
       // Set the allowed effects (i.e. override the 'effectAllowed' option)
-//    data.effectAllowed = "copyMove";
+      data.effectAllowed = "all";  // or 'copyMove', 'link'', ...
 
       // Set a drop effect (i.e. override the 'dropEffectDefault' option)
-      // For example:
-//    if( data.originalEvent.shiftKey ) ...          
-      // data.dropEffect = "link";
+      // One of 'copy', 'move', 'link'.
+      // In order to use a common modifier key mapping, we can use the suggested value:
+      data.dropEffect = data.dropEffectSuggested;
 
-      // We could use a custom image here:
+      // We could also define a custom image here (not on IE though):
 //    data.dataTransfer.setDragImage($("<div>TEST</div>").appendTo("body")[0], -10, -10);
 //    data.useDefaultImage = false;
 
@@ -190,7 +217,13 @@ $("#tree").fancytree({
       // We may
       //   - Override `data.hitMode`
       //   - Set `data.dropEffect` (defaults to the value that of dragEnter)
+      //     (Note: IE will ignore this and use the value from dragenter instead!)
       //   - Call `data.dataTransfer.setDragImage()`
+
+      // Set a drop effect (i.e. override the 'dropEffectDefault' option)
+      // One of 'copy', 'move', 'link'.
+      // In order to use a common modifier key mapping, we can use the suggested value:
+      data.dropEffect = data.dropEffectSuggested;
     },
     dragExpand: function(node, data) {
       // Called when a dragging cursor lingers over a parent node.
