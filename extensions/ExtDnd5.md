@@ -119,6 +119,7 @@ All callback methods are passed a [`data` object](https://wwWendt.de/tech/fancyt
   isCancelled: {boolean},       // Set for dragend and drop events
   isMove: {boolean},            // false for copy or link effects
   // Only on these events: dragenter, dragover, dragleave, drop:
+  files: null,                  // list of `File` objects (may be [])
   hitMode: {string},            // 'over', 'after', 'before'
   otherNode: {FancytreeNode},   // If applicable: the other node, e.g. drag source, ...
   otherNodeList: {Array(FancytreeNode)},
@@ -413,7 +414,19 @@ API.
 ```js
 $("#tree").fancytree({
   dnd5: {
-    ... TODO
+    ... 
+    dragStart: function(node, data) {
+      ...
+      // Image must exist in DOM
+      var $image = $("#myDragImage");
+      if( !$image.length ) {
+        $image = $("<div id='myDragImage'>TEST</div>").appendTo("body");
+      }
+      data.dataTransfer.setDragImage($image[0], -10, -10);
+      // Prevent henerating the default echo
+      data.useDefaultImage = false;
+      ...
+    },
   }
   [...]
 });
@@ -434,6 +447,44 @@ There is no built-in 'multiDnd' option, because the potential use cases are too
 diverse. But we can implement the desired behavior using callbacks.
 
 [See the example](https://wwWendt.de/tech/fancytree/demo/#sample-multi-dnd5.html)
+
+
+#### [Howto] Drop files
+
+```js
+$("#tree").fancytree({
+  dnd5: {
+    ...
+    dragDrop: function(node, data) {
+      var newNode,
+        transfer = data.dataTransfer,
+        mode = data.dropEffect;
+
+      // Browser should not open links, files, etc.
+      data.originalEvent.preventDefault();
+
+      if (data.files.length) {
+          for(var i=0; i<data.files.length; i++) {
+            var file = data.files[i];
+            node.addNode( { title: "'" + file.name + "' (" + file.size + " bytes)" }, data.hitMode );
+            // var url = "'https://example.com/upload",
+            //     formData = new FormData();
+
+            // formData.append("file", transfer.files[0])
+            // fetch(url, {
+            //   method: "POST",
+            //   body: formData
+            // }).then(function() { /* Done. Inform the user */ })
+            // .catch(function() { /* Error. Inform the user */ });
+          }
+      } 
+      ...
+    },
+  }
+  [...]
+});
+```
+[See the example](https://wwWendt.de/tech/fancytree/demo/#sample-ext-dnd5.html)
 
 
 [1]: https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API
