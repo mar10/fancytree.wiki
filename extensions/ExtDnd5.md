@@ -37,14 +37,14 @@ Unless you need to support those APIs, it is recommended to use ext-dnd5.
 
 - `{FancytreeNode} $.ui.fancytree.getDragNode()`<br>
   Return the FancytreeNode that is currently dragged or null.
-  In multiSource-mode, only the first node is returned (or null).
+  In multiSource-mode, only the first node is returned.
   Note that this only works for trees inside the same window/frame.
   Use `dataTransfer.getData("application/x-fancytree-node")` for cross-window
   dragging.
 
-- `{FancytreeNode} $.ui.fancytree.getDragNodeList()`<br>
-  Return a list of FancytreeNodes that is currently dragged.
-  Retun null if no dragging is active.
+- `{FancytreeNode[]} $.ui.fancytree.getDragNodeList()`<br>
+  Return a list of FancytreeNodes that are currently dragged or an empyty list 
+  if no dragging is active.
   See also comments on 'getDragNode()'.
 
 
