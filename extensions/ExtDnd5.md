@@ -119,7 +119,7 @@ All callback methods are passed a [`data` object](https://wwWendt.de/tech/fancyt
   isCancelled: {boolean},       // Set for dragend and drop events
   isMove: {boolean},            // false for copy or link effects
   // Only on these events: dragenter, dragover, dragleave, drop:
-  files: null,                  // list of `File` objects (may be [])
+  files: null,                  // list of `File` objects if any were dropped (may be [])
   hitMode: {string},            // 'over', 'after', 'before'
   otherNode: {FancytreeNode},   // If applicable: the other node, e.g. drag source, ...
   otherNodeList: {Array(FancytreeNode)},
@@ -175,6 +175,10 @@ $("#tree").fancytree({
       // Called on source node when the drag operation has terminated.
       // Check `data.isCancelled` to see if a drop occurred.
       // Implementation of this callback is optional and rarely required.
+      // Note caveat: 
+      // If the drop handler removed or moved the dragged source element,  
+      // `node` and `data` may not contain expected values, or this event
+      // is not triggered at all.
     },
 
     // --- Drop Support --------------------------------------------------------

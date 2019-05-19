@@ -33,6 +33,16 @@ var tree = $("#tree").fancytree("getTree");
 ```
 See also the [list of widget methods](https://wwWendt.de/tech/fancytree/doc/jsdoc/Fancytree_Widget.html).
 
+**Note:** Widget methods are deprecated and can mostly be replaced by native
+API calls:
+```js
+// Get the Fancytree instance
+var tree = $.ui.fancytree.getTree("#tree");
+var autoScroll = tree.getOption("autoScroll");
+tree.setOption("autoCollapse", true);
+tree.setEnabled(false);
+```
+
 
 We can get *all* Fancytree widgets using a special selector:
 ```js

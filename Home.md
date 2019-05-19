@@ -343,7 +343,11 @@ $("#tree").fancytree({
 ```
 Options can also be set *after* initialization using this syntax:
 ```js
-$("#tree").fancytree("option", "checkbox", true);
+var tree = $.ui.fancytree.getTree("#tree");
+
+tree.setOption("checkbox", true);
+// Alternative jQuery style:
+// $("#tree").fancytree("option", "checkbox", true);
 ```
 
 For more information see also the complete
