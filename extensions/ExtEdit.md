@@ -240,10 +240,10 @@ span.pending span.fancytree-title:after {
 ```
 
 
-##### [Howto] Handle server/application validation errors on editing
+##### [Howto] Send changes to server (pessimistic approach)
 
 This approach pessimistically keeps the edit control open until the server
-respods 'ok'.
+responds 'ok'.
 
 ```js
 $("#tree").fancytree({
