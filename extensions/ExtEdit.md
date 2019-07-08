@@ -217,13 +217,13 @@ $("#tree").fancytree({
       });
       // Optimistically assume that save will succeed. Accept the user input
       return true;
-    }
-  },
-  close: function(event, data){
-    // Editor was removed. If we started an async request, mark the node as pending
-    if( data.save ) {
-      $(data.node.span).addClass("pending");
-    }
+    },
+    close: function(event, data){
+      // Editor was removed. If we started an async request, mark the node as pending
+      if( data.save ) {
+        $(data.node.span).addClass("pending");
+      }
+    },
   },
   ...
 });
@@ -237,6 +237,52 @@ span.pending span.fancytree-title {
 span.pending span.fancytree-title:after {
   content: "\2026"; /* ellipsis */
 }
+```
+
+
+##### [Howto] Handle server/application validation errors on editing
+
+This approach pessimistically keeps the edit control open until the server
+respods 'ok'.
+
+```js
+$("#tree").fancytree({
+  extensions: ["edit"],
+  ...
+  edit: {
+    ...
+    save: function(event, data){
+      var node = data.node,
+          newTitle = data.input.val(),
+          originalTitle = data.orgTitle;
+      
+      // Save data.input.val() asynchr. but also return false to keep the editor open
+      // (optionally disable the input control)
+      $.ajax({
+        <your_ajax_call_to_validate_and_update_title_in_server|db)>
+      }).done(function(result){
+        // Server might return an application error
+        if (result.retcode>0) { // validation error
+          // Do something related to application error here
+          // (optionally enable the input control again)
+        } else {
+          // server returned OK
+          node.setTitle('<server_updated_value>');
+          // Important: exit sucessfull editing
+          node.editEnd(false);
+        }
+      }).fail(function(result){
+        // maybe update title with original value
+        node.setTitle(originalTitle);
+        // (optionally enable the input control again)
+      }).always(function(){
+        $(data.node.span).removeClass("pending");
+      });
+      // Always return false except when receives server validation successfully
+      return false;
+    },
+  },
+});
 ```
 
 
