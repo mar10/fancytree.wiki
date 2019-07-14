@@ -3,7 +3,7 @@
 
 There are several ways to define the actual tree data:
 
-  * Format: plain JavaScript object, JSON formatted string, or HTML DOM elements
+  * Format: plain JavaScript object, JSON in a JS Object, or HTML DOM elements
     (`<ul><li>`)
   * Mode: synchronous or asynchronous
   * Trigger: immediate or lazy (on demand)
