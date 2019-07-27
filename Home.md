@@ -123,7 +123,7 @@ jquery.fancytree/
   (`jquery.fancytree-all-deps.min.js`), or if a module loader is used.<br>
   **Note:** The jQuery UI themes are *not* required.
 
-* Optionally, if your project is already including jQuery UI (1.9+ , 1.12+ recommended)
+* Optionally, if your project is already including jQuery UI (1.12+ recommended)
   anyway, use `jquery.fancytree-all.min.js` instead of
   `jquery.fancytree-all-deps.min.js`.<br>
   If a [custom download](https://jqueryui.com/download/) is used,

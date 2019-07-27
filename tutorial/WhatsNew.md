@@ -58,8 +58,8 @@ clarify things.
   // Fancytree 2.x            | DynaTree 1.x
   // -------------------------+------------------------------
   // Requirements
-  jQuery 1.7+                   jQuery 1.4+  
-  jQuery UI 1.8.6+              jQuery UI 1.7+
+  jQuery 3                      jQuery 1.4+  
+  jQuery UI 1.12                jQuery UI 1.7+
 
   // Class names
   Fancytree                     DynaTree
