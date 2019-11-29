@@ -275,11 +275,11 @@ Note: See also
     ```
 
 6. Add Fancytree html to html component, e.g.:
-    ```js  
+    ```html
     <div id="tree"></div>
     ```
 
-7. import JQuery and FancyTree in your typescript file:
+7. import jQuery and Fancytree in your typescript file:
     ```js
     ...
     import * as $ from 'jquery';
