@@ -235,7 +235,7 @@ module.exports = {
 
 
 # Recipes
-## [Howto] Run Fancytree with Angular 4
+## [Howto] Run Fancytree with Angular 8
 
 Note: See also
 - https://github.com/tomasz-szymanek/angular-fancytree/
@@ -280,14 +280,16 @@ Note: See also
     ```
 
 7. import JQuery and FancyTree in your typescript file:
-    ```...
+    ```js
+    ...
     import * as $ from 'jquery';
     const fancytree = require('jquery.fancytree');
     ...
     ```
 
 8. Add jQuery Fancytree to your typescript file and provide some data, e.g.:
-    ```...
+    ```js
+    ...
     ngOnInit() {
       $('#tree').fancytree({
           source: [
@@ -300,7 +302,7 @@ Note: See also
       });
     }
    ...
-    ```
+   ```
 
 
 ### [Howto] Use Fancytree with with  requirejs
