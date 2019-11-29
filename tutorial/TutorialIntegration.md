@@ -252,14 +252,14 @@ Note: See also
 2. Install jQuery and Fancytree typings:<br>
    `npm install --save @types/jquery @types/jquery.fancytree`
 
-3. Include jQuery and Fancytree in scripts array inside .angular-cli.json, e.g.:
+3. Include jQuery and Fancytree in scripts array inside angular.json, e.g.:
     ```js
     "scripts": [
             "../node_modules/jquery/dist/jquery.min.js",
             "../node_modules/jquery.fancytree/dist/jquery.fancytree-all-deps.min.js"
             ]
     ```
-4. Include Fancytree style inside styles array inside .angular-cli.json . e.g.: <br>
+4. Include Fancytree style inside styles array inside angular.json . e.g.: <br>
     ```js
     "styles": [
         "../node_modules/jquery.fancytree/dist/skin-win8/ui.fancytree.min.css"
@@ -274,7 +274,7 @@ Note: See also
     }
     ```
 
-6. Import your Fancytree css in your Angular project src/styles.css file: 
+6. Import your Fancytree css inside styles.css file: 
     ```css
     @import '../node_modules/jquery.fancytree/dist/skin-win8/ui.fancytree.min.css'
    ```
