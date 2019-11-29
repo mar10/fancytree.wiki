@@ -276,22 +276,25 @@ Note: See also
 
 6. Add Fancytree html to html component, e.g.:
     ```js  
-    <div id="tree">
-      <ul>
-        <li>Root node 1
-          <ul>
-            <li>Child node 1</li>
-            <li>Child node 2</a></li>
-          </ul>
-        </li>
-      </ul>
-    </div>
+    <div id="tree"></div>
     ```
 
-7. Add jQery Fancytree to your typescript file, e.g.:
+7. import JQuery and FancyTree in your typescript file
+    ```...
+
+
+8. Add jQuery Fancytree to your typescript file and provide some data, e.g.:
     ```js
     ngOnInit() {
-      $('#tree').fancytree();
+      $('#tree').fancytree({
+          source: [
+            {title: "Node 1", key: "1"},
+            {title: "Folder 2", key: "2", folder: true, children: [
+              {title: "Node 2.1", key: "3"},
+              {title: "Node 2.2", key: "4"}
+            ]}
+          ]
+      });
     }
     ```
 
