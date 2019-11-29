@@ -279,12 +279,15 @@ Note: See also
     <div id="tree"></div>
     ```
 
-7. import JQuery and FancyTree in your typescript file
+7. import JQuery and FancyTree in your typescript file:
     ```...
-
+    import * as $ from 'jquery';
+    const fancytree = require('jquery.fancytree');
+    ...
+    ```
 
 8. Add jQuery Fancytree to your typescript file and provide some data, e.g.:
-    ```js
+    ```...
     ngOnInit() {
       $('#tree').fancytree({
           source: [
@@ -296,6 +299,7 @@ Note: See also
           ]
       });
     }
+   ...
     ```
 
 
