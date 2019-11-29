@@ -274,12 +274,17 @@ Note: See also
     }
     ```
 
-6. Add Fancytree html to html component, e.g.:
+6. Import your Fancytree css in your Angular project src/styles.css file: 
+    ```css
+    @import '../node_modules/jquery.fancytree/dist/skin-win8/ui.fancytree.min.css'
+   ```
+
+7. Add Fancytree html to html component, e.g.:
     ```html
     <div id="tree"></div>
     ```
 
-7. import jQuery and Fancytree in your typescript file:
+8. import jQuery and Fancytree in your typescript file:
     ```js
     ...
     import * as $ from 'jquery';
@@ -287,7 +292,7 @@ Note: See also
     ...
     ```
 
-8. Add jQuery Fancytree to your typescript file and provide some data, e.g.:
+9. Add jQuery Fancytree to your typescript file and provide some data, e.g.:
     ```js
     ...
     ngOnInit() {
