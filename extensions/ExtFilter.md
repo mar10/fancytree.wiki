@@ -97,10 +97,10 @@ $("#tree").fancytree({
   ...
 });
 // Case insensitive search for titles containing 'foo':
-$("#tree").fancytree("getTree").filterNodes("foo");
+$.ui.fancytree.getTree("#tree").filterNodes("foo");
 
 // Pass additional options in order to override the default behavior:
-$("#tree").fancytree("getTree").filterNodes("foo", {autoExpand: true, leavesOnly: true});
+$.ui.fancytree.getTree("#tree").filterNodes("foo", {autoExpand: true, leavesOnly: true});
 ```
 
 For more complex searches, we can pass a compare function instead of a string.
@@ -109,11 +109,11 @@ The matcher callback should return a truthy value in order to display a node.
 ```js
 var rex = new RegExp("foo", "i");
 
-$("#tree").fancytree("getTree").filterNodes(function(node) {
+$.ui.fancytree.getTree("#tree").filterNodes(function(node) {
   return rex.test(node.title);
 });
 
-$("#tree").fancytree("getTree").filterNodes(function(node) {
+$.ui.fancytree.getTree("#tree").filterNodes(function(node) {
   return node.data.customFlag === true;
 });
 ```
@@ -121,7 +121,7 @@ $("#tree").fancytree("getTree").filterNodes(function(node) {
 We can match whole branches too, i.e. matching nodes include all descendants:
 
 ```js
-$("#tree").fancytree("getTree").filterBranches(function(node) {
+$.ui.fancytree.getTree("#tree").filterBranches(function(node) {
   return node.key === "abc";
 });
 ```
@@ -132,7 +132,7 @@ This allows to mix branch-mode and simple-mode:
 ```js
 var rex = new RegExp("foo", "i");
 
-$("#tree").fancytree("getTree").filterNodes(function(node) {
+$.ui.fancytree.getTree("#tree").filterNodes(function(node) {
   var match = rex.test(node.title);
 
   if( match && node.isFolder() ) {

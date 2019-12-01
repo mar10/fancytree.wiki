@@ -147,9 +147,9 @@ $("#tree").fancytree({
 Clear all status types:
 
 ```js
-$("#tree").fancytree("getTree").clearCookies();
+$.ui.fancytree.getTree("#tree").clearCookies();
 // only selection data:
-$("#tree").fancytree("getTree").clearCookies("selected");
+$.ui.fancytree.getTree("#tree").clearCookies("selected");
 ```
 
 

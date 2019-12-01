@@ -459,7 +459,7 @@ and a
 Fancytree exposes an extensive, object oriented interface to query and manipulate
 the data model:
 ```js
-  var tree = $("#tree").fancytree("getTree"),
+  var tree = $.ui.fancytree.getTree("#tree"),
       activeNode = tree.getActiveNode();
 
   // Sort children of active node:

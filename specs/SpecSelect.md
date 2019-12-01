@@ -285,5 +285,5 @@ Fix the check-status of all nodes, assuming that the end nodes currently contain
 the truth. This will repair the status, after nodes have been added or removed
 using the API:
 ```js
-$("#tree").fancytree("getRootNode").fixSelection3FromEndNodes();
+$.ui.fancytree.getTree("#tree").getRootNode().fixSelection3FromEndNodes();
 ```

@@ -29,7 +29,7 @@ $("#tree").fancytree("option", "autoCollapse", true);
 // Disable the tree
 $("#tree").fancytree("disable");
 // Get the Fancytree instance for a tree widget
-var tree = $("#tree").fancytree("getTree");
+var tree = $.ui.fancytree.getTree("#tree");
 ```
 See also the [list of widget methods](https://wwWendt.de/tech/fancytree/doc/jsdoc/Fancytree_Widget.html).
 
@@ -53,7 +53,7 @@ $allTrees.fancytree("disable");
 **Tree methods** and properties require a Fancytree object instance:
 ```js
 // Get the Fancytree instance
-var tree = $("#tree").fancytree("getTree");
+var tree = $.ui.fancytree.getTree("#tree");
 // Use the API
 alert("We have " + tree.count() + " nodes.");
 tree.reload();
@@ -65,7 +65,8 @@ See also the [list of Fancytree methods](https://wwWendt.de/tech/fancytree/doc/j
 Node objects are returned by many functions or passed as argument to event handlers.
 ```js
 // Get a FancytreeNode instance
-node = $("#tree").fancytree("getActiveNode");
+var tree = $.ui.fancytree.getTree("#tree");
+var node = tree.getActiveNode();
 // Use the API
 node.setTitle("New title");
 ```
@@ -99,7 +100,8 @@ Additional information:
 ##### [Howto] Rename or redraw a node
 
 ```js
-  var node = $("#tree").fancytree("getActiveNode");
+  var tree = $.ui.fancytree.getTree("#tree");
+  var node = tree.getActiveNode();
   // set the 'selected' status and update the display:
   node.setSelected(true);
   // changing other attributes may require explicit rendering:
@@ -115,7 +117,7 @@ Additional information:
 Fancytree returns [jQuery deferreds / promises](http://api.jquery.com/category/deferred-object/)
 for most asynchronous methods:
 ```js
-  var tree = $("#tree").fancytree("getTree"),
+  var tree = $.ui.fancytree.getTree("#tree"),
       activeNode = tree.getActiveNode();
 
   activeNode.setExpanded(true).done(function(){
@@ -132,7 +134,7 @@ for most asynchronous methods:
 ##### [Howto] Traverse all nodes recursively
 
 ```js
-  var tree = $("#tree").fancytree("getTree");
+  var tree = $.ui.fancytree.getTree("#tree");
 
   // Expand all tree nodes
   tree.visit(function(node){
@@ -144,7 +146,8 @@ for most asynchronous methods:
 ##### [Howto] Add child nodes
 
 ```js
-  var activeNode = $("#tree").fancytree("getActiveNode");
+  var tree = $.ui.fancytree.getTree("#tree");
+  var activeNode = tree.getActiveNode();
 
   activeNode.addChildren({
     title: "Document using a custom icon",

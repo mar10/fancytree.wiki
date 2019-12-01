@@ -55,6 +55,7 @@ Additional information:
 
   * [Online demo](https://wwWendt.de/tech/fancytree/demo/sample-source.html).
   * [List of node data properties](https://wwWendt.de/tech/fancytree/doc/jsdoc/global.html#NodeData).
+  * [OpenAPI Specification](https://app.swaggerhub.com/apis-docs/mar10/Fancytree/1.0.0#/source/getSource)
 
 **Passing Tree Meta Data**
 
