@@ -235,7 +235,7 @@ module.exports = {
 
 
 # Recipes
-## [Howto] Run Fancytree with Angular 4
+## [Howto] Run Fancytree with Angular 8
 
 Note: See also
 - https://github.com/tomasz-szymanek/angular-fancytree/
@@ -252,14 +252,14 @@ Note: See also
 2. Install jQuery and Fancytree typings:<br>
    `npm install --save @types/jquery @types/jquery.fancytree`
 
-3. Include jQuery and Fancytree in scripts array inside .angular-cli.json, e.g.:
+3. Include jQuery and Fancytree in scripts array inside angular.json, e.g.:
     ```js
     "scripts": [
             "../node_modules/jquery/dist/jquery.min.js",
             "../node_modules/jquery.fancytree/dist/jquery.fancytree-all-deps.min.js"
             ]
     ```
-4. Include Fancytree style inside styles array inside .angular-cli.json . e.g.: <br>
+4. Include Fancytree style inside styles array inside angular.json . e.g.: <br>
     ```js
     "styles": [
         "../node_modules/jquery.fancytree/dist/skin-win8/ui.fancytree.min.css"
@@ -274,26 +274,40 @@ Note: See also
     }
     ```
 
-6. Add Fancytree html to html component, e.g.:
-    ```js  
-    <div id="tree">
-      <ul>
-        <li>Root node 1
-          <ul>
-            <li>Child node 1</li>
-            <li>Child node 2</a></li>
-          </ul>
-        </li>
-      </ul>
-    </div>
+6. Import your Fancytree css inside styles.css file: 
+    ```css
+    @import '../node_modules/jquery.fancytree/dist/skin-win8/ui.fancytree.min.css'
+   ```
+
+7. Add Fancytree html to html component, e.g.:
+    ```html
+    <div id="tree"></div>
     ```
 
-7. Add jQery Fancytree to your typescript file, e.g.:
+8. import jQuery and Fancytree in your typescript file:
     ```js
-    ngOnInit() {
-      $('#tree').fancytree();
-    }
+    ...
+    import * as $ from 'jquery';
+    const fancytree = require('jquery.fancytree');
+    ...
     ```
+
+9. Add jQuery Fancytree to your typescript file and provide some data, e.g.:
+    ```js
+    ...
+    ngOnInit() {
+      $('#tree').fancytree({
+          source: [
+            {title: "Node 1", key: "1"},
+            {title: "Folder 2", key: "2", folder: true, children: [
+              {title: "Node 2.1", key: "3"},
+              {title: "Node 2.2", key: "4"}
+            ]}
+          ]
+      });
+    }
+   ...
+   ```
 
 
 ### [Howto] Use Fancytree with with  requirejs
