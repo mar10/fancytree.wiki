@@ -345,11 +345,18 @@ postProcess: function(event, data) {
 ### [Howto] Handle Data that is Passed as `.d` Property
 
 This is just a variant of a 'Custom Data Format' and could be handled by
-`postProcess` as described above.<br>
+`postProcess` as described above:
+
+```js
+postProcess: function(event, data) {
+  data.result = JSON.parse(data.response.d);
+}
+```
+
 However this is a common one, since [ASPX WebMethods use this format](https://stackoverflow.com/q/830112/19166).
 
 Therefore Fancytree handles this transparently if the `enableAspx` option
-is set (which is the default).
+is set.
 
 
 ### [Howto] Load Data from a Flat, Parent-Referencing List

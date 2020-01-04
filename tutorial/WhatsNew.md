@@ -84,7 +84,7 @@ clarify things.
   ...
 
   // Methods
-  tree = $("#tree").fancytree("getTree");
+  tree = $.ui.fancytree.getTree("#tree");
                                 tree = $("#tree").dynatree("getTree");
  
   node.toggleSelected()         node.toggleSelect() 
