@@ -107,6 +107,9 @@ The Ajax service is expected to return [valid JSON](http://www.json.org/) data:
 ```
 See also '[Howto] Handle custom data formats' below.
 
+Tip: When using folders with [Lazy Loading](https://github.com/mar10/fancytree/wiki/TutorialLoadData#lazy-loading) option (lazy: true), returned json for empty folders should contain `"children": []`.
+Not defined children keyword or with value = false || undefined || null renders empty folders into tree as expandable.
+This case also applies to data which arrives to tree by lazy loading.
 
 #### Read Data from HTML Markup
 
