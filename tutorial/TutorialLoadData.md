@@ -107,7 +107,7 @@ The Ajax service is expected to return [valid JSON](http://www.json.org/) data:
 ```
 See also '[Howto] Handle custom data formats' below.
 
-Tip: When using folders with [Lazy Loading](https://github.com/mar10/fancytree/wiki/TutorialLoadData#lazy-loading) option (lazy: true), returned json for empty folders should contain `"children": []`.
+**Note:** When using folders with [Lazy Loading](https://github.com/mar10/fancytree/wiki/TutorialLoadData#lazy-loading) option (lazy: true), returned json for empty folders should contain `"children": []`.
 Not defined children keyword or with value = false || undefined || null renders empty folders into tree as expandable.
 This case also applies to data which arrives to tree by lazy loading.
 
@@ -301,7 +301,6 @@ longer expandable.
 **Lazy Loading Sequence Diagram**
 
 ![Fancytree lazy loading](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgRmFuY3l0cmVlIGxhenkgbG9hZGluZwoKVXNlci0-ABUJOiBPcGVuIHdlYiBwYWdlCgAuCS0-PlNlcnZlcjogQWpheCByZXF1ZXN0Cgpub3RlIHJpZ2h0IG9mIAAcCFJlYWQgAGoFcm9vdCBub2Rlcy5cbklmAAULIGhhdmUgY2hpbGRyZW4sXG5zZXQgJ2xhenknIGZsYWcuCgoAbQYtLT4AgRYMSlNPTiByZXNwb25zZQBxEACBPwtSZW5kZXIAgQAGd2l0aCBjb2xsYXBzZWRcbgCBDAoAgXATRXhwYW5kIGEAgiUGbm9kAIFJPwCBXgUAgXgMbm9kZSBoYXMgc3ViAIIWBgCBJVkAgWkLAHwLCg&s=default)
-
 
 # Recipes
 
