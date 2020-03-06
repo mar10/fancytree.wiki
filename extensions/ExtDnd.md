@@ -1,11 +1,12 @@
 *About Fancytree drag-and-drop extension (jQuery UI based).*
 
-  * Status: production
+  * Status: production / **deprecated**
   * [example](https://wwWendt.de/tech/fancytree/demo/sample-ext-dnd.html)
 
 
-> **Note:** There is also a HTML5-based version available (still experimental).
-See [[ExtDnd5]] for details.
+> **Note:** This extension is deprecated! <br>
+> Use the the HTML5-based version instead. <br>
+> See "Migrate To ext-dnd5" below.
 
 
 Add Drag-and-Drop support:
@@ -142,6 +143,25 @@ $("#tree").fancytree({
   }
 });
 ```
+
+# Migrate To ext-dnd5
+
+This extension ('ext-dnd') implements drag-and-drop support using the
+[jQuery UI draggable](http://jqueryui.com/draggable/) and
+[jQuery UI droppable](http://jqueryui.com/droppable/) API, which is a bit 
+out-of-date now (2020). <br>
+We recommend to switch the HTML5-based alternative ('[[ext-dnd5|ExtDnd5]]') 
+instead.
+
+Transition should be straight-forward:
+
+- `dragStop` was renamed to `dragEnd`.
+- `preventRecursiveMoves` was renamed to `preventRecursion`
+- `dragEnter` must return *true* to allow dropping (this was recommended for 
+  'ext-dnd' as well, but there *undefined* did also work).
+- Read the [[ExtDnd5]] docs to look for enhanced features, that became available now.
+
+See [[ExtDnd5]] for details.
 
 # Recipes
 

@@ -47,14 +47,14 @@ See also
 
 1. **Drag'n'Drop Extension**, (jQuery UI based)<br>
   *Add Drag-and-Drop support.*<br>
-  **Status**: *production*,
+  **Status**: *production*, *deprecated!*
   **Details**: [[ExtDnd]],
   **Example**: [online demo](https://wwWendt.de/tech/fancytree/demo/sample-ext-dnd.html),<br>
   **Deployment**: *jquery.fancytree.dnd.js and part of jquery.fancytree-all.js*
 
 1. **Drag'n'Drop Extension (html5)**, (native HTML5 based)<br>
   *Add Drag-and-Drop support.*<br>
-  **Status**: *beta*,
+  **Status**: *production*,
   **Details**: [[ExtDnd5]],
   **Example**: [online demo](https://wwWendt.de/tech/fancytree/demo/sample-ext-dnd5.html),<br>
   **Deployment**: *jquery.fancytree.dnd5.js and part of jquery.fancytree-all.js*

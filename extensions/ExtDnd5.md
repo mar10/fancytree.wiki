@@ -1,6 +1,6 @@
 *About Fancytree drag-and-drop extension (HTML5 based).*
 
-  * Status: beta
+  * Status: production
   * [example 1](https://wwWendt.de/tech/fancytree/demo/sample-ext-dnd5.html)<br>
     [example 2](https://wwWendt.de/tech/fancytree/demo/sample-multi-dnd5.html)
 
@@ -79,6 +79,7 @@ $("#tree").fancytree({
     multiSource: false,           // true: Drag multiple (i.e. selected) nodes. 
                                   // Also a callback() is allowed to return a node list
     preventForeignNodes: false,   // Prevent dropping nodes from another Fancytree
+    preventLazyParents: true,     // Prevent dropping items on unloaded lazy Fancytree nodes
     preventNonNodes: false,       // Prevent dropping items other than Fancytree nodes
     preventRecursion: true,       // Prevent dropping nodes on own descendants when in move-mode
     preventSameParent: false,     // Prevent dropping nodes under same direct parent
@@ -194,6 +195,7 @@ $("#tree").fancytree({
       //   - Call `data.setDragImage()`
       //
       // Return
+      //   - true to allow dropping (calc the hitMode from the cursor position)
       //   - false to prevent dropping (dragOver and dragLeave are not called)
       //   - a list (e.g. ["before", "after"]) to restrict available hitModes
       //   - "over", "before, or "after" to force a hitMode
