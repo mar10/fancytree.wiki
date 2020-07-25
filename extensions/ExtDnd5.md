@@ -72,7 +72,7 @@ $("#tree").fancytree({
     dropMarkerOffsetX: -24,       // absolute position offset for .fancytree-drop-marker
                                   // relatively to ..fancytree-title (icon/img near a node accepting drop)
     dropMarkerInsertOffsetX: -16, // additional offset for drop-marker with hitMode = "before"/"after"
-    dropMarkerParent: document.body, // Root Container used for drop marker (could be a shadow root)
+    dropMarkerParent: "body",     // Root Container used for drop marker (could be a shadow root)
     effectAllowed: "all",         // Restrict the possible cursor shapes and modifier operations 
                                   // (can also be set in the dragStart event)
     dropEffectDefault: "move",    // Default dropEffect ('copy', 'link', or 'move') 
