@@ -18,9 +18,11 @@ There is also a [demo for SVG icons](https://wwWendt.de/tech/fancytree/demo/#sam
   Map of icon class names for different symbol types.
   Use this map to override the settings that are defined by the `preset` option.
 
-- **preset**, type: {object}, default: <code>awesome4</code> (since 2.24)<br>
+- **preset**, type: {string}, default: <code>null</code> (since 2.24)<br>
   Define a default set of icon names.<br>
-  Possible values: "awesome3", "awesome4", "bootstrap3".<br>
+  Possible values: "awesome3", "awesome4", "awesome5", "bootstrap3", "material".<br>
+  If not set, the `map` option must define a complete set of all possible states.
+  Otherwise only values that should override the preset need to be defined.<br>
   Don't forget to include a matching css file for the preset.
 
 
@@ -28,7 +30,9 @@ There is also a [demo for SVG icons](https://wwWendt.de/tech/fancytree/demo/#sam
 
 `ext-glyph` does not define own callbacks, but the `tree.options.icon` option
 is also useful here to define node icons (simply return a the class names,
-e.g. "fa fa-foobar").
+e.g. "fa fa-foobar").<br>
+@since 2.37 the `glyph.map.<TYPE>` option also allows to pass a 
+`callback(node, span, type)`.
 
 
 #### Methods
@@ -47,7 +51,7 @@ instead of gif sprites, for example `skin-awesome` or `skin-bootstrap`:
 
 ```html
   <!-- Include glyph font definitions, for example matching `preset: "awesome4"` -->
-  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" >
+  <link href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" rel="stylesheet">
   <!-- Include a Fancytree skin that support glyphs -->
   <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
 
@@ -63,12 +67,12 @@ $("#tree").fancytree({
   },
   glyph: {
     // The preset defines defaults for all supported icon types.
-    // It also defines a common class name that is prepended (in this case 'fa ')
-    preset: "awesome4",
+    preset: "awesome5",
     map: {
       // Override distinct default icons here
-      folder: "fa-folder",
-      folderOpen: "fa-folder-open"
+      folder: "fas fa-folder",
+      folderOpen: "fas fa-folder-open",
+      ...
     }
   },
   ...
@@ -134,7 +138,7 @@ Include the glyph css, use the `skin-awesome` theme, and define the icon mapping
 
 ```js
 map: {
-  _addClass: "fa",
+  _addClass: "fa",  // automatically prepended to all following definitions
   checkbox: "fa-square-o",
   checkboxSelected: "fa-check-square-o",
   checkboxUnknown: "fa-square",
@@ -167,7 +171,7 @@ map: {
 Include the glyph css, use the `skin-awesome` theme, and define the icon mapping:
 
 ```html
-  <link href="https://use.fontawesome.com/releases/v5.0.6/css/all.css" rel="stylesheet">
+  <link href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" rel="stylesheet">
   <link href="../src/skin-awesome/ui.fancytree.css" rel="stylesheet">
 ```
 
