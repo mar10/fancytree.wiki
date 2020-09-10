@@ -252,6 +252,21 @@ map: {
 }
 ```
 
+**Note:**
+For the bootstrap theme, we can add the `fancytree-colorize-selected` class to 
+the container, in order to draw selected nodes with a colored background.
+This requires some JS, because the container is not available in the markup 
+before initialization:
+```js
+$("#tree").fancytree({
+    ...
+    init: function(event, data) {
+        data.tree.$container.addClass("fancytree-colorize-selected");
+    },
+```
+(Adding custom CSS that overrides distinct stock theme styles is another 
+solution.)
+
 [Online Demo](https://wwWendt.de/tech/fancytree/demo/#sample-ext-glyph-bootstrap3.html)<br>
 [Bootstrap 3 Icon overview](http://getbootstrap.com/components)
 

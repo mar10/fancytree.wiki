@@ -70,6 +70,11 @@ $("#tree").fancytree({
 });
 ```
 
+This pattern works especially well with 
+[dynamic options](https://github.com/mar10/fancytree/wiki#dynamic-options)
+like `checkbox`, `icon`, `iconTooltip`, `tooltip`, `unselectable`, 
+`unselectableIgnore`, `unselectableStatus`.
+
 Sometimes it may be more convenient to get the shared `types` info from the server.
 The source JSON data can be a list of child nodes or an object with additional meta data.
 Here we use the latter format to pass type information as well:

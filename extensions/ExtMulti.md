@@ -19,7 +19,6 @@ similar to Windows File Explorer or Mac Finder:
 **Note:** For best results, the `selectMode: 2` (multi select) option should be set for
 the tree (which is the default).
 
-
 #### Options
 
 - **mode**, type: {string}, default: "sameParent"<br>
@@ -58,7 +57,8 @@ In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.multi
 $("#tree").fancytree({
   extensions: ["multi"],
   // Displaying checkboxes is optional:
-  checkbox: true,
+  checkbox: true,  // optional
+  checkboxAutoHide: true,  // optional
   // `unselectable` status is honored, so we may use it to restrict shift+click behavior:
   unselectable: function(event, data) {
     return data.node.isFolder();
