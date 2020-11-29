@@ -73,6 +73,10 @@ HTML markup.
   `filter: {function | string}`<br>
   `opts {object}`, default: *Use global filter options*.
 
+- `{integer} tree.updateFilter()` @since 2.38<br>
+  Re-apply the current filter. 
+  This method can be called after modifying operations (e.g. `addNodes()`).
+
 
 ### Example
 
