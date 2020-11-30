@@ -89,6 +89,7 @@ $("#tree").fancytree({
     scrollSensitivity: 20,        // Active top/bottom margin in pixel
     scrollSpeed: 5,               // Pixel per event
     setTextTypeJson: false,       // Allow dragging of nodes to different IE windows
+    sourceCopyHook: null,         // Optional callback passed to `toDict` on dragStart @since 2.38
     // Events (drag support)
     dragStart: null,       // Callback(sourceNode, data), return true, to enable dragging
     dragDrag: $.noop,      // Callback(sourceNode, data)
