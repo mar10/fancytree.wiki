@@ -163,8 +163,8 @@ $("#tree").fancytree({
       data.dropEffect = data.dropEffectSuggested;
 
       // We could also define a custom image here (not on IE though):
-//    data.dataTransfer.setDragImage($("<div>TEST</div>").appendTo("body")[0], -10, -10);
-//    data.useDefaultImage = false;
+      //data.dataTransfer.setDragImage($("<div>TEST</div>").appendTo("body")[0], -10, -10);
+      //data.useDefaultImage = false;
 
       // Return true to allow the drag operation
       if( node.isFolder() ) { return false; }
@@ -200,19 +200,19 @@ $("#tree").fancytree({
       //   - true to allow dropping (calc the hitMode from the cursor position)
       //   - false to prevent dropping (dragOver and dragLeave are not called)
       //   - a list (e.g. ["before", "after"]) to restrict available hitModes
-      //   - "over", "before, or "after" to force a hitMode
+      //   - a string "over", "before, or "after" to force a hitMode
       //   - Any other return value will calc the hitMode from the cursor position.
 
       // Example:
       // Prevent dropping a parent below another parent (only sort nodes under
       // the same parent):
-//    if(node.parent !== data.otherNode.parent){
-//      return false;
-//    }
+      //if(node.parent !== data.otherNode.parent){
+      //  return false;
+      //}
       // Example:
       // Don't allow dropping *over* a node (which would create a child). Just
       // allow changing the order:
-//    return ["before", "after"];
+      //return ["before", "after"];
 
       // Accept everything:
       return true;
