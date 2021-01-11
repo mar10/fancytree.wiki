@@ -10,9 +10,9 @@ Allow to change node titles or create new nodes using inline editing.
 #### Options
 
 - **adjustWidthOfs**, type: {int}, optional, default: *4* <br>
-  When switching to edit mode, the title is replace with an input control.
-  The input width is calculated from the current title text width plus this increment.<br>
-  null: don't adjust input size to content.
+  When switching to edit mode, the title is replaced with an input control.
+  The input width is calculated from the current title text width in pixels plus this increment.<br>
+  If `null`, don't adjust input size to content.
 - **inputCss**, type: {object}, optional, default: *{ minWidth: "3em" }* <br>
   Additional CSS style for the new input control.
 - **triggerStart**, type: {string[]}, optional,
@@ -30,11 +30,11 @@ Allow to change node titles or create new nodes using inline editing.
 - **beforeEdit**<br>
   Fired before edit mode starts. Return `false` to prevent edit mode.
 - **edit**<br>
-  Fired when the editor was opened (available as data.input).
+  Fired when the editor is opened. The text input is available as a jQuery element in `data.input`.
 - **beforeClose**<br>
-  Return `false` to prevent cancel/save (data.input is available).
+  Fired before closing the editor. Return `false` to prevent cancel/save. `data.input` is available.
 - **save**<br>
-  Save data.input.val() or return `false` to keep the editor open.
+  Fired when the "beforeClose" event succeeds. Save `data.input.val()` or return `false` to keep the editor open.
 - **close**<br>
   Fired after editor was removed.
 
