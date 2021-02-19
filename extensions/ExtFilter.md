@@ -169,3 +169,14 @@ tree.filterNodes(function(node) {
 });
 ```
 Another example [found here](https://github.com/mar10/fancytree/issues/551#issuecomment-238780834).
+
+
+##### [Howto] Customize Match Styling
+
+Highlight markers can be styled like this:
+
+```css
+.fancytree-ext-filter span.fancytree-title mark {
+  background-color: #E09090;
+}
+```
