@@ -1,31 +1,31 @@
-*Contribution Guidelines.*
+*Contribution Guidelines*
 
 > First off, thanks for taking the time to contribute!<br>
-This is very much appreciated :+1:
+It is very much appreciated! :+1:
 
-There are many ways you can help:
+### Ways You Can Help:
 
-- Use Fancytree and send feedback:<br>
-  Know a cool project that uses Fancytree? Post a link in [the Q&A forum][Forum]
-  and / or add it to the [[Gallery]]<br>
-  Created a nice theme? [Let us know][Forum].
+- Use Fancytree and send feedback.
+- Know a cool project that uses Fancytree? Post a link in the [Q&A forum][Forum]
+  and/or add it to the [[Gallery]]
+- Created a nice theme? [Let us know!][Forum]
 - Create issues for bugs or feature requests (see 'Report Issues' below).<br>
   **Note**: the [issue tracker][Issues] is for bugs and feature requests.<br>
-  Please use [the Q&A forum][Forum] or [Stackoverflow] if you have questions.
+  Please use the [Q&A forum][Forum] or [Stack Overflow][Stackoverflow] if you have questions.
 - Improve this Wiki - it is editable!
-- Have a look at [the RFCs in the Wiki](https://github.com/mar10/fancytree/wiki/SpecIndex) 
+- Have a look at the [RFCs in the Wiki](https://github.com/mar10/fancytree/wiki/SpecIndex) 
   and provide feedback.
 - Fix bugs or propose features (see 'Contribute Source Code' below).
 - Consider a donation 
-  in $ (USD): [![Make a PayPal donation in $ (USD)](https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RA6G29AZRUD44)
-  or € (Euro): [![Make a PayPal donation in Euro](https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=AUMUQVFL6TT32) 
+  in $ (USD) [![Make a PayPal donation in $ (USD)](https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RA6G29AZRUD44)
+  or € (Euro) [![Make a PayPal donation in Euro](https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=AUMUQVFL6TT32).
 
 
 ### Report Issues
 
-- [The issue tracker][Issues] is for bugs and feature requests.<br>
-  Please use [the Q&A forum](https://groups.google.com/forum/#!forum/fancytree) or
-  [Stackoverflow](http://stackoverflow.com/questions/tagged/fancytree) 
+- The [issue tracker][Issues] is for bugs and feature requests.<br>
+  Please use the [Q&A forum](https://groups.google.com/forum/#!forum/fancytree) or
+  [Stack Overflow](http://stackoverflow.com/questions/tagged/fancytree) 
   if you have questions.
 - Please make sure that there is not already an existing issue for this problem/request.  
   Use the [search function][Issues] to find out.  
