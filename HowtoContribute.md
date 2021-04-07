@@ -3,7 +3,7 @@
 > First off, thanks for taking the time to contribute!<br>
 It is very much appreciated! :+1:
 
-### Ways You Can Help:
+### Ways You Can Help
 
 - Use Fancytree and send feedback.
 - Know a cool project that uses Fancytree? Post a link in the [Q&A forum][Forum]
