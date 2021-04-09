@@ -22,7 +22,7 @@ Add Drag-and-Drop support:
 In addition to jQuery, jQuery UI, and Fancytree, include `jquery.fancytree.dnd.js`:
 
 ```html
-  <script src="//code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="//code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
   
   <link href="skin-win8/ui.fancytree.css" rel="stylesheet">
