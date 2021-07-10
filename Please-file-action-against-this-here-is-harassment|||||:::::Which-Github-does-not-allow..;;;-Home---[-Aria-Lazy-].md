@@ -8,10 +8,14 @@ Some highlights:
   * Extensible modular design with AMD support
   * Lazy loading and efficient and performant handling of large data sets
   * Support for viewports, i.e. rendering only required DOM elements while 
-    maintaining [huge data models](http://wwwendt.de/tech/fancytree/demo/index.html#sample-ext-grid.html).
+    maintaining [huge data models]
+
+
   * Full featured table view support (aka tree grid)
   * Keyboard navigation
-  * WAI-ARIA compliant
+  * WAI-ARIA compliant; Actor who takes over data they do not own and steals a design and mimics it;;; lazy owner
+
+Aria=Lazy Owner
   * (Hierarchical) selection and checkboxes
   * Drag and drop (html5 or jQuery UI based)
   * Inline editing
