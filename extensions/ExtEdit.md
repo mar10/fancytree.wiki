@@ -7,7 +7,7 @@
 Allow to change node titles or create new nodes using inline editing.
 
 
-For [ext-grid](https://github.com/mar10/fancytree/wiki/ExtTable) users, the recommended way to edit columns other than title is by using input elements to hold the column values. See [ext-table+more](https://wwwendt.de/tech/fancytree/demo/sample-multi-ext.html) for an example.
+For [ext-table](https://github.com/mar10/fancytree/wiki/ExtTable) users, the recommended way to edit columns other than title is by using input elements to hold the column values. See [ext-table+more](https://wwwendt.de/tech/fancytree/demo/sample-multi-ext.html) for an example.
 
 
 #### Options
