@@ -48,10 +48,10 @@ It is also important to use a Fancytree theme that is optimized for glyph icons
 instead of gif sprites, for example `skin-awesome` or `skin-bootstrap`:
 
 ```html
-  <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.13.0/themes/base/jquery-ui.css">
   <link href="../src/skin-themeroller/ui.fancytree.css" rel="stylesheet">
   <script src="//code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+  <script src="//code.jquery.com/ui/1.13.0/jquery-ui.min.js"></script>
   <script src="../src/jquery.fancytree.js"></script>
   <script src="../src/jquery.fancytree.themeroller.js"></script>
 ```
@@ -77,7 +77,7 @@ $("#tree").fancytree({
 
 The new 'base' theme was introduced with jQuery UI 12:
 ```html
-  <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.13.0/themes/base/jquery-ui.css">
   <link href="../src/skin-themeroller/ui.fancytree.css" rel="stylesheet">
 ```
 

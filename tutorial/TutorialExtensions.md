@@ -30,7 +30,7 @@ This example uses two extensions ('table' and 'filter'):
     <title>Fancytree - Example</title>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.0/jquery-ui.min.js"></script>
     <link href="../src/skin-themeroller/ui.fancytree.css" rel="stylesheet">
 
     <script src="../src/jquery.fancytree.js"></script>
