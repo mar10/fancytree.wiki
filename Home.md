@@ -1,5 +1,12 @@
 *An introduction to Fancytree.*
 
+> **NOTE:**<br>
+Fancytree is considered feature-complete. The code is still maintained and 
+bugfixes will be commited. However do not expect new major features.<br>
+Have a look at the [Wunderbaum](https://github.com/mar10/wunderbaum) incubator 
+for a potential successor.
+
+
 ### Main Features
 
 Some highlights:
