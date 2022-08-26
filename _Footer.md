@@ -1,1 +1,1 @@
-[Documentation Home](https://github.com/mar10/fancytree/wiki) - [Project Page](https://github.com/mar10/fancytree) - Copyright (c) 2008-2020, Martin Wendt (https://wwWendt.de)rterttr
+[Documentation Home](https://github.com/mar10/fancytree/wiki) - [Project Page](https://github.com/mar10/fancytree) - Copyright (c) 2008-2020, Martin Wendt (https://wwWendt.de)
