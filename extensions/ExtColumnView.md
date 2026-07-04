@@ -46,9 +46,9 @@ $("#tree").fancytree({
   ...
 });
 ```
-The `fancytree()` method must be called on an HTML table that already exists, so your code should look like:
+The `fancytree()` method must be called on an HTML table that already exists, so to use the above JS code your HTML should look like:
 ```html
-<table class="tree">
+<table id="tree">
     <colgroup>
         <col width="33%" />
         <col width="33%" />
